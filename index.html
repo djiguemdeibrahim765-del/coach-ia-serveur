@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach IA — Analyse de Conversations</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f1117; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 16px; }
+    .card { width: 100%; max-width: 480px; background: #1a1d27; border: 1px solid #2d3345; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    h1 { font-size: 1.5rem; margin-bottom: 6px; text-align: center; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { font-size: 0.9rem; color: #94a3b8; text-align: center; margin-bottom: 20px; }
+    .upload-box { border: 2px dashed #3b4259; border-radius: 12px; padding: 24px 16px; text-align: center; cursor: pointer; transition: 0.2s; margin-bottom: 16px; background: #13161f; }
+    .upload-box:hover { border-color: #60a5fa; }
+    .upload-box input { display: none; }
+    .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+    #preview { width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; margin-top: 12px; display: none; border: 1px solid #2d3345; }
+    button { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #8b5cf6); color: white; transition: 0.2s; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .loader { display: none; text-align: center; margin-top: 16px; color: #94a3b8; font-size: 0.9rem; }
+    .result { display: none; margin-top: 20px; background: #13161f; border: 1px solid #2d3345; border-radius: 12px; padding: 16px; font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; color: #e2e8f0; }
+    .error { display: none; margin-top: 16px; background: #3b1219; border: 1px solid #7f1d1d; color: #fca5a5; padding: 12px; border-radius: 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Coach IA</h1>
+    <p class="subtitle">Importe une capture d'écran de conversation pour décoder ses vraies intentions.</p>
+
+    <label class="upload-box" for="fileInput">
+      <div class="upload-icon">📸</div>
+      <div id="uploadText">Appuie ici pour choisir une capture d'écran</div>
+      <input type="file" id="fileInput" accept="image/*" />
+      <img id="preview" alt="Aperçu" />
+    </label>
+
+    <button id="analyzeBtn" disabled>Analyser la conversation</button>
+
+    <div class="loader" id="loader">Analyse psychologique en cours... (environ 10 secondes)</div>
+    <div class="error" id="errorBox"></div>
+    <div class="result" id="resultBox"></div>
+  </div>
+
+  <script>
+    const API_URL = "https://coach-ia-serveur.onrender.com/analyser";
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const uploadText = document.getElementById("uploadText");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const loader = document.getElementById("loader");
+    const resultBox = document.getElementById("resultBox");
+    const errorBox = document.getElementById("errorBox");
+
+    let selectedBase64 = null;
+    let selectedMimeType = "image/jpeg";
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      selectedMimeType = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        preview.src = dataUrl;
+        preview.style.display = "block";
+        uploadText.textContent = "Image prête ! Clique pour changer.";
+        selectedBase64 = dataUrl.split(",")[1];
+        analyzeBtn.disabled = false;
+        resultBox.style.display = "none";
+        errorBox.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    analyzeBtn.addEventListener("click", async () => {
+      if (!selectedBase64) return;
+
+      analyzeBtn.disabled = true;
+      loader.style.display = "block";
+      resultBox.style.display = "none";
+      errorBox.style.display = "none";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            imageBase64: selectedBase64,
+            mimeType: selectedMimeType
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.details || data.error || "Erreur lors de l'analyse.");
+        }
+
+        resultBox.textContent = data.analyse;
+        resultBox.style.display = "block";
+      } catch (err) {
+        errorBox.textContent = "Erreur : " + err.message;
+        errorBox.style.display = "block";
+      } finally {
+        loader.style.display = "none";
+        analyzeBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
