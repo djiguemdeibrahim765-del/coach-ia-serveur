@@ -2,111 +2,629 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coach IA — Analyse de Conversations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mental Fort</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0f1117; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 16px; }
-    .card { width: 100%; max-width: 480px; background: #1a1d27; border: 1px solid #2d3345; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    h1 { font-size: 1.5rem; margin-bottom: 6px; text-align: center; background: linear-gradient(90deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { font-size: 0.9rem; color: #94a3b8; text-align: center; margin-bottom: 20px; }
-    .upload-box { border: 2px dashed #3b4259; border-radius: 12px; padding: 24px 16px; text-align: center; cursor: pointer; transition: 0.2s; margin-bottom: 16px; background: #13161f; }
-    .upload-box:hover { border-color: #60a5fa; }
-    .upload-box input { display: none; }
-    .upload-icon { font-size: 2rem; margin-bottom: 8px; }
-    #preview { width: 100%; max-height: 260px; object-fit: contain; border-radius: 10px; margin-top: 12px; display: none; border: 1px solid #2d3345; }
-    button { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; background: linear-gradient(90deg, #3b82f6, #8b5cf6); color: white; transition: 0.2s; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .loader { display: none; text-align: center; margin-top: 16px; color: #94a3b8; font-size: 0.9rem; }
-    .result { display: none; margin-top: 20px; background: #13161f; border: 1px solid #2d3345; border-radius: 12px; padding: 16px; font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; color: #e2e8f0; }
-    .error { display: none; margin-top: 16px; background: #3b1219; border: 1px solid #7f1d1d; color: #fca5a5; padding: 12px; border-radius: 10px; font-size: 0.9rem; }
+    :root { --red: #E11D48; --red-dark: #BE123C; }
+    * { -webkit-tap-highlight-color: transparent; }
+    body { background: #F3F4F6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; }
+    .app-shell { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #FFFFFF; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.08); overflow-x: hidden; }
+    .screen { display: none; min-height: 100vh; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* Animations */
+    @keyframes popUp { 0% { opacity: 0; transform: translateY(12px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes floatUp { 0% { opacity: 0; transform: translateY(10px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-42px); } }
+    @keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.8); opacity: 0; } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+    @keyframes progressLoad { 0% { width: 0%; } 100% { width: 100%; } }
+    .anim-pop { animation: popUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-float { animation: floatUp 2.2s ease-out infinite; }
+    .anim-ring { animation: pulseRing 1.5s ease-out infinite; }
+    .anim-shake { animation: shake 0.35s ease-in-out infinite; }
+    .anim-progress { animation: progressLoad 1.6s ease-in-out forwards; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Coach IA</h1>
-    <p class="subtitle">Importe une capture d'écran de conversation pour décoder ses vraies intentions.</p>
+<div class="app-shell">
 
-    <label class="upload-box" for="fileInput">
-      <div class="upload-icon">📸</div>
-      <div id="uploadText">Appuie ici pour choisir une capture d'écran</div>
-      <input type="file" id="fileInput" accept="image/*" />
-      <img id="preview" alt="Aperçu" />
-    </label>
-
-    <button id="analyzeBtn" disabled>Analyser la conversation</button>
-
-    <div class="loader" id="loader">Analyse psychologique en cours... (environ 10 secondes)</div>
-    <div class="error" id="errorBox"></div>
-    <div class="result" id="resultBox"></div>
+  <!-- Toast notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Copié dans le presse-papiers !
   </div>
 
-  <script>
-    const API_URL = "https://coach-ia-serveur.onrender.com/analyser";
-    const fileInput = document.getElementById("fileInput");
-    const preview = document.getElementById("preview");
-    const uploadText = document.getElementById("uploadText");
-    const analyzeBtn = document.getElementById("analyzeBtn");
-    const loader = document.getElementById("loader");
-    const resultBox = document.getElementById("resultBox");
-    const errorBox = document.getElementById("errorBox");
+  <!-- 1. PAGE DE DÉCOUVERTE (SCROLLABLE 4 BLOCS) -->
+  <section id="screen-landing" class="screen active">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-5 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+          <path d="M32 54C32 54 10 40 10 23C10 15.8 15.8 10 23 10C27.5 10 30.8 12.6 32 15.5C33.2 12.6 36.5 10 41 10C48.2 10 54 15.8 54 23C54 40 32 54 32 54Z" stroke="#E11D48" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M21 26C21 21 27 21 32 26C37 31 43 31 43 26" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+        <span class="font-black text-lg tracking-tight text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
+      </div>
+      <button onclick="goTo('screen-auth')" class="text-sm font-bold text-gray-700 hover:text-rose-600 px-3 py-1.5 rounded-full border border-gray-200">Connexion</button>
+    </header>
 
-    let selectedBase64 = null;
-    let selectedMimeType = "image/jpeg";
+    <!-- Bloc 1 : Hero + Téléphone animé -->
+    <div class="px-5 pt-7 pb-10 text-center bg-white">
+      <span class="inline-block bg-rose-50 text-rose-600 text-xs font-bold px-3 py-1 rounded-full mb-3">Pour hommes & femmes</span>
+      <h1 class="text-3xl font-black text-gray-900 leading-tight mb-3">Du premier message<br/>au <span class="text-rose-600">vrai rendez-vous</span>.</h1>
+      <p class="text-sm text-gray-500 mb-6 px-2">Envoie ta capture ou ton échange. Trouve exactement quoi répondre et quand proposer un date.</p>
 
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      <!-- Mockup Téléphone Animé -->
+      <div class="relative mx-auto w-[260px] bg-gray-900 rounded-[34px] p-2.5 shadow-2xl border-4 border-gray-800 mb-7">
+        <div class="bg-white rounded-[26px] h-[340px] flex flex-col overflow-hidden relative">
+          <div class="bg-white border-b border-gray-100 px-3 py-2 flex items-center gap-2">
+            <div class="w-7 h-7 rounded-full bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center">A</div>
+            <div class="text-left">
+              <div class="text-xs font-bold text-gray-900">Aïcha</div>
+              <div class="text-[10px] text-green-500 font-medium">En ligne</div>
+            </div>
+          </div>
+          <div id="hero-chat" class="flex-1 p-3 space-y-2 overflow-hidden flex flex-col justify-start text-left bg-gray-50"></div>
+          <!-- Mini capture popup -->
+          <div id="hero-snap" class="hidden absolute bottom-3 left-3 w-24 bg-white rounded-xl shadow-xl border-2 border-rose-500 p-1.5 anim-pop">
+            <div class="text-[9px] font-bold text-rose-600 mb-0.5">Capture ajoutée</div>
+            <div class="h-1.5 bg-gray-200 rounded w-full mb-1"></div>
+            <div class="h-1.5 bg-rose-200 rounded w-2/3"></div>
+          </div>
+          <!-- Loading bar overlay -->
+          <div id="hero-loading" class="hidden absolute inset-0 bg-white/95 flex flex-col items-center justify-center p-4">
+            <div class="text-xs font-bold text-gray-900 mb-2">On lit la conversation...</div>
+            <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-rose-600 rounded-full anim-progress"></div>
+            </div>
+          </div>
+          <!-- Suggested reply overlay -->
+          <div id="hero-reply" class="hidden absolute inset-x-2 bottom-2 bg-rose-600 text-white p-3 rounded-2xl shadow-xl text-left anim-pop">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-rose-100 mb-1">Réponse suggérée</div>
+            <div class="text-xs font-semibold leading-snug">« En face tu risques de moins te plaindre 😉 »</div>
+          </div>
+        </div>
+      </div>
 
-      selectedMimeType = file.type || "image/jpeg";
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = reader.result;
-        preview.src = dataUrl;
-        preview.style.display = "block";
-        uploadText.textContent = "Image prête ! Clique pour changer.";
-        selectedBase64 = dataUrl.split(",")[1];
-        analyzeBtn.disabled = false;
-        resultBox.style.display = "none";
-        errorBox.style.display = "none";
-      };
-      reader.readAsDataURL(file);
+      <button onclick="startTunnel()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg shadow-rose-200 active:scale-[0.98] transition">
+        C’est parti
+      </button>
+    </div>
+
+    <!-- Bloc 2 : De ta capture à ta réponse -->
+    <div class="px-5 py-10 bg-gray-50 border-t border-gray-100">
+      <h2 class="text-2xl font-black text-gray-900 mb-5 leading-tight">De ta capture<br/>à <span class="text-rose-600">ta réponse</span>.</h2>
+      <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm mb-2">
+        <div class="text-[11px] font-bold text-gray-400 uppercase mb-1.5">Message reçu</div>
+        <div class="bg-gray-100 text-gray-800 text-sm font-medium p-3 rounded-2xl rounded-tl-sm">
+          « tu parles bien. en vrai, tu assumes ? »
+        </div>
+      </div>
+      <div class="flex justify-center my-1">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border-2 border-rose-500 shadow-sm mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black text-gray-900">Analyse <span class="text-rose-600">Mental Fort</span></span>
+          <span class="text-[10px] font-bold bg-rose-50 text-rose-600 px-2 py-0.5 rounded-full">Défi</span>
+        </div>
+        <p class="text-xs text-gray-500 mb-3">Elle te teste pour voir si tu es sûr de toi. Propose du concret avec humour.</p>
+        <div class="bg-rose-600 text-white text-sm font-semibold p-3 rounded-xl">
+          « Jeudi 19h au café ? Tu verras par toi-même. »
+        </div>
+      </div>
+      <button onclick="startTunnel()" class="w-full bg-gray-900 text-white font-bold py-3.5 rounded-2xl">Analyser ma conversation</button>
+    </div>
+
+    <!-- Bloc 3 : FAQ -->
+    <div class="px-5 py-10 bg-white border-t border-gray-100">
+      <h2 class="text-2xl font-black text-gray-900 mb-5">Avant de te lancer.</h2>
+      <div class="divide-y divide-gray-200 border-y border-gray-200">
+        <div>
+          <button onclick="toggleFaq(0)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
+            Ça marche sur quelle appli ? <span id="faq-icon-0" class="text-rose-600 text-lg">+</span>
+          </button>
+          <p id="faq-body-0" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">WhatsApp, Snapchat, Instagram… Importe une capture d’écran ou colle directement votre échange.</p>
+        </div>
+        <div>
+          <button onclick="toggleFaq(1)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
+            Je dois connecter mes comptes ? <span id="faq-icon-1" class="text-rose-600 text-lg">+</span>
+          </button>
+          <p id="faq-body-1" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">Non, jamais. Tu restes 100 % anonyme et tu gardes le contrôle total de tes discussions.</p>
+        </div>
+        <div>
+          <button onclick="toggleFaq(2)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
+            Comment fonctionne l’abonnement ? <span id="faq-icon-2" class="text-rose-600 text-lg">+</span>
+          </button>
+          <p id="faq-body-2" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">Tu démarres avec 20 crédits offerts dès l’inscription. Ensuite, recharge simple sans engagement (Wave, Orange Money et MTN bientôt disponibles).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloc 4 : CTA final & Footer -->
+    <div class="px-5 py-10 bg-gray-50 text-center border-t border-gray-100">
+      <h2 class="text-2xl font-black text-gray-900 mb-5">Ta prochaine réponse<br/><span class="text-rose-600">commence ici.</span></h2>
+      <button onclick="startTunnel()" class="w-full bg-rose-600 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-rose-200 mb-8">C’est parti</button>
+      <div class="font-black text-base text-gray-900 mb-2">MENTAL <span class="text-rose-600">FORT</span></div>
+      <div class="text-[11px] text-gray-400">Conditions · Remboursement · Contact · © 2026 MENTAL FORT</div>
+    </div>
+  </section>
+
+  <!-- 2. TUNNEL ANIMÉ (3 ACTES) -->
+  <section id="screen-tunnel" class="screen bg-white">
+    <div class="p-4 flex items-center justify-between border-b border-gray-100">
+      <button onclick="prevAct()" class="text-sm font-bold text-gray-500">← Retour</button>
+      <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
+      <span id="act-counter" class="text-xs font-bold text-gray-400">01 / 03</span>
+    </div>
+    <div class="w-full h-1.5 bg-gray-100">
+      <div id="tunnel-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 33%"></div>
+    </div>
+
+    <div class="flex-1 flex flex-col justify-between p-6">
+      <!-- Acte 1 -->
+      <div id="act-1" class="flex-1 flex flex-col justify-center">
+        <div class="relative h-64 bg-gray-50 rounded-3xl border border-gray-100 p-4 flex items-end justify-between overflow-hidden mb-6">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-black text-lg mb-1">L</div>
+            <div class="w-10 h-16 bg-gray-900 rounded-t-2xl"></div>
+          </div>
+          <div class="absolute left-20 top-6 flex flex-col gap-1.5">
+            <div class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full anim-pop">Allô ?</div>
+            <div class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full anim-pop" style="animation-delay:.3s">Tu dors ?</div>
+            <div class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full anim-pop" style="animation-delay:.6s">T’es là ?</div>
+            <div class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full anim-pop" style="animation-delay:.9s">??</div>
+          </div>
+          <div class="flex flex-col items-center relative">
+            <div class="absolute -top-9 right-0 bg-white border border-rose-200 text-rose-600 text-[11px] font-black px-2.5 py-1 rounded-full shadow-sm animate-pulse">✓✓ Vu</div>
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-lg mb-1">E</div>
+            <div class="w-10 h-16 bg-rose-600 rounded-t-2xl"></div>
+          </div>
+        </div>
+        <div class="text-xs font-black text-rose-600 tracking-wider uppercase mb-2">Acte 01</div>
+        <h2 class="text-2xl font-black text-gray-900 leading-tight mb-2">Tu rames pendant qu’on te laisse <span class="text-rose-600">en vu</span>.</h2>
+        <p class="text-sm text-gray-500">Envoyer plusieurs messages d’affilée fait chuter l’attirance instantanément.</p>
+      </div>
+
+      <!-- Acte 2 -->
+      <div id="act-2" class="hidden flex-1 flex-col justify-center">
+        <div class="relative h-64 bg-gray-50 rounded-3xl border border-gray-100 p-4 flex items-end justify-between overflow-hidden mb-6">
+          <div class="flex flex-col items-center relative">
+            <div class="absolute -top-6 -right-8 w-8 h-8 rounded-full border-2 border-rose-500 anim-ring"></div>
+            <div class="w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-black text-lg mb-1 anim-shake">L</div>
+            <div class="w-10 h-16 bg-gray-900 rounded-t-2xl"></div>
+          </div>
+          <div class="absolute right-12 top-16 text-rose-600 font-black text-lg anim-float">ha</div>
+          <div class="absolute right-20 top-24 text-rose-500 font-black text-base anim-float" style="animation-delay:.7s">ha</div>
+          <div class="absolute right-8 top-28 text-rose-400 font-black text-sm anim-float" style="animation-delay:1.2s">ha</div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black text-lg mb-1">E</div>
+            <div class="w-10 h-16 bg-rose-600 rounded-t-2xl"></div>
+          </div>
+        </div>
+        <div class="text-xs font-black text-rose-600 tracking-wider uppercase mb-2">Acte 02</div>
+        <h2 class="text-2xl font-black text-gray-900 leading-tight mb-2">Tu réponds en 10 secondes. <span class="text-rose-600">Zéro mystère.</span></h2>
+        <p class="text-sm text-gray-500">Quand tu es trop disponible, l’autre sait déjà qu’il t’a acquis.</p>
+      </div>
+
+      <!-- Acte 3 -->
+      <div id="act-3" class="hidden flex-1 flex-col justify-center">
+        <div class="relative h-64 bg-gray-50 rounded-3xl border border-gray-100 p-4 flex items-end justify-between overflow-hidden mb-6">
+          <div class="flex flex-col items-center opacity-35">
+            <div class="w-10 h-10 rounded-full bg-gray-400 text-white flex items-center justify-center font-black mb-1">L</div>
+            <div class="w-8 h-12 bg-gray-400 rounded-t-xl"></div>
+          </div>
+          <div class="flex items-end gap-3 relative">
+            <div class="absolute -top-12 right-6 text-rose-500 text-xl anim-float">❤️</div>
+            <div class="absolute -top-8 right-12 text-rose-400 text-sm anim-float" style="animation-delay:.8s">❤️</div>
+            <div class="flex flex-col items-center">
+              <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-black mb-1">E</div>
+              <div class="w-9 h-14 bg-rose-500 rounded-t-2xl"></div>
+            </div>
+            <div class="flex flex-col items-center relative">
+              <div class="absolute -top-8 bg-rose-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow">TOP 1 %</div>
+              <div class="w-12 h-12 rounded-full bg-gray-900 text-white flex items-center justify-center font-black mb-1">★</div>
+              <div class="w-10 h-16 bg-rose-600 rounded-t-2xl"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-xs font-black text-rose-600 tracking-wider uppercase mb-2">Acte 03</div>
+        <h2 class="text-2xl font-black text-gray-900 leading-tight mb-2">Le top 1 % garde son calme et <span class="text-rose-600">inverse les rôles</span>.</h2>
+        <p class="text-sm text-gray-500">On va te montrer exactement quoi répondre à chaque situation.</p>
+      </div>
+
+      <button id="tunnel-btn" onclick="nextAct()" class="w-full bg-rose-600 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-rose-200 mt-4">
+        Voir pourquoi ça bloque
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. TRANSITION + INSCRIPTION -->
+  <section id="screen-auth" class="screen bg-white p-6 justify-between">
+    <div class="pt-8 text-center">
+      <div class="w-16 h-16 mx-auto bg-rose-50 rounded-2xl flex items-center justify-center mb-5">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+          <path d="M32 54C32 54 10 40 10 23C10 15.8 15.8 10 23 10C27.5 10 30.8 12.6 32 15.5C33.2 12.6 36.5 10 41 10C48.2 10 54 15.8 54 23C54 40 32 54 32 54Z" stroke="#E11D48" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="text-3xl font-black text-gray-900 mb-2">Lance-toi dès<br/><span class="text-rose-600">maintenant</span></h2>
+      <p class="text-sm text-gray-500 mb-4">Crée ton compte en 10 secondes et débloque tes <strong class="text-gray-900">20 crédits offerts</strong>.</p>
+      <div class="inline-block bg-rose-50 text-rose-600 text-xs font-extrabold px-3 py-1.5 rounded-full">🎁 20 crédits offerts à l’inscription</div>
+    </div>
+
+    <div class="space-y-3 pb-4">
+      <button onclick="goTo('screen-onboarding')" class="w-full bg-white border-2 border-gray-200 text-gray-900 font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 hover:border-gray-300">
+        Continuer avec Google
+      </button>
+      <button onclick="goTo('screen-onboarding')" class="w-full bg-rose-600 text-white font-extrabold py-3.5 rounded-2xl shadow-lg shadow-rose-200">
+        Continuer avec Email
+      </button>
+      <button onclick="goTo('screen-landing')" class="w-full text-xs font-semibold text-gray-400 py-2">Retour à l’accueil</button>
+    </div>
+  </section>
+
+  <!-- 4. ONBOARDING SIMPLIFIÉ -->
+  <section id="screen-onboarding" class="screen bg-white p-6 justify-between">
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
+        <span class="text-xs font-bold text-rose-600">Profil rapide</span>
+      </div>
+      <h2 class="text-2xl font-black text-gray-900 mb-1">Personnalise ton coach</h2>
+      <p class="text-xs text-gray-500 mb-6">30 secondes pour adapter les réponses à ton style.</p>
+
+      <div class="space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Ton prénom</label>
+          <input id="input-name" type="text" placeholder="Ex: Ibrahim" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Tu es</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="pickBtn(this, 'gender')" class="gender-btn py-2.5 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-bold">Un homme</button>
+            <button onclick="pickBtn(this, 'gender')" class="gender-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-bold">Une femme</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Tu cherches à plaire à</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="pickBtn(this, 'pref')" class="pref-btn py-2.5 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-bold">Femmes</button>
+            <button onclick="pickBtn(this, 'pref')" class="pref-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-xs font-bold">Hommes</button>
+            <button onclick="pickBtn(this, 'pref')" class="pref-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-xs font-bold">Les deux</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1.5">Ton plus grand blocage</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="pickBtn(this, 'block')" class="block-btn py-2.5 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-bold">Éviter le « Vu »</button>
+            <button onclick="pickBtn(this, 'block')" class="block-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-xs font-bold">Lancer la discussion</button>
+            <button onclick="pickBtn(this, 'block')" class="block-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-xs font-bold">Aborder en vrai</button>
+            <button onclick="pickBtn(this, 'block')" class="block-btn py-2.5 rounded-xl border border-gray-200 text-gray-600 text-xs font-bold">Proposer un date</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="finishOnboarding()" class="w-full bg-rose-600 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-rose-200 mt-6">
+      Accéder à Mental Fort
+    </button>
+  </section>
+
+  <!-- 5. APPLICATION PRINCIPALE (4 ONGLETS) -->
+  <section id="screen-app" class="screen bg-gray-50">
+    <!-- Top bar -->
+    <div class="sticky top-0 z-20 bg-white border-b border-gray-100 px-5 py-3 flex items-center justify-between">
+      <span class="font-black text-base text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
+      <div class="bg-rose-50 text-rose-600 text-xs font-black px-3 py-1 rounded-full">
+        <span id="credit-badge">20</span> crédits
+      </div>
+    </div>
+
+    <!-- Contenu des onglets -->
+    <div class="flex-1 overflow-y-auto pb-24 p-4">
+
+      <!-- Onglet 1 : RÉPONDRE -->
+      <div id="tab-repondre" class="tab-pane space-y-4">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-black text-gray-400 uppercase tracking-wider">Tes dossiers</h3>
+            <button onclick="addDossier()" class="text-xs font-bold text-rose-600">+ Nouveau</button>
+          </div>
+          <div id="dossier-list" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+            <button onclick="selectDossier(this, 'Aïcha')" class="dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">Aïcha</button>
+            <button onclick="selectDossier(this, 'Fatou')" class="dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold">Fatou</button>
+            <button onclick="selectDossier(this, 'Sarah')" class="dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold">Sarah</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-black text-gray-900">Discussion avec <span id="active-dossier" class="text-rose-600">Aïcha</span></span>
+            <button onclick="copyText('Capture simulée ajoutée !')" class="text-[11px] font-bold bg-gray-100 px-2.5 py-1 rounded-lg text-gray-600">📷 Capture</button>
+          </div>
+          <textarea id="msg-input" rows="3" placeholder="Colle le dernier message reçu..." class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-rose-500">Tu fais toujours le malin par message comme ça ?</textarea>
+          
+          <div>
+            <div class="text-[11px] font-bold text-gray-400 uppercase mb-1.5">Choisis ton ton</div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-bold">Taquin</button>
+              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Confiant</button>
+              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Direct</button>
+              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Calme</button>
+            </div>
+          </div>
+
+          <button onclick="generateReplies()" class="w-full bg-rose-600 text-white font-extrabold py-3.5 rounded-xl shadow-md shadow-rose-100">
+            Générer la réponse (-1 crédit)
+          </button>
+        </div>
+
+        <div id="replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-100">
+          <div class="text-xs font-bold text-gray-700 mb-2">Analyse du message...</div>
+          <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+            <div class="h-full bg-rose-600 anim-progress"></div>
+          </div>
+        </div>
+
+        <div id="replies-box" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Onglet 2 : ABORDER -->
+      <div id="tab-aborder" class="tab-pane hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+          <h2 class="text-lg font-black text-gray-900 mb-1">Guide de poche</h2>
+          <p class="text-xs text-gray-500">Des phrases simples et naturelles pour aborder dans la vraie vie.</p>
+        </div>
+        <div class="space-y-3" id="aborder-list">
+          <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">Dans la rue</span>
+            <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Excuse-moi 10 secondes, je passais et ton style m’a interpellé. Je voulais juste te saluer. »</p>
+            <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">En soirée / Maquis</span>
+            <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Entre nous, tu es venue pour la musique ou pour vérifier qui est le plus intéressant ici ? »</p>
+            <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+            <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">À la fac / Au travail</span>
+            <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Tu as toujours cette énergie concentrée ou c’est juste aujourd’hui ? »</p>
+            <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Onglet 3 : COACH -->
+      <div id="tab-coach" class="tab-pane hidden flex flex-col h-[calc(100vh-150px)]">
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-2">
+          <button onclick="askCoach('Elle me laisse en vu depuis 2 jours')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Elle me laisse en vu</button>
+          <button onclick="askCoach('Comment proposer un date ?')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Proposer un date</button>
+          <button onclick="askCoach('Elle dit avoir un copain')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Elle a un copain</button>
+        </div>
+        <div id="coach-chat" class="flex-1 overflow-y-auto space-y-2.5 pr-1 mb-3">
+          <div class="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-800 max-w-[85%]">
+            Salut ! Pose-moi n’importe quelle question sur ta situation, je te réponds directement.
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <input id="coach-input" type="text" placeholder="Écris ta question..." class="flex-1 bg-white border border-gray-200 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-rose-500" />
+          <button onclick="sendCoach()" class="bg-rose-600 text-white font-bold px-4 rounded-xl">Envoyer</button>
+        </div>
+      </div>
+
+      <!-- Onglet 4 : TOI -->
+      <div id="tab-toi" class="tab-pane hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-rose-600 text-white font-black text-xl flex items-center justify-center" id="profile-avatar">U</div>
+          <div>
+            <div class="text-lg font-black text-gray-900" id="profile-name">Utilisateur</div>
+            <div class="text-xs text-gray-500">Membre Mental Fort</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="text-xs font-bold text-gray-400 uppercase mb-1">Solde actuel</div>
+          <div class="text-3xl font-black text-rose-600 mb-3"><span id="profile-credits">20</span> crédits</div>
+          <div class="text-xs font-bold text-gray-700 mb-2">Moyens de paiement bientôt disponibles</div>
+          <div class="flex gap-2">
+            <span class="bg-blue-50 text-blue-700 text-xs font-black px-3 py-1 rounded-lg">Wave</span>
+            <span class="bg-orange-50 text-orange-600 text-xs font-black px-3 py-1 rounded-lg">Orange Money</span>
+            <span class="bg-yellow-50 text-yellow-700 text-xs font-black px-3 py-1 rounded-lg">MTN</span>
+          </div>
+        </div>
+        <button onclick="startTunnel()" class="w-full bg-white border border-gray-200 text-gray-800 font-bold py-3.5 rounded-2xl">Revoir le tunnel animé</button>
+      </div>
+    </div>
+
+    <!-- Barre de navigation fixe en bas (4 onglets) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-200 grid grid-cols-4 py-2 px-1 z-30">
+      <button onclick="switchTab('repondre', this)" class="nav-btn flex flex-col items-center gap-0.5 text-rose-600 font-bold text-[11px]">
+        <span class="text-lg">💬</span>Répondre
+      </button>
+      <button onclick="switchTab('aborder', this)" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-semibold text-[11px]">
+        <span class="text-lg">📖</span>Aborder
+      </button>
+      <button onclick="switchTab('coach', this)" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-semibold text-[11px]">
+        <span class="text-lg">🧠</span>Coach
+      </button>
+      <button onclick="switchTab('toi', this)" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-semibold text-[11px]">
+        <span class="text-lg">👤</span>Toi
+      </button>
+    </nav>
+  </section>
+
+</div>
+
+<script>
+  let credits = 20;
+  let currentAct = 1;
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.style.opacity = '1';
+    setTimeout(() => t.style.opacity = '0', 1800);
+  }
+
+  function copyText(txt) {
+    navigator.clipboard?.writeText(txt);
+    showToast('Copié !');
+  }
+
+  // Hero phone animation loop
+  const heroMsgs = [
+    { me: false, text: "T’as une grande bouche par message 😅" },
+    { me: true, text: "En face tu risques de moins te plaindre" },
+    { me: false, text: "mdrr viens me le dire alors" }
+  ];
+  function runHeroAnim() {
+    const chat = document.getElementById('hero-chat');
+    const snap = document.getElementById('hero-snap');
+    const load = document.getElementById('hero-loading');
+    const reply = document.getElementById('hero-reply');
+    chat.innerHTML = ''; snap.classList.add('hidden'); load.classList.add('hidden'); reply.classList.add('hidden');
+
+    heroMsgs.forEach((m, i) => {
+      setTimeout(() => {
+        const b = document.createElement('div');
+        b.className = `text-[11px] font-medium px-3 py-1.5 rounded-2xl max-w-[85%] anim-pop ${m.me ? 'bg-rose-600 text-white self-end rounded-br-sm' : 'bg-white border border-gray-200 text-gray-800 self-start rounded-bl-sm'}`;
+        b.innerText = m.text;
+        chat.appendChild(b);
+      }, (i + 1) * 900);
     });
+    setTimeout(() => snap.classList.remove('hidden'), 3600);
+    setTimeout(() => { snap.classList.add('hidden'); load.classList.remove('hidden'); }, 4900);
+    setTimeout(() => { load.classList.add('hidden'); reply.classList.remove('hidden'); }, 6500);
+    setTimeout(runHeroAnim, 9500);
+  }
+  runHeroAnim();
 
-    analyzeBtn.addEventListener("click", async () => {
-      if (!selectedBase64) return;
+  function toggleFaq(i) {
+    const body = document.getElementById('faq-body-' + i);
+    const icon = document.getElementById('faq-icon-' + i);
+    const open = !body.classList.contains('hidden');
+    body.classList.toggle('hidden');
+    icon.innerText = open ? '+' : '−';
+  }
 
-      analyzeBtn.disabled = true;
-      loader.style.display = "block";
-      resultBox.style.display = "none";
-      errorBox.style.display = "none";
+  function startTunnel() {
+    currentAct = 1;
+    renderAct();
+    goTo('screen-tunnel');
+  }
 
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            imageBase64: selectedBase64,
-            mimeType: selectedMimeType
-          })
-        });
-
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          throw new Error(data.details || data.error || "Erreur lors de l'analyse.");
-        }
-
-        resultBox.textContent = data.analyse;
-        resultBox.style.display = "block";
-      } catch (err) {
-        errorBox.textContent = "Erreur : " + err.message;
-        errorBox.style.display = "block";
-      } finally {
-        loader.style.display = "none";
-        analyzeBtn.disabled = false;
-      }
+  function renderAct() {
+    [1,2,3].forEach(n => {
+      const el = document.getElementById('act-' + n);
+      el.classList.toggle('hidden', n !== currentAct);
+      if (n === currentAct) el.classList.add('flex');
     });
-  </script>
+    document.getElementById('act-counter').innerText = `0${currentAct} / 03`;
+    document.getElementById('tunnel-progress').style.width = `${currentAct * 33.3}%`;
+    const btn = document.getElementById('tunnel-btn');
+    btn.innerText = currentAct === 1 ? 'Voir pourquoi ça bloque' : currentAct === 2 ? 'Voir ce que fait le top 1 %' : 'Inverser les rôles';
+  }
+
+  function nextAct() {
+    if (currentAct < 3) { currentAct++; renderAct(); }
+    else goTo('screen-auth');
+  }
+  function prevAct() {
+    if (currentAct > 1) { currentAct--; renderAct(); }
+    else goTo('screen-landing');
+  }
+
+  function pickBtn(el, group) {
+    document.querySelectorAll('.' + group + '-btn').forEach(b => {
+      b.classList.remove('border-2', 'border-rose-600', 'bg-rose-50', 'text-rose-600');
+      b.classList.add('border', 'border-gray-200', 'text-gray-600');
+    });
+    el.classList.remove('border', 'border-gray-200', 'text-gray-600');
+    el.classList.add('border-2', 'border-rose-600', 'bg-rose-50', 'text-rose-600');
+  }
+
+  function finishOnboarding() {
+    const name = document.getElementById('input-name').value.trim() || 'Champion';
+    document.getElementById('profile-name').innerText = name;
+    document.getElementById('profile-avatar').innerText = name[0].toUpperCase();
+    goTo('screen-app');
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+    document.getElementById('tab-' + name).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.remove('text-rose-600', 'font-bold');
+      b.classList.add('text-gray-400', 'font-semibold');
+    });
+    btn.classList.remove('text-gray-400', 'font-semibold');
+    btn.classList.add('text-rose-600', 'font-bold');
+  }
+
+  function selectDossier(btn, name) {
+    document.querySelectorAll('.dossier-chip').forEach(c => {
+      c.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold';
+    });
+    btn.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold';
+    document.getElementById('active-dossier').innerText = name;
+  }
+
+  function addDossier() {
+    const name = prompt('Prénom du contact :');
+    if (!name) return;
+    const btn = document.createElement('button');
+    btn.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold';
+    btn.innerText = name;
+    btn.onclick = () => selectDossier(btn, name);
+    document.getElementById('dossier-list').appendChild(btn);
+    selectDossier(btn, name);
+  }
+
+  function generateReplies() {
+    if (credits <= 0) { showToast('Plus de crédits !'); return; }
+    credits--;
+    document.getElementById('credit-badge').innerText = credits;
+    document.getElementById('profile-credits').innerText = credits;
+    const box = document.getElementById('replies-box');
+    const load = document.getElementById('replies-loading');
+    box.innerHTML = ''; load.classList.remove('hidden');
+    setTimeout(() => {
+      load.classList.add('hidden');
+      const items = [
+        "Je garde le meilleur pour quand on se voit en vrai 😉",
+        "Seulement avec celles qui méritent que je fasse un effort.",
+        "On vérifie ça autour d’un verre jeudi ?"
+      ];
+      box.innerHTML = items.map((t, i) => `
+        <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm anim-pop" style="animation-delay:${i*0.1}s">
+          <div class="text-[10px] font-black text-rose-600 uppercase mb-1">Option ${i+1}</div>
+          <p class="text-sm font-semibold text-gray-900 mb-2">${t}</p>
+          <button onclick="copyText('${t.replace(/'/g, "\\'")}')" class="text-xs font-bold text-rose-600">Copier</button>
+        </div>
+      `).join('');
+    }, 1200);
+  }
+
+  function askCoach(q) {
+    const chat = document.getElementById('coach-chat');
+    chat.innerHTML += `<div class="bg-rose-600 text-white p-3 rounded-2xl rounded-tr-sm text-sm max-w-[85%] ml-auto">${q}</div>`;
+    setTimeout(() => {
+      const a = "Ne relance pas. Laisse passer 2-3 jours, puis envoie une phrase légère qui ne demande rien (humour ou observation). Garde toujours ton calme.";
+      chat.innerHTML += `<div class="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-800 max-w-[85%]">${a}</div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }, 500);
+  }
+  function sendCoach() {
+    const inp = document.getElementById('coach-input');
+    if (!inp.value.trim()) return;
+    askCoach(inp.value.trim());
+    inp.value = '';
+  }
+</script>
 </body>
 </html>
