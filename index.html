@@ -3,1043 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mental Fort — Coach & Analyse</title>
+  <title>Mental Fort</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --mf-bg: #ffffff;
       --mf-red: #e11d48;
       --mf-red-dark: #be123c;
-      --mf-ink: #111827;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--mf-bg);
-      color: var(--mf-ink);
-    }
-
-    /* 1. Couverture scrollable (longue, libre) */
-    #mf-cover {
-      min-height: 100vh;
-      background: #ffffff;
-    }
-
-    /* 2. Tunnel verrouillé : zéro scroll obligatoire, CTA toujours visible */
-    .mf-tunnel-shell {
-      height: 100dvh;
-      min-height: 100vh;
-      max-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
       background: #ffffff;
       color: #111827;
-    }
-
-    .mf-tunnel-header {
-      flex: 0 0 auto;
-      padding: 10px 16px 8px;
-      border-bottom: 1px solid #f3f4f6;
-    }
-
-    .mf-tunnel-body {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 10px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .mf-tunnel-footer {
-      flex: 0 0 auto;
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
-      background: #ffffff;
-      border-top: 1px solid #f3f4f6;
-    }
-
-    .mf-cta-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 9999px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      background: var(--mf-red-dark);
-      color: #ffffff;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .mf-cta-btn:hover {
-      background: #9f1239;
-    }
-
-    .option-card.selected {
-      border-color: var(--mf-red) !important;
-      background: #fff1f2 !important;
-    }
-
-    .wa-chat {
-      background-color: #efeae2;
-      background-image:
-        radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
-        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(8px) scale(0.95); opacity: 0; }
-      20% { opacity: 1; }
-      100% { transform: translateY(-22px) scale(1.03); opacity: 0; }
-    }
-
-    .bubble-float {
-      animation: floatUp 2.4s ease-in-out infinite;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ==================== COUVERTURE SCROLLABLE ==================== -->
-  <section id="mf-cover" class="mx-auto max-w-md px-5 py-8 flex flex-col gap-6">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-black">♥</span>
-        <span class="text-sm font-black tracking-widest uppercase">MENTAL <span class="text-rose-600">FORT</span></span>
-      </div>
-      <span class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
-        Aperçu complet
-      </span>
-    </div>
-
-    <div class="rounded-3xl border border-gray-200 p-6 shadow-sm">
-      <p class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600 mb-2">
-        Guide d’usage
-      </p>
-      <h1 class="text-3xl font-black leading-tight tracking-tight mb-3">
-        Arrête de ramer sur les <span class="text-rose-600">« Vu »</span>. Reprends le cadre.
-      </h1>
-      <p class="text-sm text-gray-600 leading-relaxed">
-        Mental Fort analyse tes captures de discussion, détecte ton niveau réel sans te laisser tricher, et te donne des réponses calibrées pour garder l’avantage.
-      </p>
-    </div>
-
-    <div class="space-y-3">
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">01 • Les 3 actes en 3D</div>
-        <p class="text-sm text-gray-700">Visualise l’erreur du double message, la sur-disponibilité, puis la posture du Top 1 %.</p>
-      </div>
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">02 • Test de confrontation</div>
-        <p class="text-sm text-gray-700">Face à une vraie conversation WhatsApp laissée en vu, choisis ta réaction.</p>
-      </div>
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">03 • Diagnostic IA & Coach</div>
-        <p class="text-sm text-gray-700">L’IA tranche ton profil automatiquement puis personnalise ton coach étape par étape.</p>
-      </div>
-    </div>
-
-    <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 text-xs text-gray-600 leading-relaxed">
-      <strong class="text-gray-900">Astuce déploiement :</strong> dépose <code class="font-bold">acte1.mp4</code>, <code class="font-bold">acte2.mp4</code> et <code class="font-bold">acte3.mp4</code> à côté de ce fichier sur GitHub Pages pour activer les 3 vidéos en boucle.
-    </div>
-
-    <div class="pt-2 pb-6">
-      <button type="button" onclick="startTunnel()" class="mf-cta-btn">
-        Let’s go
-      </button>
-    </div>
-  </section>
-
-  <!-- ==================== TUNNEL VERROUILLÉ (100dvh) ==================== -->
-  <section id="mf-tunnel" class="mf-tunnel-shell hidden mx-auto max-w-md">
-    <!-- En-tête fixe -->
-    <div class="mf-tunnel-header">
-      <div class="flex items-center justify-between mb-2">
-        <button id="t-back" type="button" onclick="tunnelPrev()" class="text-xs font-bold text-gray-500 hover:text-gray-900">
-          ← Retour
-        </button>
-        <span id="t-step-label" class="text-[11px] font-black uppercase tracking-widest text-rose-600">
-          Acte 01 / 06
-        </span>
-        <button type="button" onclick="resetToCover()" class="text-[11px] font-bold text-gray-400 hover:text-gray-700">
-          Accueil
-        </button>
-      </div>
-      <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-        <div id="t-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 16%;"></div>
-      </div>
-    </div>
-
-    <!-- Corps (contenu compact, sans scroll obligatoire) -->
-    <div class="mf-tunnel-body">
-
-      <!-- ÉTAPE 0 : ACTE 01 -->
-      <div class="t-step flex flex-col gap-3" data-step="0">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte1.mp4"></video>
-          <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">Tu dors ?</span>
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.4s">Allô ?</span>
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.8s">??</span>
-          </div>
-          <div class="absolute top-2.5 right-2.5 bg-white/95 border border-rose-200 text-rose-600 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow">
-            ✓✓ Vu
-          </div>
-        </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 01</p>
-          <h2 class="text-xl font-black leading-snug">Tu rames pendant qu’elle te <span class="text-rose-600">laisse en vu.</span></h2>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 1 : ACTE 02 -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="1">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte2.mp4"></video>
-          <div class="absolute top-2.5 right-2.5 flex flex-col items-end gap-1">
-            <span class="bubble-float bg-white/95 text-rose-600 text-xs font-black px-2 py-0.5 rounded-full shadow">ha</span>
-            <span class="bubble-float bg-white/95 text-rose-600 text-sm font-black px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.5s">ha</span>
-          </div>
-        </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 02</p>
-          <h2 class="text-lg font-black leading-snug">Tu réponds en 10 secondes comme un chien qui attend sa gamelle.</h2>
-          <p class="text-xs font-bold text-rose-600 mt-0.5">Zéro mystère, zéro attirance.</p>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 2 : ACTE 03 -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="2">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte3.mp4"></video>
-          <div class="absolute top-2.5 left-2.5 bg-gray-950 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow">
-            👑 TOP 1 %
-          </div>
-          <div class="absolute top-2.5 right-2.5 flex gap-1">
-            <span class="bubble-float bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">♥</span>
-            <span class="bubble-float bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow" style="animation-delay:0.6s">♥</span>
-          </div>
-        </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 03</p>
-          <h2 class="text-base font-black leading-snug">
-            Un mec du top 1 % coupe l’attention gratuite, pique son ego et la laisse courir.
-          </h2>
-          <p class="text-xs font-semibold text-rose-600 mt-0.5">On va te montrer comment faire maintenant.</p>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 3 : TEST DE CONFRONTATION (WhatsApp) -->
-      <div class="t-step hidden flex flex-col gap-2.5" data-step="3">
-        <div class="text-center">
-          <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full">
-            Test de confrontation
-          </span>
-          <p class="text-[11px] text-gray-500 mt-1">Face à cette situation, tu réponds quoi ?</p>
-        </div>
-
-        <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-          <div class="bg-[#075e54] text-white px-3 py-2 flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full bg-[#128c7e] flex items-center justify-center font-bold text-xs">S</div>
-            <div class="leading-tight">
-              <div class="text-xs font-semibold">Sarah</div>
-              <div class="text-[10px] text-emerald-100">en ligne il y a 4h</div>
-            </div>
-          </div>
-          <div class="wa-chat px-3 py-3.5 flex flex-col items-end justify-center">
-            <div class="bg-[#d9fdd3] text-[#111b21] px-3 py-1.5 rounded-xl rounded-tr-sm text-xs font-medium shadow-sm">
-              T’es dispo cette semaine ?
-              <div class="flex items-center justify-end gap-1 mt-0.5 text-[10px] text-[#667781]">
-                <span>14:22</span>
-                <span class="text-[#53bdeb] font-black tracking-tighter">✓✓</span>
-              </div>
-            </div>
-            <span class="mt-1.5 bg-white/90 text-rose-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              Vu il y a 4h
-            </span>
-          </div>
-        </div>
-
-        <h2 class="text-xl font-black text-center leading-tight">
-          Tu fais quoi <span class="text-rose-600">maintenant ?</span>
-        </h2>
-
-        <div class="space-y-2">
-          <button type="button" data-choice="A" onclick="pickConfrontation(this)"
-            class="option-card w-full p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-7 h-7 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">A</span>
-            <span class="text-xs font-bold text-gray-900">Je lui renvoie un petit « tu dors ? »</span>
-          </button>
-          <button type="button" data-choice="B" onclick="pickConfrontation(this)"
-            class="option-card w-full p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-7 h-7 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">B</span>
-            <span class="text-xs font-bold text-gray-900">Rien du tout, je passe à une autre</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 4 : DIAGNOSTIC IA (Verrouillé, sans choix manuel) -->
-      <div class="t-step hidden flex flex-col gap-2.5" data-step="4">
-        <div class="text-center">
-          <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full">
-            Diagnostic IA • Mental Fort
-          </span>
-          <h2 class="text-xl font-black leading-tight mt-1">
-            Voici l’état de <span class="text-rose-600">ton niveau.</span>
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-2.5 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
-          <div class="w-7 h-7 rounded-full bg-gray-900 text-white text-[11px] font-black flex items-center justify-center shrink-0">LC</div>
-          <div class="text-xs text-gray-700 leading-snug">
-            <span class="text-[10px] uppercase font-bold text-gray-400 block">Réponse analysée</span>
-            « mdrrr t’as cru j’allais courir après toi ? »
-          </div>
-        </div>
-
-        <div class="flex flex-col items-center my-1">
-          <div class="w-24 h-24 rounded-full bg-gray-950 border-4 border-rose-600 shadow flex flex-col items-center justify-center text-white">
-            <span id="ai-icon" class="text-xl leading-none mb-0.5">🔥</span>
-            <span id="ai-label" class="text-[10px] font-black tracking-widest uppercase">INSOLENT</span>
-            <span id="ai-score" class="text-[10px] text-rose-300 font-semibold">78/100</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-rose-600 text-white p-3.5">
-          <div class="text-[10px] font-black uppercase tracking-widest text-rose-100 mb-0.5">Verdict de l’analyse</div>
-          <p id="ai-text" class="text-xs font-bold leading-snug">
-            Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner.
-          </p>
-        </div>
-
-        <p class="text-[11px] text-gray-500 text-center">
-          Et si elle te met un vu ou qu’elle est sèche : l’IA te dit de rien envoyer et de passer à la suivante.
-        </p>
-      </div>
-
-      <!-- ÉTAPE 5 : ONBOARDING SÉPARÉ FAÇON TIKTOK (4 sous-étapes) -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="5">
-        <div class="flex items-center justify-between">
-          <span id="ob-counter" class="text-[10px] font-black uppercase tracking-widest text-rose-600">
-            Profil 1 / 4
-          </span>
-          <button type="button" onclick="obQuickFinish()" class="text-[11px] font-bold text-rose-600">
-            Profil rapide
-          </button>
-        </div>
-
-        <div class="ob-substep" data-ob="0">
-          <h2 class="text-2xl font-black mb-1">Comment on t’appelle ?</h2>
-          <p class="text-xs text-gray-500 mb-4">Quelques secondes pour adapter les réponses à ton style.</p>
-          <input id="ob-name" type="text" placeholder="Ton prénom"
-            class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm font-semibold focus:border-rose-600 focus:bg-white focus:outline-none" />
-        </div>
-
-        <div class="ob-substep hidden" data-ob="1">
-          <h2 class="text-2xl font-black mb-1">Tu es</h2>
-          <p class="text-xs text-gray-500 mb-4">Choisis ton profil pour calibrer le ton.</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-group="gender" data-value="homme" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-4 text-sm font-bold">Un homme</button>
-            <button type="button" data-group="gender" data-value="femme" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-4 text-sm font-bold">Une femme</button>
-          </div>
-        </div>
-
-        <div class="ob-substep hidden" data-ob="2">
-          <h2 class="text-2xl font-black mb-1">Tu cherches à plaire à</h2>
-          <p class="text-xs text-gray-500 mb-4">Une seule option pour commencer.</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-group="target" data-value="femmes" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Femmes</button>
-            <button type="button" data-group="target" data-value="hommes" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Hommes</button>
-            <button type="button" data-group="target" data-value="les_deux" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Les deux</button>
-          </div>
-        </div>
-
-        <div class="ob-substep hidden" data-ob="3">
-          <h2 class="text-2xl font-black mb-1">Ton plus grand blocage</h2>
-          <p class="text-xs text-gray-500 mb-4">On cible ça en priorité dans ton coach.</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-group="blocker" data-value="vu" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Éviter le « Vu »</button>
-            <button type="button" data-group="blocker" data-value="opener" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Lancer la discussion</button>
-            <button type="button" data-group="blocker" data-value="irl" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Aborder en vrai</button>
-            <button type="button" data-group="blocker" data-value="date" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Proposer un date</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Pied fixe : bouton toujours visible -->
-    <div class="mf-tunnel-footer">
-      <button id="t-cta" type="button" onclick="tunnelNext()" class="mf-cta-btn">
-        Continuer
-      </button>
-    </div>
-  </section>
-
-  <script>
-    const totalSteps = 6;
-    let stepIdx = 0;
-    let obIdx = 0;
-    let confrontationChoice = "A";
-
-    const mfProfile = { name: "", gender: "homme", target: "femmes", blocker: "vu" };
-
-    const AI_VERDICTS = {
-      A: {
-        icon: "🔥",
-        label: "INSOLENT",
-        score: "78/100",
-        text: "Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner."
-      },
-      B: {
-        icon: "❄️",
-        label: "FROID",
-        score: "84/100",
-        text: "Tu coupes l’attention gratuite au lieu de quémander. Garde ce détachement et cadre la suite."
-      }
-    };
-
-    function startTunnel() {
-      document.getElementById("mf-cover").classList.add("hidden");
-      document.getElementById("mf-tunnel").classList.remove("hidden");
-      stepIdx = 0;
-      obIdx = 0;
-      renderTunnel();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function resetToCover() {
-      document.getElementById("mf-tunnel").classList.add("hidden");
-      document.getElementById("mf-cover").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderTunnel() {
-      document.querySelectorAll(".t-step").forEach((el, i) => {
-        el.classList.toggle("hidden", i !== stepIdx);
-      });
-      document.getElementById("t-step-label").textContent = `Acte 0${stepIdx + 1} / 0${totalSteps}`;
-      document.getElementById("t-progress").style.width = `${((stepIdx + 1) / totalSteps) * 100}%`;
-
-      const cta = document.getElementById("t-cta");
-      if (stepIdx === 2) cta.textContent = "Passer au test";
-      else if (stepIdx === 4) cta.textContent = "Analyser ma conv";
-      else if (stepIdx === 5) cta.textContent = obIdx === 3 ? "Valider mon coach" : "Continuer";
-      else cta.textContent = "Continuer";
-
-      if (stepIdx === 4) {
-        const v = AI_VERDICTS[confrontationChoice] || AI_VERDICTS.A;
-        document.getElementById("ai-icon").textContent = v.icon;
-        document.getElementById("ai-label").textContent = v.label;
-        document.getElementById("ai-score").textContent = v.score;
-        document.getElementById("ai-text").textContent = v.text;
-      }
-
-      if (stepIdx === 5) renderOb();
-    }
-
-    function pickConfrontation(btn) {
-      document.querySelectorAll(".option-card").forEach(el => el.classList.remove("selected"));
-      btn.classList.add("selected");
-      confrontationChoice = btn.dataset.choice || "A";
-    }
-
-    function renderOb() {
-      document.querySelectorAll(".ob-substep").forEach((el, i) => el.classList.toggle("hidden", i !== obIdx));
-      document.getElementById("ob-counter").textContent = `Profil ${obIdx + 1} / 4`;
-      document.getElementById("t-cta").textContent = obIdx === 3 ? "Valider mon coach" : "Continuer";
-    }
-
-    function obPick(btn) {
-      const group = btn.dataset.group;
-      mfProfile[group] = btn.dataset.value;
-      document.querySelectorAll(`.ob-choice[data-group="${group}"]`).forEach(el => {
-        el.classList.remove("border-rose-600", "bg-rose-50", "text-rose-700");
-        el.classList.add("border-gray-200", "bg-white", "text-gray-900");
-      });
-      btn.classList.remove("border-gray-200", "bg-white", "text-gray-900");
-      btn.classList.add("border-rose-600", "bg-rose-50", "text-rose-700");
-    }
-
-    function obQuickFinish() {
-      localStorage.setItem("mf_coach_profile", JSON.stringify(mfProfile));
-      alert(`Profil enregistré (${mfProfile.name || "Invité"}).`);
-    }
-
-    function tunnelNext() {
-      if (stepIdx === 5) {
-        if (obIdx === 0) mfProfile.name = document.getElementById("ob-name").value.trim();
-        if (obIdx < 3) {
-          obIdx += 1;
-          renderOb();
-          return;
-        }
-        localStorage.setItem("mf_coach_profile", JSON.stringify(mfProfile));
-        alert(`Coach prêt pour ${mfProfile.name || "toi"} !`);
-        return;
-      }
-      if (stepIdx < totalSteps - 1) {
-        stepIdx += 1;
-        renderTunnel();
-      }
-    }
-
-    function tunnelPrev() {
-      if (stepIdx === 5 && obIdx > 0) {
-        obIdx -= 1;
-        renderOb();
-        return;
-      }
-      if (stepIdx > 0) {
-        stepIdx -= 1;
-        renderTunnel();
-      } else {
-        resetToCover();
-      }
-    }
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mental Fort — Coach & Analyse</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --mf-bg: #ffffff;
-      --mf-red: #e11d48;
-      --mf-red-dark: #be123c;
-      --mf-ink: #111827;
-    }
-
-    * {
-      box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--mf-bg);
-      color: var(--mf-ink);
-    }
-
-    /* 1. Couverture scrollable (longue, libre) */
+    /* Couverture : garde TON bloc exact ici (scrollable librement) */
     #mf-cover {
       min-height: 100vh;
       background: #ffffff;
     }
 
-    /* 2. Tunnel verrouillé : zéro scroll obligatoire, CTA toujours visible */
-    .mf-tunnel-shell {
+    /* Tunnel : STRICTEMENT sans scroll, 100dvh */
+    #mf-tunnel {
+      position: fixed;
+      inset: 0;
+      width: 100%;
       height: 100dvh;
-      min-height: 100vh;
       max-height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       background: #ffffff;
-      color: #111827;
+      z-index: 50;
     }
 
-    .mf-tunnel-header {
+    #mf-tunnel.hidden {
+      display: none;
+    }
+
+    .mf-t-inner {
+      width: 100%;
+      max-width: 430px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .mf-t-head {
       flex: 0 0 auto;
-      padding: 10px 16px 8px;
+      padding: 10px 14px 8px;
       border-bottom: 1px solid #f3f4f6;
     }
 
-    .mf-tunnel-body {
+    .mf-t-stage {
       flex: 1 1 auto;
       min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 10px 16px;
+      overflow: hidden;
+      padding: 8px 14px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .mf-tunnel-footer {
+    .mf-t-foot {
       flex: 0 0 auto;
-      padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
-      background: #ffffff;
+      padding: 8px 14px calc(10px + env(safe-area-inset-bottom));
       border-top: 1px solid #f3f4f6;
+      background: #ffffff;
     }
 
-    .mf-cta-btn {
+    .mf-btn {
       width: 100%;
       border: 0;
       border-radius: 9999px;
-      padding: 14px 18px;
+      padding: 13px 16px;
       font-size: 15px;
       font-weight: 800;
       background: var(--mf-red-dark);
       color: #ffffff;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .mf-cta-btn:hover {
-      background: #9f1239;
+    .wa-bg {
+      background-color: #efeae2;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
 
-    .option-card.selected {
+    .opt-active {
       border-color: var(--mf-red) !important;
       background: #fff1f2 !important;
-    }
-
-    .wa-chat {
-      background-color: #efeae2;
-      background-image:
-        radial-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px),
-        radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(8px) scale(0.95); opacity: 0; }
-      20% { opacity: 1; }
-      100% { transform: translateY(-22px) scale(1.03); opacity: 0; }
-    }
-
-    .bubble-float {
-      animation: floatUp 2.4s ease-in-out infinite;
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== COUVERTURE SCROLLABLE ==================== -->
-  <section id="mf-cover" class="mx-auto max-w-md px-5 py-8 flex flex-col gap-6">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-black">♥</span>
-        <span class="text-sm font-black tracking-widest uppercase">MENTAL <span class="text-rose-600">FORT</span></span>
-      </div>
-      <span class="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
-        Aperçu complet
-      </span>
-    </div>
-
-    <div class="rounded-3xl border border-gray-200 p-6 shadow-sm">
-      <p class="text-[11px] font-extrabold uppercase tracking-widest text-rose-600 mb-2">
-        Guide d’usage
-      </p>
-      <h1 class="text-3xl font-black leading-tight tracking-tight mb-3">
-        Arrête de ramer sur les <span class="text-rose-600">« Vu »</span>. Reprends le cadre.
-      </h1>
-      <p class="text-sm text-gray-600 leading-relaxed">
-        Mental Fort analyse tes captures de discussion, détecte ton niveau réel sans te laisser tricher, et te donne des réponses calibrées pour garder l’avantage.
-      </p>
-    </div>
-
-    <div class="space-y-3">
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">01 • Les 3 actes en 3D</div>
-        <p class="text-sm text-gray-700">Visualise l’erreur du double message, la sur-disponibilité, puis la posture du Top 1 %.</p>
-      </div>
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">02 • Test de confrontation</div>
-        <p class="text-sm text-gray-700">Face à une vraie conversation WhatsApp laissée en vu, choisis ta réaction.</p>
-      </div>
-      <div class="rounded-2xl border border-gray-200 p-4">
-        <div class="text-xs font-black uppercase text-rose-600 mb-1">03 • Diagnostic IA & Coach</div>
-        <p class="text-sm text-gray-700">L’IA tranche ton profil automatiquement puis personnalise ton coach étape par étape.</p>
-      </div>
-    </div>
-
-    <div class="rounded-2xl bg-gray-50 border border-gray-200 p-4 text-xs text-gray-600 leading-relaxed">
-      <strong class="text-gray-900">Astuce déploiement :</strong> dépose <code class="font-bold">acte1.mp4</code>, <code class="font-bold">acte2.mp4</code> et <code class="font-bold">acte3.mp4</code> à côté de ce fichier sur GitHub Pages pour activer les 3 vidéos en boucle.
-    </div>
-
-    <div class="pt-2 pb-6">
-      <button type="button" onclick="startTunnel()" class="mf-cta-btn">
-        Let’s go
-      </button>
+  <!-- ==================== COUVERTURE (À REMPLACER PAR TON CODE D'ORIGINE) ==================== -->
+  <section id="mf-cover" class="mx-auto max-w-md px-5 py-8">
+    <!-- Colle ici ton HTML/CSS de couverture exact si tu veux garder l'original -->
+    <div class="rounded-3xl border border-gray-200 p-6">
+      <p class="text-xs font-black uppercase tracking-widest text-rose-600 mb-2">Mental Fort</p>
+      <h1 class="text-3xl font-black leading-tight mb-3">Couverture d’origine</h1>
+      <p class="text-sm text-gray-600 mb-6">Remplace ce bloc par ta couverture d’origine et garde le bouton ci-dessous.</p>
+      <button type="button" onclick="openTunnel()" class="mf-btn">Let’s go</button>
     </div>
   </section>
 
-  <!-- ==================== TUNNEL VERROUILLÉ (100dvh) ==================== -->
-  <section id="mf-tunnel" class="mf-tunnel-shell hidden mx-auto max-w-md">
-    <!-- En-tête fixe -->
-    <div class="mf-tunnel-header">
-      <div class="flex items-center justify-between mb-2">
-        <button id="t-back" type="button" onclick="tunnelPrev()" class="text-xs font-bold text-gray-500 hover:text-gray-900">
-          ← Retour
-        </button>
-        <span id="t-step-label" class="text-[11px] font-black uppercase tracking-widest text-rose-600">
-          Acte 01 / 06
-        </span>
-        <button type="button" onclick="resetToCover()" class="text-[11px] font-bold text-gray-400 hover:text-gray-700">
-          Accueil
-        </button>
-      </div>
-      <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-        <div id="t-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 16%;"></div>
-      </div>
-    </div>
+  <!-- ==================== TUNNEL (ZÉRO SCROLL) ==================== -->
+  <section id="mf-tunnel" class="hidden">
+    <div class="mf-t-inner">
 
-    <!-- Corps (contenu compact, sans scroll obligatoire) -->
-    <div class="mf-tunnel-body">
-
-      <!-- ÉTAPE 0 : ACTE 01 -->
-      <div class="t-step flex flex-col gap-3" data-step="0">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte1.mp4"></video>
-          <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">Tu dors ?</span>
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.4s">Allô ?</span>
-            <span class="bubble-float bg-rose-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.8s">??</span>
-          </div>
-          <div class="absolute top-2.5 right-2.5 bg-white/95 border border-rose-200 text-rose-600 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow">
-            ✓✓ Vu
-          </div>
+      <div class="mf-t-head">
+        <div class="flex items-center justify-between mb-1.5">
+          <button type="button" onclick="prevStep()" class="text-xs font-bold text-gray-500">← Retour</button>
+          <span id="step-tag" class="text-[11px] font-black uppercase tracking-wider text-rose-600">1 / 6</span>
+          <button type="button" onclick="closeTunnel()" class="text-xs font-bold text-gray-400">Accueil</button>
         </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 01</p>
-          <h2 class="text-xl font-black leading-snug">Tu rames pendant qu’elle te <span class="text-rose-600">laisse en vu.</span></h2>
+        <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+          <div id="bar" class="h-full bg-rose-600 transition-all duration-200" style="width:16.6%"></div>
         </div>
       </div>
 
-      <!-- ÉTAPE 1 : ACTE 02 -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="1">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte2.mp4"></video>
-          <div class="absolute top-2.5 right-2.5 flex flex-col items-end gap-1">
-            <span class="bubble-float bg-white/95 text-rose-600 text-xs font-black px-2 py-0.5 rounded-full shadow">ha</span>
-            <span class="bubble-float bg-white/95 text-rose-600 text-sm font-black px-2.5 py-0.5 rounded-full shadow" style="animation-delay:0.5s">ha</span>
+      <div class="mf-t-stage">
+
+        <!-- 0 : ACTE 01 -->
+        <div class="step h-full flex flex-col justify-between gap-2" data-i="0">
+          <div class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+            <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte1.mp4"></video>
+            <div class="absolute top-2 left-2 flex flex-col gap-1">
+              <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Tu dors ?</span>
+              <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Allô ?</span>
+              <span class="bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">??</span>
+            </div>
+            <span class="absolute top-2 right-2 bg-white text-rose-600 text-[10px] font-black px-2 py-0.5 rounded-full border border-rose-200">✓✓ Vu</span>
+          </div>
+          <div class="text-center shrink-0">
+            <div class="text-[10px] font-black uppercase text-rose-600">ACTE 01</div>
+            <div class="text-lg font-black leading-tight">Tu rames pendant qu’elle te <span class="text-rose-600">laisse en vu.</span></div>
           </div>
         </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 02</p>
-          <h2 class="text-lg font-black leading-snug">Tu réponds en 10 secondes comme un chien qui attend sa gamelle.</h2>
-          <p class="text-xs font-bold text-rose-600 mt-0.5">Zéro mystère, zéro attirance.</p>
-        </div>
-      </div>
 
-      <!-- ÉTAPE 2 : ACTE 03 -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="2">
-        <div class="relative rounded-2xl overflow-hidden border border-gray-200 bg-gray-50 h-52">
-          <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte3.mp4"></video>
-          <div class="absolute top-2.5 left-2.5 bg-gray-950 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow">
-            👑 TOP 1 %
-          </div>
-          <div class="absolute top-2.5 right-2.5 flex gap-1">
-            <span class="bubble-float bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow">♥</span>
-            <span class="bubble-float bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full shadow" style="animation-delay:0.6s">♥</span>
-          </div>
-        </div>
-        <div class="text-center">
-          <p class="text-[10px] font-black uppercase tracking-widest text-rose-600">ACTE 03</p>
-          <h2 class="text-base font-black leading-snug">
-            Un mec du top 1 % coupe l’attention gratuite, pique son ego et la laisse courir.
-          </h2>
-          <p class="text-xs font-semibold text-rose-600 mt-0.5">On va te montrer comment faire maintenant.</p>
-        </div>
-      </div>
-
-      <!-- ÉTAPE 3 : TEST DE CONFRONTATION (WhatsApp) -->
-      <div class="t-step hidden flex flex-col gap-2.5" data-step="3">
-        <div class="text-center">
-          <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full">
-            Test de confrontation
-          </span>
-          <p class="text-[11px] text-gray-500 mt-1">Face à cette situation, tu réponds quoi ?</p>
-        </div>
-
-        <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
-          <div class="bg-[#075e54] text-white px-3 py-2 flex items-center gap-2">
-            <div class="w-7 h-7 rounded-full bg-[#128c7e] flex items-center justify-center font-bold text-xs">S</div>
-            <div class="leading-tight">
-              <div class="text-xs font-semibold">Sarah</div>
-              <div class="text-[10px] text-emerald-100">en ligne il y a 4h</div>
+        <!-- 1 : ACTE 02 -->
+        <div class="step hidden h-full flex flex-col justify-between gap-2" data-i="1">
+          <div class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+            <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte2.mp4"></video>
+            <div class="absolute top-2 right-2 flex flex-col items-end gap-1">
+              <span class="bg-white text-rose-600 text-[11px] font-black px-2 py-0.5 rounded-full">ha</span>
+              <span class="bg-white text-rose-600 text-xs font-black px-2 py-0.5 rounded-full">ha</span>
             </div>
           </div>
-          <div class="wa-chat px-3 py-3.5 flex flex-col items-end justify-center">
-            <div class="bg-[#d9fdd3] text-[#111b21] px-3 py-1.5 rounded-xl rounded-tr-sm text-xs font-medium shadow-sm">
-              T’es dispo cette semaine ?
-              <div class="flex items-center justify-end gap-1 mt-0.5 text-[10px] text-[#667781]">
-                <span>14:22</span>
-                <span class="text-[#53bdeb] font-black tracking-tighter">✓✓</span>
+          <div class="text-center shrink-0">
+            <div class="text-[10px] font-black uppercase text-rose-600">ACTE 02</div>
+            <div class="text-base font-black leading-tight">Tu réponds en 10 secondes comme un chien qui attend sa gamelle.</div>
+            <div class="text-xs font-bold text-rose-600">Zéro mystère, zéro attirance.</div>
+          </div>
+        </div>
+
+        <!-- 2 : ACTE 03 -->
+        <div class="step hidden h-full flex flex-col justify-between gap-2" data-i="2">
+          <div class="relative flex-1 min-h-0 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+            <video class="w-full h-full object-cover" autoplay loop muted playsinline src="acte3.mp4"></video>
+            <span class="absolute top-2 left-2 bg-gray-950 text-white text-[10px] font-black px-2 py-0.5 rounded-full">👑 TOP 1 %</span>
+            <span class="absolute top-2 right-2 bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">♥ ♥</span>
+          </div>
+          <div class="text-center shrink-0">
+            <div class="text-[10px] font-black uppercase text-rose-600">ACTE 03</div>
+            <div class="text-sm font-black leading-tight">Un mec du top 1 % coupe l’attention gratuite, pique son ego et la laisse courir.</div>
+            <div class="text-[11px] font-semibold text-rose-600">On va te montrer comment faire maintenant.</div>
+          </div>
+        </div>
+
+        <!-- 3 : TEST DE CONFRONTATION (WhatsApp) -->
+        <div class="step hidden h-full flex flex-col justify-between gap-2" data-i="3">
+          <div class="text-center shrink-0">
+            <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">Test de confrontation</span>
+            <div class="text-[11px] text-gray-500 mt-0.5">Face à cette situation, tu réponds quoi ?</div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden border border-gray-200 shrink-0">
+            <div class="bg-[#075e54] text-white px-3 py-1.5 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[#128c7e] text-xs font-bold flex items-center justify-center">S</span>
+              <div class="leading-none">
+                <div class="text-xs font-semibold">Sarah</div>
+                <div class="text-[9px] text-emerald-100">en ligne il y a 4h</div>
               </div>
             </div>
-            <span class="mt-1.5 bg-white/90 text-rose-600 text-[10px] font-bold px-2 py-0.5 rounded-full">
-              Vu il y a 4h
-            </span>
+            <div class="wa-bg px-3 py-3 flex flex-col items-end">
+              <div class="bg-[#d9fdd3] text-[#111b21] px-2.5 py-1.5 rounded-xl rounded-tr-sm text-xs">
+                T’es dispo cette semaine ?
+                <span class="ml-1 text-[9px] text-[#667781]">14:22 <b class="text-[#53bdeb]">✓✓</b></span>
+              </div>
+              <span class="mt-1 bg-white text-rose-600 text-[9px] font-bold px-2 py-0.5 rounded-full">Vu il y a 4h</span>
+            </div>
+          </div>
+
+          <div class="text-center text-lg font-black leading-tight shrink-0">Tu fais quoi <span class="text-rose-600">maintenant ?</span></div>
+
+          <div class="space-y-1.5 shrink-0">
+            <button type="button" data-c="A" onclick="pickC(this)" class="c-opt opt-active w-full p-2.5 rounded-xl border border-gray-200 bg-white flex items-center gap-2.5 text-left">
+              <span class="w-6 h-6 rounded-full bg-gray-100 text-xs font-black flex items-center justify-center">A</span>
+              <span class="text-xs font-bold">Je lui renvoie un petit « tu dors ? »</span>
+            </button>
+            <button type="button" data-c="B" onclick="pickC(this)" class="c-opt w-full p-2.5 rounded-xl border border-gray-200 bg-white flex items-center gap-2.5 text-left">
+              <span class="w-6 h-6 rounded-full bg-gray-100 text-xs font-black flex items-center justify-center">B</span>
+              <span class="text-xs font-bold">Rien du tout, je passe à une autre</span>
+            </button>
           </div>
         </div>
 
-        <h2 class="text-xl font-black text-center leading-tight">
-          Tu fais quoi <span class="text-rose-600">maintenant ?</span>
-        </h2>
+        <!-- 4 : DIAGNOSTIC IA (Verrouillé) -->
+        <div class="step hidden h-full flex flex-col justify-between gap-2" data-i="4">
+          <div class="text-center shrink-0">
+            <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">Diagnostic IA</span>
+            <div class="text-lg font-black leading-tight mt-0.5">Voici l’état de <span class="text-rose-600">ton niveau.</span></div>
+          </div>
 
-        <div class="space-y-2">
-          <button type="button" data-choice="A" onclick="pickConfrontation(this)"
-            class="option-card w-full p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-7 h-7 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">A</span>
-            <span class="text-xs font-bold text-gray-900">Je lui renvoie un petit « tu dors ? »</span>
-          </button>
-          <button type="button" data-choice="B" onclick="pickConfrontation(this)"
-            class="option-card w-full p-3 rounded-xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-7 h-7 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">B</span>
-            <span class="text-xs font-bold text-gray-900">Rien du tout, je passe à une autre</span>
-          </button>
+          <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2 shrink-0">
+            <span class="w-6 h-6 rounded-full bg-gray-900 text-white text-[10px] font-black flex items-center justify-center">LC</span>
+            <span class="text-xs text-gray-700 truncate">« mdrrr t’as cru j’allais courir après toi ? »</span>
+          </div>
+
+          <div class="flex justify-center shrink-0">
+            <div class="w-20 h-20 rounded-full bg-gray-950 border-4 border-rose-600 text-white flex flex-col items-center justify-center">
+              <span id="ai-ico" class="text-lg leading-none">🔥</span>
+              <span id="ai-lbl" class="text-[9px] font-black tracking-wider mt-0.5">INSOLENT</span>
+              <span id="ai-scr" class="text-[9px] text-rose-300">78/100</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-rose-600 text-white p-3 shrink-0">
+            <div class="text-[9px] font-black uppercase text-rose-100">Verdict de l’analyse</div>
+            <div id="ai-txt" class="text-xs font-bold leading-snug mt-0.5">
+              Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner.
+            </div>
+          </div>
+
+          <div class="text-[10px] text-gray-500 text-center shrink-0">
+            Si elle te met un vu ou qu’elle est sèche : l’IA te dit de rien envoyer et de passer à la suivante.
+          </div>
         </div>
+
+        <!-- 5 : ONBOARDING SÉPARÉ TIKTOK -->
+        <div class="step hidden h-full flex flex-col justify-center gap-3" data-i="5">
+          <div class="flex items-center justify-between">
+            <span id="ob-lbl" class="text-[10px] font-black uppercase text-rose-600">Profil 1 / 4</span>
+            <button type="button" onclick="finishProfile()" class="text-[11px] font-bold text-rose-600">Profil rapide</button>
+          </div>
+
+          <div class="ob-p" data-p="0">
+            <div class="text-xl font-black mb-1">Comment on t’appelle ?</div>
+            <input id="ob-name" type="text" placeholder="Ton prénom" class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold focus:border-rose-600 focus:outline-none" />
+          </div>
+
+          <div class="ob-p hidden" data-p="1">
+            <div class="text-xl font-black mb-2">Tu es</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-g="gender" data-v="homme" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-4 text-sm font-bold">Un homme</button>
+              <button type="button" data-g="gender" data-v="femme" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-4 text-sm font-bold">Une femme</button>
+            </div>
+          </div>
+
+          <div class="ob-p hidden" data-p="2">
+            <div class="text-xl font-black mb-2">Tu cherches à plaire à</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-g="target" data-v="femmes" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Femmes</button>
+              <button type="button" data-g="target" data-v="hommes" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Hommes</button>
+              <button type="button" data-g="target" data-v="les_deux" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Les deux</button>
+            </div>
+          </div>
+
+          <div class="ob-p hidden" data-p="3">
+            <div class="text-xl font-black mb-2">Ton plus grand blocage</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-g="blocker" data-v="vu" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Éviter le « Vu »</button>
+              <button type="button" data-g="blocker" data-v="opener" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Lancer la discussion</button>
+              <button type="button" data-g="blocker" data-v="irl" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Aborder en vrai</button>
+              <button type="button" data-g="blocker" data-v="date" onclick="pickOb(this)" class="ob-b rounded-2xl border border-gray-200 py-3.5 text-xs font-bold">Proposer un date</button>
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <!-- ÉTAPE 4 : DIAGNOSTIC IA (Verrouillé, sans choix manuel) -->
-      <div class="t-step hidden flex flex-col gap-2.5" data-step="4">
-        <div class="text-center">
-          <span class="inline-block bg-rose-50 border border-rose-200 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-0.5 rounded-full">
-            Diagnostic IA • Mental Fort
-          </span>
-          <h2 class="text-xl font-black leading-tight mt-1">
-            Voici l’état de <span class="text-rose-600">ton niveau.</span>
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-2.5 bg-gray-50 border border-gray-200 rounded-xl p-2.5">
-          <div class="w-7 h-7 rounded-full bg-gray-900 text-white text-[11px] font-black flex items-center justify-center shrink-0">LC</div>
-          <div class="text-xs text-gray-700 leading-snug">
-            <span class="text-[10px] uppercase font-bold text-gray-400 block">Réponse analysée</span>
-            « mdrrr t’as cru j’allais courir après toi ? »
-          </div>
-        </div>
-
-        <div class="flex flex-col items-center my-1">
-          <div class="w-24 h-24 rounded-full bg-gray-950 border-4 border-rose-600 shadow flex flex-col items-center justify-center text-white">
-            <span id="ai-icon" class="text-xl leading-none mb-0.5">🔥</span>
-            <span id="ai-label" class="text-[10px] font-black tracking-widest uppercase">INSOLENT</span>
-            <span id="ai-score" class="text-[10px] text-rose-300 font-semibold">78/100</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-rose-600 text-white p-3.5">
-          <div class="text-[10px] font-black uppercase tracking-widest text-rose-100 mb-0.5">Verdict de l’analyse</div>
-          <p id="ai-text" class="text-xs font-bold leading-snug">
-            Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner.
-          </p>
-        </div>
-
-        <p class="text-[11px] text-gray-500 text-center">
-          Et si elle te met un vu ou qu’elle est sèche : l’IA te dit de rien envoyer et de passer à la suivante.
-        </p>
+      <div class="mf-t-foot">
+        <button id="t-cta" type="button" onclick="nextStep()" class="mf-btn">Continuer</button>
       </div>
 
-      <!-- ÉTAPE 5 : ONBOARDING SÉPARÉ FAÇON TIKTOK (4 sous-étapes) -->
-      <div class="t-step hidden flex flex-col gap-3" data-step="5">
-        <div class="flex items-center justify-between">
-          <span id="ob-counter" class="text-[10px] font-black uppercase tracking-widest text-rose-600">
-            Profil 1 / 4
-          </span>
-          <button type="button" onclick="obQuickFinish()" class="text-[11px] font-bold text-rose-600">
-            Profil rapide
-          </button>
-        </div>
-
-        <div class="ob-substep" data-ob="0">
-          <h2 class="text-2xl font-black mb-1">Comment on t’appelle ?</h2>
-          <p class="text-xs text-gray-500 mb-4">Quelques secondes pour adapter les réponses à ton style.</p>
-          <input id="ob-name" type="text" placeholder="Ton prénom"
-            class="w-full rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm font-semibold focus:border-rose-600 focus:bg-white focus:outline-none" />
-        </div>
-
-        <div class="ob-substep hidden" data-ob="1">
-          <h2 class="text-2xl font-black mb-1">Tu es</h2>
-          <p class="text-xs text-gray-500 mb-4">Choisis ton profil pour calibrer le ton.</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-group="gender" data-value="homme" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-4 text-sm font-bold">Un homme</button>
-            <button type="button" data-group="gender" data-value="femme" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-4 text-sm font-bold">Une femme</button>
-          </div>
-        </div>
-
-        <div class="ob-substep hidden" data-ob="2">
-          <h2 class="text-2xl font-black mb-1">Tu cherches à plaire à</h2>
-          <p class="text-xs text-gray-500 mb-4">Une seule option pour commencer.</p>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-group="target" data-value="femmes" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Femmes</button>
-            <button type="button" data-group="target" data-value="hommes" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Hommes</button>
-            <button type="button" data-group="target" data-value="les_deux" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 text-xs font-bold">Les deux</button>
-          </div>
-        </div>
-
-        <div class="ob-substep hidden" data-ob="3">
-          <h2 class="text-2xl font-black mb-1">Ton plus grand blocage</h2>
-          <p class="text-xs text-gray-500 mb-4">On cible ça en priorité dans ton coach.</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" data-group="blocker" data-value="vu" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Éviter le « Vu »</button>
-            <button type="button" data-group="blocker" data-value="opener" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Lancer la discussion</button>
-            <button type="button" data-group="blocker" data-value="irl" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Aborder en vrai</button>
-            <button type="button" data-group="blocker" data-value="date" onclick="obPick(this)"
-              class="ob-choice rounded-2xl border border-gray-200 bg-white py-3.5 px-2 text-xs font-bold">Proposer un date</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Pied fixe : bouton toujours visible -->
-    <div class="mf-tunnel-footer">
-      <button id="t-cta" type="button" onclick="tunnelNext()" class="mf-cta-btn">
-        Continuer
-      </button>
     </div>
   </section>
 
   <script>
-    const totalSteps = 6;
-    let stepIdx = 0;
-    let obIdx = 0;
-    let confrontationChoice = "A";
-
-    const mfProfile = { name: "", gender: "homme", target: "femmes", blocker: "vu" };
-
-    const AI_VERDICTS = {
-      A: {
-        icon: "🔥",
-        label: "INSOLENT",
-        score: "78/100",
-        text: "Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner."
-      },
-      B: {
-        icon: "❄️",
-        label: "FROID",
-        score: "84/100",
-        text: "Tu coupes l’attention gratuite au lieu de quémander. Garde ce détachement et cadre la suite."
-      }
+    let step = 0, ob = 0, cChoice = "A";
+    const profile = { name: "", gender: "homme", target: "femmes", blocker: "vu" };
+    const verdicts = {
+      A: { ico: "🔥", lbl: "INSOLENT", scr: "78/100", txt: "Tu compenses le manque de tension par de la provocation. Vu comment tu réponds vite, t’es déjà en train de trottiner." },
+      B: { ico: "❄️", lbl: "FROID", scr: "84/100", txt: "Tu coupes l’attention gratuite au lieu de quémander. Garde ce détachement et cadre la suite." }
     };
 
-    function startTunnel() {
-      document.getElementById("mf-cover").classList.add("hidden");
+    function openTunnel() {
+      step = 0; ob = 0;
       document.getElementById("mf-tunnel").classList.remove("hidden");
-      stepIdx = 0;
-      obIdx = 0;
-      renderTunnel();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
     }
-
-    function resetToCover() {
+    function closeTunnel() {
       document.getElementById("mf-tunnel").classList.add("hidden");
-      document.getElementById("mf-cover").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
-    function renderTunnel() {
-      document.querySelectorAll(".t-step").forEach((el, i) => {
-        el.classList.toggle("hidden", i !== stepIdx);
-      });
-      document.getElementById("t-step-label").textContent = `Acte 0${stepIdx + 1} / 0${totalSteps}`;
-      document.getElementById("t-progress").style.width = `${((stepIdx + 1) / totalSteps) * 100}%`;
-
+    function render() {
+      document.querySelectorAll(".step").forEach((el, i) => el.classList.toggle("hidden", i !== step));
+      document.getElementById("step-tag").textContent = `${step + 1} / 6`;
+      document.getElementById("bar").style.width = `${((step + 1) / 6) * 100}%`;
       const cta = document.getElementById("t-cta");
-      if (stepIdx === 2) cta.textContent = "Passer au test";
-      else if (stepIdx === 4) cta.textContent = "Analyser ma conv";
-      else if (stepIdx === 5) cta.textContent = obIdx === 3 ? "Valider mon coach" : "Continuer";
+      if (step === 2) cta.textContent = "Passer au test";
+      else if (step === 4) cta.textContent = "Analyser ma conv";
+      else if (step === 5) cta.textContent = ob === 3 ? "Valider mon coach" : "Continuer";
       else cta.textContent = "Continuer";
 
-      if (stepIdx === 4) {
-        const v = AI_VERDICTS[confrontationChoice] || AI_VERDICTS.A;
-        document.getElementById("ai-icon").textContent = v.icon;
-        document.getElementById("ai-label").textContent = v.label;
-        document.getElementById("ai-score").textContent = v.score;
-        document.getElementById("ai-text").textContent = v.text;
+      if (step === 4) {
+        const v = verdicts[cChoice] || verdicts.A;
+        document.getElementById("ai-ico").textContent = v.ico;
+        document.getElementById("ai-lbl").textContent = v.lbl;
+        document.getElementById("ai-scr").textContent = v.scr;
+        document.getElementById("ai-txt").textContent = v.txt;
       }
-
-      if (stepIdx === 5) renderOb();
+      if (step === 5) renderOb();
     }
-
-    function pickConfrontation(btn) {
-      document.querySelectorAll(".option-card").forEach(el => el.classList.remove("selected"));
-      btn.classList.add("selected");
-      confrontationChoice = btn.dataset.choice || "A";
-    }
-
     function renderOb() {
-      document.querySelectorAll(".ob-substep").forEach((el, i) => el.classList.toggle("hidden", i !== obIdx));
-      document.getElementById("ob-counter").textContent = `Profil ${obIdx + 1} / 4`;
-      document.getElementById("t-cta").textContent = obIdx === 3 ? "Valider mon coach" : "Continuer";
+      document.querySelectorAll(".ob-p").forEach((el, i) => el.classList.toggle("hidden", i !== ob));
+      document.getElementById("ob-lbl").textContent = `Profil ${ob + 1} / 4`;
+      document.getElementById("t-cta").textContent = ob === 3 ? "Valider mon coach" : "Continuer";
     }
-
-    function obPick(btn) {
-      const group = btn.dataset.group;
-      mfProfile[group] = btn.dataset.value;
-      document.querySelectorAll(`.ob-choice[data-group="${group}"]`).forEach(el => {
-        el.classList.remove("border-rose-600", "bg-rose-50", "text-rose-700");
-        el.classList.add("border-gray-200", "bg-white", "text-gray-900");
-      });
-      btn.classList.remove("border-gray-200", "bg-white", "text-gray-900");
-      btn.classList.add("border-rose-600", "bg-rose-50", "text-rose-700");
+    function pickC(btn) {
+      document.querySelectorAll(".c-opt").forEach(el => el.classList.remove("opt-active"));
+      btn.classList.add("opt-active");
+      cChoice = btn.dataset.c;
     }
-
-    function obQuickFinish() {
-      localStorage.setItem("mf_coach_profile", JSON.stringify(mfProfile));
-      alert(`Profil enregistré (${mfProfile.name || "Invité"}).`);
+    function pickOb(btn) {
+      const g = btn.dataset.g;
+      profile[g] = btn.dataset.v;
+      document.querySelectorAll(`.ob-b[data-g="${g}"]`).forEach(el => el.classList.remove("opt-active"));
+      btn.classList.add("opt-active");
     }
-
-    function tunnelNext() {
-      if (stepIdx === 5) {
-        if (obIdx === 0) mfProfile.name = document.getElementById("ob-name").value.trim();
-        if (obIdx < 3) {
-          obIdx += 1;
-          renderOb();
-          return;
-        }
-        localStorage.setItem("mf_coach_profile", JSON.stringify(mfProfile));
-        alert(`Coach prêt pour ${mfProfile.name || "toi"} !`);
+    function finishProfile() {
+      localStorage.setItem("mf_profile", JSON.stringify(profile));
+      closeTunnel();
+    }
+    function nextStep() {
+      if (step === 5) {
+        if (ob === 0) profile.name = document.getElementById("ob-name").value.trim();
+        if (ob < 3) { ob++; renderOb(); return; }
+        finishProfile();
         return;
       }
-      if (stepIdx < totalSteps - 1) {
-        stepIdx += 1;
-        renderTunnel();
-      }
+      if (step < 5) { step++; render(); }
     }
-
-    function tunnelPrev() {
-      if (stepIdx === 5 && obIdx > 0) {
-        obIdx -= 1;
-        renderOb();
-        return;
-      }
-      if (stepIdx > 0) {
-        stepIdx -= 1;
-        renderTunnel();
-      } else {
-        resetToCover();
-      }
+    function prevStep() {
+      if (step === 5 && ob > 0) { ob--; renderOb(); return; }
+      if (step > 0) { step--; render(); } else closeTunnel();
     }
   </script>
 </body>
