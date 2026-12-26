@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mental Fort</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root { --red: #E11D48; --red-dark: #BE123C; }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; user-select: none; }
@@ -16,28 +17,18 @@
 
     /* Animations fluides */
     @keyframes popUp { 0% { opacity: 0; transform: translateY(10px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes floatUp { 0% { opacity: 0; transform: translateY(6px) scale(0.85); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-42px) scale(1.08); } }
-    @keyframes waveOut { 0% { opacity: 0; transform: scale(0.82) translateX(-4px); } 40% { opacity: 0.95; } 100% { opacity: 0; transform: scale(1.18) translateX(12px); } }
-    @keyframes vibrate { 0%,100% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(-1.5px, 0) rotate(-2deg); } 75% { transform: translate(1.5px, 0) rotate(2deg); } }
-    @keyframes walkRight { 0% { transform: translateX(-18px); opacity: 0.7; } 100% { transform: translateX(0); opacity: 1; } }
-    @keyframes slideInRight { 0% { opacity: 0; transform: translateX(28px); } 100% { opacity: 1; transform: translateX(0); } }
-    @keyframes fadeBack { 0% { opacity: 0.85; transform: translateX(10px); } 100% { opacity: 0.38; transform: translateX(0); } }
-    @keyframes sparkPulse { 0%,100% { transform: scale(0.85); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+    @keyframes bubbleBounce { 0% { opacity: 0; transform: translateY(8px) scale(0.72); } 65% { opacity: 1; transform: translateY(-2px) scale(1.06); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes floatHa { 0% { opacity: 0; transform: translateY(8px) scale(0.85); } 25% { opacity: 1; } 85% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-54px) scale(1.08); } }
     @keyframes progressLoad { 0% { width: 0%; } 100% { width: 100%; } }
     @keyframes progressLoad2s { 0% { width: 0%; } 100% { width: 100%; } }
-    @keyframes vuPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes vuPulse { 0%,100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.07); opacity: 1; } }
     @keyframes snapFlash { 0% { opacity: 0; } 25% { opacity: 0.9; } 100% { opacity: 0; } }
     @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-3px); opacity: 1; } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 
     .anim-pop { animation: popUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-float { animation: floatUp 2.2s ease-out infinite; }
-    .anim-wave { transform-origin: 104px 116px; animation: waveOut 1.8s ease-out infinite; }
-    .anim-vibrate { animation: vibrate 0.25s linear infinite; }
-    .anim-walk { animation: walkRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-slide-in { animation: slideInRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-fade-back { animation: fadeBack 0.9s ease-out forwards; }
-    .anim-spark { transform-origin: 215px 62px; animation: sparkPulse 1.3s ease-in-out infinite; }
+    .anim-bubble-bounce { animation: bubbleBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-float-ha { animation: floatHa 2.1s ease-out forwards; }
     .anim-progress { animation: progressLoad 1.1s ease-in-out forwards; }
     .anim-progress-2s { animation: progressLoad2s 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     .anim-vu { animation: vuPulse 1.6s ease-in-out infinite; }
@@ -96,7 +87,7 @@
           <div id="hero-flash" class="hidden absolute inset-0 bg-white z-40 pointer-events-none"></div>
           <div class="bg-white border-b border-gray-100 px-3 pt-6 pb-2 flex items-center gap-2 z-10">
             <div class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
             </div>
             <div class="text-left">
               <div class="text-xs font-bold text-gray-900 leading-none mb-0.5">Discussion</div>
@@ -154,11 +145,11 @@
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-md bg-emerald-500 flex items-center justify-center">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </span>
             <span class="text-sm font-black text-gray-900">WhatsApp</span>
           </div>
-          <span class="text-gray-400 font-bold">•••</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
         </div>
         <div class="flex items-start gap-2.5">
           <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 font-black text-xs flex items-center justify-center shrink-0">LC</div>
@@ -180,7 +171,7 @@
       <!-- Carte d'analyse Mental Fort -->
       <div class="bg-white p-4 rounded-2xl border-2 border-gray-900 mb-6">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold text-gray-400">←</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
           <span class="w-4"></span>
         </div>
@@ -192,14 +183,16 @@
 
         <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-xl p-2.5 mb-4">
           <span class="w-5 h-5 rounded-md bg-emerald-500 flex items-center justify-center shrink-0">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </span>
           <span class="text-xs font-semibold text-gray-800">tu parles bien. en vrai, tu assumes ?</span>
         </div>
 
         <div class="text-[10px] font-black text-gray-400 uppercase tracking-wider mb-1.5">CE QUI SE JOUE</div>
-        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-start gap-2.5 mb-3">
-          <span class="w-6 h-6 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0 text-xs">📅</span>
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-2.5 mb-3">
+          <span class="w-6 h-6 rounded-lg bg-rose-600 flex items-center justify-center shrink-0">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
           <p class="text-xs font-bold text-gray-900 leading-snug">Elle te lance un défi. Propose du concret.</p>
         </div>
 
@@ -248,7 +241,10 @@
   <!-- 2. TUNNEL COMPLET (10 ÉTAPES — ZÉRO SCROLL MOBILE 100dvh) -->
   <section id="screen-tunnel" class="screen bg-white h-[100dvh] overflow-hidden">
     <div class="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-gray-100 bg-white z-20">
-      <button onclick="prevTunnelStep()" class="text-xs font-bold text-gray-600 hover:text-gray-900">← Retour</button>
+      <button onclick="prevTunnelStep()" class="text-xs font-bold text-gray-600 hover:text-gray-900 flex items-center gap-1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Retour</span>
+      </button>
       <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
       <span id="tunnel-counter" class="text-xs font-bold text-gray-400">01 / 10</span>
     </div>
@@ -279,28 +275,36 @@
         <div class="space-y-2" id="step2-options">
           <button onclick="selectQuizOption(this, 'situation', 'vu')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xs shrink-0">✓✓</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle m’a laissé en « Vu »</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'situation', 'froid')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">❄</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle répond froid (« mdrrr », « ok », « oui »)</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'situation', 'pas_de_date')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">📅</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">On parle depuis des jours mais on se voit toujours pas</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'situation', 'bloque')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">💬</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle vient de m’envoyer un message, je sais pas quoi répondre</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
@@ -319,26 +323,37 @@
           <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden mb-1.5">
             <div id="force-bar" class="h-full bg-rose-600 rounded-full transition-all duration-300" style="width:95%"></div>
           </div>
-          <div id="force-verdict" class="text-[11px] font-bold text-rose-600 leading-snug">⚠ Déséquilibre critique : tu donnes trop d’attention gratuite.</div>
+          <div id="force-verdict" class="flex items-center gap-1.5 text-[11px] font-bold text-rose-600 leading-snug">
+            <span id="force-verdict-icon" class="shrink-0">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </span>
+            <span id="force-verdict-text">Déséquilibre critique : tu donnes trop d’attention gratuite.</span>
+          </div>
         </div>
-        <div class="space-y-2">
+        <div class="space-y-2" id="step3-options">
           <button onclick="selectForce(this, 95)" class="option-card selected w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">↻</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est moi qui relance tout le temps</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectForce(this, 50)" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">⇄</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est 50/50 mais c’est mort, y a zéro flirt</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectForce(this, 25)" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">♡</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est elle qui m’écrit mais j’arrive pas à la voir</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
@@ -352,28 +367,36 @@
         <div class="space-y-2" id="step4-options">
           <button onclick="selectQuizOption(this, 'reflexe', 'instant')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">⚡</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Je réponds direct dès qu’elle m’envoie un truc</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'reflexe', 'relance')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">↻</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Je lui renvoie un message pour relancer</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'reflexe', 'story')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">♡</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Je like sa story pour qu’elle me calcule</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'reflexe', 'stalk')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">👁</span>
+              <span class="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
               <span class="text-[13px] font-bold text-gray-900 leading-snug">Je dis rien mais je regarde son Insta toutes les 10 min</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
@@ -381,126 +404,65 @@
         </div>
       </div>
 
-      <!-- ÉTAPE 5 : ACTE 01 (Avatar clay L -> bulles vers E avec badge Vu) -->
+      <!-- ÉTAPE 5 : ACTE 01 (Scène 3D temps réel) -->
       <div id="t-step-5" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
-          <div id="act1-bubbles" class="absolute left-[112px] top-6 flex flex-col gap-1.5 z-10"></div>
-          <div class="absolute right-4 top-6 bg-white border-2 border-rose-600 text-rose-600 text-[10px] font-black px-2.5 py-0.5 rounded-xl anim-vu z-10">✓✓ Vu</div>
-          <svg viewBox="0 0 360 220" class="w-full h-full">
-            <defs>
-              <radialGradient id="clayDark" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#374151"/>
-                <stop offset="100%" stop-color="#111827"/>
-              </radialGradient>
-              <radialGradient id="clayRose" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#FB7185"/>
-                <stop offset="100%" stop-color="#E11D48"/>
-              </radialGradient>
-              <radialGradient id="clayLight" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#E5E7EB"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="74" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
-            <ellipse cx="286" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
-            <!-- Avatar L (gauche, clay sombre) -->
-            <g transform="translate(36, 48)">
-              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
-              <circle cx="38" cy="36" r="26" fill="url(#clayLight)" stroke="#111827" stroke-width="2.5"/>
-              <text x="38" y="45" text-anchor="middle" fill="#111827" font-size="24" font-weight="900">L</text>
-              <rect x="54" y="80" width="16" height="26" rx="5" fill="#E11D48" class="anim-vibrate"/>
-            </g>
-            <!-- Avatar E (droite, clay rose) -->
-            <g transform="translate(248, 48)">
-              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
-              <circle cx="38" cy="36" r="26" fill="url(#clayRose)"/>
-              <text x="38" y="45" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">E</text>
-            </g>
-          </svg>
+        <div id="act-stage-5" class="relative h-[215px] w-full bg-[#FAFAFB] border border-gray-200 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <button type="button" onclick="replayCurrentAct()" class="absolute top-2.5 left-2.5 z-20 bg-white/95 border border-gray-200 hover:border-gray-900 text-gray-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 transition">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Rejouer l’acte</span>
+          </button>
+          <div class="absolute right-3 top-2.5 z-20 bg-white border-2 border-rose-600 text-rose-600 text-[10px] font-black px-2.5 py-0.5 rounded-xl anim-vu flex items-center gap-1">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+            <span>Vu</span>
+          </div>
+          <div id="act1-bubbles" class="absolute left-[34%] top-10 flex flex-col gap-1.5 z-20 pointer-events-none"></div>
+          <div id="act-canvas-host-5" class="w-full h-full"></div>
         </div>
         <div class="text-center">
           <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 01</div>
-          <h2 class="text-[21px] font-black text-gray-900 leading-tight mb-1">Tu rames pendant qu’elle te laisse <span class="text-rose-600">en vu</span>.</h2>
+          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1">Tu rames pendant qu’on te laisse <span class="text-rose-600">en vu</span>.</h2>
           <p class="text-xs text-gray-500 px-2">Plus tu relances pour combler le silence, plus tu baisses dans son estime.</p>
         </div>
       </div>
 
-      <!-- ÉTAPE 6 : ACTE 02 (Ondes + bulles "ha" roses/rouges, style clay épuré) -->
+      <!-- ÉTAPE 6 : ACTE 02 (Scène 3D temps réel) -->
       <div id="t-step-6" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
-          <div class="absolute right-20 top-4 text-rose-600 font-black text-xl italic anim-float z-10">ha</div>
-          <div class="absolute right-28 top-11 text-rose-400 font-black text-base italic anim-float z-10" style="animation-delay:.55s">ha</div>
-          <div class="absolute right-12 top-16 text-rose-500 font-black text-sm italic anim-float z-10" style="animation-delay:1.1s">ha</div>
-          <svg viewBox="0 0 360 220" class="w-full h-full">
-            <ellipse cx="74" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
-            <ellipse cx="286" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
-            <!-- Ondes -->
-            <path d="M126 76 C152 96 152 136 126 156" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round" fill="none" class="anim-wave"/>
-            <path d="M148 62 C182 90 182 142 148 170" stroke="#FB7185" stroke-width="3" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.25s"/>
-            <path d="M170 48 C212 84 212 148 170 184" stroke="#FDA4AF" stroke-width="2.5" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.5s"/>
-            <!-- Avatar L impatient -->
-            <g transform="translate(36, 48)" class="anim-vibrate">
-              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
-              <circle cx="38" cy="36" r="26" fill="url(#clayLight)" stroke="#111827" stroke-width="2.5"/>
-              <text x="38" y="45" text-anchor="middle" fill="#111827" font-size="24" font-weight="900">L</text>
-              <rect x="54" y="80" width="16" height="26" rx="5" fill="#E11D48"/>
-            </g>
-            <!-- Avatar E détendue -->
-            <g transform="translate(248, 48)">
-              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
-              <circle cx="38" cy="36" r="26" fill="url(#clayRose)"/>
-              <text x="38" y="45" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">E</text>
-            </g>
-          </svg>
+        <div id="act-stage-6" class="relative h-[215px] w-full bg-[#FAFAFB] border border-gray-200 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <button type="button" onclick="replayCurrentAct()" class="absolute top-2.5 left-2.5 z-20 bg-white/95 border border-gray-200 hover:border-gray-900 text-gray-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 transition">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Rejouer l’acte</span>
+          </button>
+          <div class="absolute right-3 top-2.5 z-20 bg-gray-900 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>10 sec</span>
+          </div>
+          <div id="act2-ha-layer" class="absolute inset-0 overflow-hidden pointer-events-none z-20"></div>
+          <div id="act-canvas-host-6" class="w-full h-full"></div>
         </div>
         <div class="text-center">
           <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 02</div>
-          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1">Tu réponds en 10 secondes comme un chien qui attend sa gamelle.</h2>
-          <p class="text-sm font-black text-rose-600">Zéro mystère, zéro attirance.</p>
+          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1">Tu réponds en <span class="text-rose-600">10 secondes</span>. Zéro mystère.</h2>
+          <p class="text-xs text-gray-500 px-2">Disponible à la minute, tu coupes toute tension et toute attirance.</p>
         </div>
       </div>
 
-      <!-- ÉTAPE 7 : ACTE 03 (L grisé à gauche, E et avatar étoile TOP 1 % à droite avec cœurs) -->
+      <!-- ÉTAPE 7 : ACTE 03 (Scène 3D temps réel) -->
       <div id="t-step-7" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
-          <!-- Cœurs flottants entre E et Top 1% -->
-          <div class="absolute right-20 top-7 text-rose-600 text-base anim-float z-10">❤</div>
-          <div class="absolute right-12 top-12 text-rose-400 text-sm anim-float z-10" style="animation-delay:0.7s">❤</div>
-          <div class="absolute right-28 top-14 text-rose-500 text-xs anim-float z-10" style="animation-delay:1.2s">❤</div>
-          <svg viewBox="0 0 360 220" class="w-full h-full">
-            <ellipse cx="64" cy="196" rx="28" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="204" cy="196" rx="28" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="296" cy="196" rx="32" ry="6" fill="#F3F4F6"/>
-
-            <!-- L grisé à gauche -->
-            <g transform="translate(28, 56)" class="anim-fade-back">
-              <rect x="8" y="64" width="54" height="66" rx="25" fill="#D1D5DB"/>
-              <circle cx="35" cy="34" r="24" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
-              <text x="35" y="42" text-anchor="middle" fill="#9CA3AF" font-size="22" font-weight="900">L</text>
-            </g>
-
-            <!-- E tournée vers Top 1% -->
-            <g transform="translate(170, 50)" class="anim-walk">
-              <rect x="8" y="66" width="54" height="68" rx="25" fill="url(#clayDark)"/>
-              <circle cx="35" cy="35" r="24" fill="url(#clayRose)"/>
-              <text x="35" y="43" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900">E</text>
-            </g>
-
-            <!-- Avatar étoile TOP 1 % à droite -->
-            <g transform="translate(256, 22)" class="anim-slide-in">
-              <rect x="4" y="0" width="72" height="22" rx="11" fill="#111827" stroke="#E11D48" stroke-width="2"/>
-              <text x="40" y="14.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900">★ TOP 1 %</text>
-              <rect x="10" y="94" width="60" height="72" rx="28" fill="url(#clayRose)"/>
-              <circle cx="40" cy="60" r="26" fill="url(#clayDark)" stroke="#E11D48" stroke-width="2.5"/>
-              <text x="40" y="69" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">★</text>
-            </g>
-          </svg>
+        <div id="act-stage-7" class="relative h-[215px] w-full bg-[#FAFAFB] border border-gray-200 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <button type="button" onclick="replayCurrentAct()" class="absolute top-2.5 left-2.5 z-20 bg-white/95 border border-gray-200 hover:border-gray-900 text-gray-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1 transition">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Rejouer l’acte</span>
+          </button>
+          <div id="act3-top-badge" class="absolute right-3 top-2.5 z-20 bg-gray-900 border-2 border-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>TOP 1 %</span>
+          </div>
+          <div id="act-canvas-host-7" class="w-full h-full"></div>
         </div>
         <div class="text-center">
           <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 03</div>
-          <h2 class="text-[18px] font-black text-gray-900 leading-snug">
-            Un mec du <span class="text-rose-600">top 1 %</span> coupe l’attention gratuite, pique son ego et la laisse courir. <span class="text-rose-600">On va te montrer comment faire maintenant.</span>
-          </h2>
+          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1">Le <span class="text-rose-600">top 1 %</span> garde son calme et inverse les rôles.</h2>
+          <p class="text-xs text-gray-500 px-2">Coupe l’attention gratuite, pique son ego et laisse-la venir vers toi.</p>
         </div>
       </div>
 
@@ -525,7 +487,7 @@
             <span class="text-[13px] font-bold text-gray-900 leading-snug">Rien du tout, je passe à une autre</span>
           </button>
         </div>
-        <div id="test8-feedback" class="hidden rounded-2xl p-3 text-xs font-bold leading-snug anim-pop"></div>
+        <div id="test8-feedback" class="hidden rounded-2xl p-3 text-xs font-bold leading-snug anim-pop flex items-center gap-2"></div>
       </div>
 
       <!-- ÉTAPE 9 : Maintiens appuyé sur ce message de victime -->
@@ -540,7 +502,7 @@
              class="relative bg-rose-600 text-white p-4 rounded-3xl cursor-pointer transition-all duration-200 flex items-center justify-between gap-3 mb-2.5 select-none overflow-hidden">
           <span id="victim-text" class="text-[14px] font-bold leading-snug">coucou ça va ? tu fais quoi de beau ce week-end ?</span>
           <span id="victim-finger" class="shrink-0 w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M12 11a4 4 0 0 0-4 4v2"/><path d="M16 15a4 4 0 0 0-4-4"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 14v4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a4 4 0 0 0-4 4v2"/><path d="M16 15a4 4 0 0 0-4-4"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 14v4"/></svg>
           </span>
           <div id="hold-progress" class="absolute bottom-0 left-0 h-1.5 bg-gray-900" style="width:0%"></div>
         </div>
@@ -548,7 +510,8 @@
 
         <div id="victim-result" class="hidden bg-rose-50 border-2 border-rose-600 rounded-2xl p-3.5 anim-pop">
           <div class="inline-flex items-center gap-1.5 bg-rose-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full mb-1.5">
-            ⚠ N’ENVOIE RIEN.
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>N’ENVOIE RIEN.</span>
           </div>
           <p class="text-[13px] font-black text-gray-900 leading-snug">
             Casse-toi et va parler à une autre meuf. Fais pas le soumis.
@@ -576,16 +539,27 @@
                     transform="rotate(-90 64 64)" class="gauge-ring"/>
           </svg>
           <div class="relative z-10 flex flex-col items-center">
-            <span id="dial-emoji" class="text-2xl leading-none mb-0.5">🔥</span>
+            <span id="dial-icon" class="mb-1 flex items-center justify-center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </span>
             <span id="dial-label" class="text-[10px] font-black text-white uppercase tracking-wider">Insolent</span>
           </div>
         </div>
 
         <!-- Sélecteur Froid / Insolent / Direct -->
         <div class="grid grid-cols-3 gap-1.5 bg-gray-100 p-1 rounded-2xl mb-2.5">
-          <button onclick="setLevel('froid', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition">❄ Froid</button>
-          <button onclick="setLevel('insolent', this)" class="lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition">🔥 Insolent</button>
-          <button onclick="setLevel('toxique', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition">⚡ Direct</button>
+          <button onclick="setLevel('froid', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>
+            <span>Froid</span>
+          </button>
+          <button onclick="setLevel('insolent', this)" class="lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            <span>Insolent</span>
+          </button>
+          <button onclick="setLevel('toxique', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition flex items-center justify-center gap-1.5">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Direct</span>
+          </button>
         </div>
 
         <!-- Bulle rouge + texte court dessous -->
@@ -614,7 +588,10 @@
         </svg>
         <span class="font-black text-xl tracking-tight text-gray-900">mental <span class="text-rose-600">fort</span></span>
       </div>
-      <div class="text-center text-sm font-bold text-rose-600">🎁 20 crédits offerts à l’inscription</div>
+      <div class="flex items-center justify-center gap-1.5 text-sm font-bold text-rose-600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>20 crédits offerts à l’inscription</span>
+      </div>
       <div class="grid grid-cols-2 bg-gray-100 p-1 rounded-2xl">
         <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 border border-gray-200 transition">Inscription</button>
         <button id="auth-tab-login" onclick="setAuthMode('login')" class="py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition">Connexion</button>
@@ -653,13 +630,19 @@
         En créant ton compte, tu confirmes avoir 18 ans ou plus et tu acceptes les <span class="underline text-gray-600">CGU</span> et la <span class="underline text-gray-600">politique de confidentialité</span>.
       </p>
     </div>
-    <button onclick="goTo('screen-landing')" class="mt-4 text-xs font-semibold text-gray-400 hover:text-gray-600">← Retour à l’accueil</button>
+    <button onclick="goTo('screen-landing')" class="mt-4 text-xs font-semibold text-gray-400 hover:text-gray-600 flex items-center gap-1">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Retour à l’accueil</span>
+    </button>
   </section>
 
   <!-- 4. ONBOARDING SÉPARÉ (STYLE TIKTOK — 4 ÉCRANS ZÉRO SCROLL) -->
   <section id="screen-onboarding" class="screen bg-white h-[100dvh] overflow-hidden">
     <div class="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-gray-100 bg-white z-20">
-      <button onclick="prevOnboardingStep()" class="text-xs font-bold text-gray-600">← Retour</button>
+      <button onclick="prevOnboardingStep()" class="text-xs font-bold text-gray-600 flex items-center gap-1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Retour</span>
+      </button>
       <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
       <span id="ob-counter" class="text-xs font-bold text-rose-600">1/4</span>
     </div>
@@ -746,8 +729,9 @@
       <div class="flex items-center gap-2">
         <span id="app-top-title" class="font-black text-lg text-gray-900">Répondre</span>
       </div>
-      <div class="bg-rose-50 border border-rose-200 text-rose-600 text-xs font-black px-3 py-1 rounded-full">
-        <span id="credit-badge">20</span> crédits
+      <div class="bg-rose-50 border border-rose-200 text-rose-600 text-xs font-black px-3 py-1 rounded-full flex items-center gap-1.5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span><span id="credit-badge">20</span> crédits</span>
       </div>
     </div>
 
@@ -759,7 +743,9 @@
         <!-- Barre de dossiers horizontale -->
         <div id="dossier-list" class="flex items-center gap-2.5 overflow-x-auto hide-scrollbar pb-1">
           <button type="button" onclick="createNewDossierPrompt()" class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full border-2 border-dashed border-gray-300 hover:border-rose-500 text-gray-900 text-xs font-bold transition">
-            <span class="w-4 h-4 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xs">+</span>
+            <span class="w-4 h-4 rounded-full bg-rose-50 flex items-center justify-center">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
             <span>Nouveau</span>
           </button>
           <div id="dossier-chips-wrap" class="flex items-center gap-2"></div>
@@ -774,30 +760,33 @@
 
           <button type="button" onclick="openPremierMessage()" class="w-full bg-white hover:border-rose-600 border border-gray-200 rounded-2xl p-4 flex items-center justify-between gap-3 text-left transition">
             <div class="flex items-start gap-3">
-              <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">✨</span>
+              <span class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+              </span>
               <div>
                 <div class="text-sm font-black text-gray-900">Envoyer le premier message</div>
                 <div class="text-xs text-gray-500 mt-0.5">On vient de matcher, rien n’est encore écrit.</div>
               </div>
             </div>
-            <span class="text-gray-400 font-bold text-sm">→</span>
+            <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
 
           <button type="button" onclick="openConvLancee()" class="w-full bg-white hover:border-rose-600 border border-gray-200 rounded-2xl p-4 flex items-center justify-between gap-3 text-left transition">
             <div class="flex items-start gap-3">
-              <span class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center text-lg shrink-0">💬</span>
+              <span class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center shrink-0">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
               <div>
                 <div class="text-sm font-black text-gray-900">La conversation est lancée</div>
                 <div class="text-xs text-gray-500 mt-0.5">Elle attend ta réponse.</div>
               </div>
             </div>
-            <span class="text-gray-400 font-bold text-sm">→</span>
+            <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </div>
 
         <!-- BRANCHE 1 : PREMIER MESSAGE -->
         <div id="repondre-premier" class="hidden space-y-3 pb-44">
-          <!-- Bandeau -->
           <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-rose-600"></span>
@@ -806,7 +795,6 @@
             <button type="button" onclick="backToHub()" class="text-xs font-bold text-rose-600 hover:underline">Changer</button>
           </div>
 
-          <!-- Zone d'import Screen de son profil (3 max) -->
           <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-black text-gray-900">Screen de son profil (3 max)</span>
@@ -816,7 +804,9 @@
             <input id="profile-screens-input" type="file" accept="image/*" multiple class="hidden" onchange="handleProfileScreens(event)" />
 
             <button type="button" onclick="document.getElementById('profile-screens-input').click()" class="w-full py-5 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-500 bg-white flex flex-col items-center justify-center gap-1.5 transition">
-              <span class="w-9 h-9 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-base font-black">+</span>
+              <span class="w-9 h-9 rounded-full bg-rose-50 flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
               <span class="text-xs font-bold text-gray-900">Importer les captures de son profil</span>
               <span class="text-[11px] text-gray-400">Bio, photos, prompts (jusqu’à 3 images)</span>
             </button>
@@ -824,7 +814,6 @@
             <div id="profile-screens-preview" class="grid grid-cols-3 gap-2 hidden"></div>
           </div>
 
-          <!-- Loader & Résultats Branche 1 -->
           <div id="premier-replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-200">
             <div class="text-xs font-bold text-gray-900 mb-2">Lecture de son profil…</div>
             <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -882,7 +871,6 @@
               <div class="h-full bg-rose-600 rounded-full" style="width: 100%"></div>
             </div>
 
-            <!-- Bandeau contact -->
             <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5">
               <div class="flex items-center gap-2.5">
                 <span id="conv-active-initial" class="w-7 h-7 rounded-full bg-gray-900 text-white font-black text-xs flex items-center justify-center">S</span>
@@ -894,24 +882,26 @@
               <button type="button" onclick="backToHub()" class="text-xs font-bold text-rose-600 hover:underline">Changer</button>
             </div>
 
-            <!-- Deux grandes cartes en pointillés -->
             <input id="conv-screen-input" type="file" accept="image/*" class="hidden" onchange="handleConvScreen(event)" />
 
             <div class="grid grid-cols-2 gap-2.5">
               <button type="button" id="card-mode-screen" onclick="triggerConvScreen()" class="p-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-600 bg-white flex flex-col items-center justify-center text-center gap-1.5 transition">
-                <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base">📷</span>
+                <span class="w-9 h-9 rounded-xl bg-rose-50 flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </span>
                 <span class="text-xs font-black text-gray-900 leading-tight">Screen de la conversation</span>
                 <span class="text-[10px] text-gray-400">Importer une capture</span>
               </button>
 
               <button type="button" id="card-mode-text" onclick="openConvTextMode()" class="p-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-600 bg-white flex flex-col items-center justify-center text-center gap-1.5 transition">
-                <span class="w-9 h-9 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center text-base">✍️</span>
+                <span class="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>
                 <span class="text-xs font-black text-gray-900 leading-tight">Écrire les messages</span>
                 <span class="text-[10px] text-gray-400">Coller ou taper</span>
               </button>
             </div>
 
-            <!-- Aperçu capture conv -->
             <div id="conv-screen-preview-wrap" class="hidden bg-white border border-gray-200 rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-gray-900">Capture importée</span>
@@ -920,7 +910,6 @@
               <img id="conv-screen-img" src="" alt="Capture de conversation" class="w-full max-h-48 object-contain rounded-xl border border-gray-100 bg-gray-50" />
             </div>
 
-            <!-- Zone textarea messages -->
             <div id="conv-text-wrap" class="hidden bg-white border border-gray-200 rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-black text-gray-900">Message reçu ou échange</span>
@@ -929,7 +918,6 @@
               <textarea id="msg-input" rows="3" placeholder="Colle ou écris ici son dernier message…" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-900 focus:outline-none focus:border-rose-600"></textarea>
             </div>
 
-            <!-- Sélecteur de ton + Générer -->
             <div id="conv-controls" class="hidden bg-white border border-gray-200 rounded-2xl p-3.5 space-y-3">
               <div>
                 <div class="text-[10px] font-bold text-gray-400 uppercase mb-1.5">Choisis ton ton</div>
@@ -943,7 +931,6 @@
               <button type="button" onclick="generateReplies()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-xl transition">Générer (-1 crédit)</button>
             </div>
 
-            <!-- Loader & Résultats Branche 2 -->
             <div id="replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-200">
               <div class="text-xs font-bold text-gray-900 mb-2">Analyse de la conversation…</div>
               <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
@@ -1008,14 +995,20 @@
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-gray-200">
-          <div class="text-[11px] font-bold text-gray-400 uppercase mb-1">Solde actuel</div>
-          <div class="text-3xl font-black text-rose-600"><span id="profile-credits">20</span> crédits</div>
+          <div class="text-[11px] font-bold text-gray-400 uppercase mb-1.5">Solde actuel</div>
+          <div class="flex items-center gap-2 text-3xl font-black text-rose-600">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span><span id="profile-credits">20</span> crédits</span>
+          </div>
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-gray-200 space-y-1.5">
           <div class="text-[11px] font-bold text-gray-400 uppercase">Support</div>
           <p class="text-xs text-gray-600">Une question ou un souci avec ton compte ?</p>
-          <a href="mailto:Ibmoff7@gmail.com" class="inline-block text-sm font-black text-rose-600 underline">Ibmoff7@gmail.com</a>
+          <a href="mailto:Ibmoff7@gmail.com" class="inline-flex items-center gap-1.5 text-sm font-black text-rose-600 underline">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Ibmoff7@gmail.com</span>
+          </a>
         </div>
 
         <button onclick="startTunnel()" class="w-full bg-white border border-gray-200 hover:border-gray-900 text-gray-900 font-bold text-sm py-3.5 rounded-2xl transition">Revoir le tunnel complet</button>
@@ -1024,19 +1017,19 @@
 
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-200 grid grid-cols-4 py-2 px-1 z-30">
       <button onclick="switchTab('repondre', this)" class="nav-btn flex flex-col items-center gap-1 text-rose-600 font-bold text-[10px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         Répondre
       </button>
       <button onclick="switchTab('aborder', this)" class="nav-btn flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         Aborder
       </button>
       <button onclick="switchTab('coach', this)" class="nav-btn flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.2 4.5-3 5.7V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.3C6.2 13.5 5 11.4 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
         Coach
       </button>
       <button onclick="switchTab('toi', this)" class="nav-btn flex flex-col items-center gap-1 text-gray-400 font-semibold text-[10px]">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         Toi
       </button>
     </nav>
@@ -1068,7 +1061,6 @@
   const TOTAL_STEPS = 10;
   let obStep = 1;
   const TOTAL_OB_STEPS = 4;
-  let act1Timer = null;
   let authMode = 'signup';
   let holdTimer = null;
   let isHolding = false;
@@ -1148,6 +1140,8 @@
   }
 
   function goTo(id) {
+    if (id !== 'screen-tunnel') stopAct3D();
+
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
 
@@ -1213,7 +1207,7 @@
 
   /* ---------------- HERO ANIMATION 22s ---------------- */
   const heroMsgs = [
-    { me: false, text: "T’as une grande bouche par message 😅", delay: 600 },
+    { me: false, text: "T’as une grande bouche par message", delay: 600 },
     { me: true,  text: "En face tu risques de moins te plaindre", delay: 2200 },
     { me: false, text: "mdrr viens me le dire alors", delay: 3900 }
   ];
@@ -1268,32 +1262,738 @@
   }
   runHeroAnim();
 
-  function playAct1Bubbles() {
-    const box = document.getElementById('act1-bubbles');
-    if (!box) return;
-    clearInterval(act1Timer);
-    const msgs = ["Allô ?", "Tu dors ?", "T’es là ?", "??"];
-    const launch = () => {
-      box.innerHTML = '';
-      msgs.forEach((m, i) => {
-        setTimeout(() => {
-          const d = document.createElement('div');
-          d.className = 'bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full anim-pop w-fit';
-          d.textContent = m;
-          box.appendChild(d);
-        }, i * 480);
-      });
-    };
-    launch();
-    act1Timer = setInterval(launch, 3800);
-  }
-
   function toggleFaq(i) {
     const body = document.getElementById('faq-body-' + i);
     const icon = document.getElementById('faq-icon-' + i);
     const open = !body.classList.contains('hidden');
     body.classList.toggle('hidden');
     icon.textContent = open ? '+' : '−';
+  }
+
+  /* ========================================================================
+     MOTEUR 3D HUMAIN TEMPS RÉEL (ACTES 01 / 02 / 03 — THREE.JS + FALLBACK 2D)
+     ======================================================================== */
+  let actRafId = null;
+  let actTimers = [];
+  let currentActNum = 0;
+  let actStartTime = 0;
+  let act3dEngine = null;
+
+  function addActTimeout(fn, delay) {
+    const id = setTimeout(fn, delay);
+    actTimers.push({ type: 'timeout', id });
+    return id;
+  }
+
+  function addActInterval(fn, delay) {
+    const id = setInterval(fn, delay);
+    actTimers.push({ type: 'interval', id });
+    return id;
+  }
+
+  function clearActTimers() {
+    actTimers.forEach(t => {
+      if (t.type === 'timeout') clearTimeout(t.id);
+      else clearInterval(t.id);
+    });
+    actTimers = [];
+  }
+
+  function stopAct3D() {
+    if (actRafId !== null) {
+      cancelAnimationFrame(actRafId);
+      actRafId = null;
+    }
+    clearActTimers();
+    currentActNum = 0;
+    const b1 = document.getElementById('act1-bubbles');
+    if (b1) b1.innerHTML = '';
+    const h2 = document.getElementById('act2-ha-layer');
+    if (h2) h2.innerHTML = '';
+  }
+
+  function buildThreeHumanoid(opts) {
+    const group = new THREE.Group();
+    const isFemale = opts.gender === 'female';
+
+    const skinMat = new THREE.MeshStandardMaterial({
+      color: opts.skinColor || 0xd6b59c,
+      roughness: 0.62,
+      metalness: 0.04,
+      transparent: true,
+      opacity: 1
+    });
+    const topMat = new THREE.MeshStandardMaterial({
+      color: opts.topColor || 0x111827,
+      roughness: 0.52,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 1
+    });
+    const bottomMat = new THREE.MeshStandardMaterial({
+      color: opts.bottomColor || 0x1f2937,
+      roughness: 0.65,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 1
+    });
+    const accentMat = new THREE.MeshStandardMaterial({
+      color: opts.accentColor || 0xe11d48,
+      roughness: 0.35,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 1
+    });
+    const hairMat = new THREE.MeshStandardMaterial({
+      color: 0x111827,
+      roughness: 0.72,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 1
+    });
+    const screenMat = new THREE.MeshStandardMaterial({
+      color: 0xfef2f2,
+      emissive: 0xe11d48,
+      emissiveIntensity: 0.65,
+      roughness: 0.2,
+      transparent: true,
+      opacity: 1
+    });
+
+    const shadowGeo = new THREE.CircleGeometry(0.32, 24);
+    const shadowMat = new THREE.MeshBasicMaterial({ color: 0xe5e7eb, transparent: true, opacity: 0.75 });
+    const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = 0.005;
+    group.add(shadow);
+
+    const bodyRoot = new THREE.Group();
+    group.add(bodyRoot);
+
+    const hipX = isFemale ? 0.082 : 0.1;
+    const legTopR = isFemale ? 0.068 : 0.082;
+    const legBotR = isFemale ? 0.044 : 0.055;
+    [-hipX, hipX].forEach(lx => {
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(legTopR, legBotR * 1.12, 0.44, 16), bottomMat);
+      thigh.position.set(lx, 0.62, 0);
+      bodyRoot.add(thigh);
+
+      const calf = new THREE.Mesh(new THREE.CylinderGeometry(legBotR * 1.05, legBotR * 0.82, 0.40, 16), isFemale && opts.skirt ? skinMat : bottomMat);
+      calf.position.set(lx, 0.22, 0);
+      bodyRoot.add(calf);
+
+      const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.056, 14, 10), topMat);
+      shoe.scale.set(0.85, 0.55, 1.45);
+      shoe.position.set(lx, 0.03, 0.03);
+      bodyRoot.add(shoe);
+    });
+
+    if (isFemale && opts.skirt) {
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.185, 0.34, 22), accentMat);
+      skirt.position.set(0, 0.78, 0);
+      bodyRoot.add(skirt);
+    } else {
+      const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.13 : 0.155, isFemale ? 0.135 : 0.148, 0.18, 18), bottomMat);
+      pelvis.position.set(0, 0.87, 0);
+      bodyRoot.add(pelvis);
+    }
+
+    const torsoGroup = new THREE.Group();
+    torsoGroup.position.set(0, 0.92, 0);
+    bodyRoot.add(torsoGroup);
+
+    const chestTopR = isFemale ? 0.145 : 0.195;
+    const chestBotR = isFemale ? 0.105 : 0.142;
+    const torsoMesh = new THREE.Mesh(new THREE.CylinderGeometry(chestTopR, chestBotR, 0.48, 22), topMat);
+    torsoMesh.scale.set(1.08, 1, 0.74);
+    torsoMesh.position.set(0, 0.24, 0);
+    torsoGroup.add(torsoMesh);
+
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(isFemale ? 0.07 : 0.082, 0.016, 10, 20), isFemale ? topMat : accentMat);
+    collar.rotation.x = Math.PI / 2;
+    collar.position.set(0, 0.47, 0.01);
+    torsoGroup.add(collar);
+
+    const shX = isFemale ? 0.165 : 0.22;
+    [-shX, shX].forEach(sx => {
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.062 : 0.08, 16, 12), topMat);
+      sh.position.set(sx, 0.44, 0);
+      torsoGroup.add(sh);
+    });
+
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0, 0.49, 0);
+    torsoGroup.add(headGroup);
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.044 : 0.056, isFemale ? 0.05 : 0.064, 0.11, 14), skinMat);
+    neck.position.set(0, 0.05, 0);
+    headGroup.add(neck);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.118 : 0.128, 24, 18), skinMat);
+    head.scale.set(0.9, 1.08, 0.96);
+    head.position.set(0, 0.20, 0.01);
+    headGroup.add(head);
+
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.126 : 0.133, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+    hair.scale.set(0.92, 1.08, 0.99);
+    hair.position.set(0, 0.215, -0.012);
+    hair.rotation.x = -0.25;
+    headGroup.add(hair);
+
+    if (isFemale) {
+      const bun = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 14), hairMat);
+      bun.position.set(0, 0.24, -0.13);
+      headGroup.add(bun);
+    }
+
+    const armR = new THREE.Group();
+    armR.position.set(shX, 0.44, 0);
+    torsoGroup.add(armR);
+
+    const uArmR = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.042 : 0.052, isFemale ? 0.036 : 0.045, 0.27, 14), topMat);
+    uArmR.position.set(0, -0.135, 0);
+    armR.add(uArmR);
+
+    const forearmR = new THREE.Group();
+    forearmR.position.set(0, -0.27, 0);
+    armR.add(forearmR);
+
+    const fArmRMesh = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.035 : 0.044, isFemale ? 0.028 : 0.035, 0.24, 14), skinMat);
+    fArmRMesh.position.set(0, -0.12, 0);
+    forearmR.add(fArmRMesh);
+
+    const handR = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.032 : 0.038, 12, 10), skinMat);
+    handR.position.set(0, -0.24, 0);
+    forearmR.add(handR);
+
+    const armL = new THREE.Group();
+    armL.position.set(-shX, 0.44, 0);
+    torsoGroup.add(armL);
+
+    const uArmL = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.042 : 0.052, isFemale ? 0.036 : 0.045, 0.27, 14), topMat);
+    uArmL.position.set(0, -0.135, 0);
+    armL.add(uArmL);
+
+    const forearmL = new THREE.Group();
+    forearmL.position.set(0, -0.27, 0);
+    armL.add(forearmL);
+
+    const fArmLMesh = new THREE.Mesh(new THREE.CylinderGeometry(isFemale ? 0.035 : 0.044, isFemale ? 0.028 : 0.035, 0.24, 14), skinMat);
+    fArmLMesh.position.set(0, -0.12, 0);
+    forearmL.add(fArmLMesh);
+
+    const handL = new THREE.Mesh(new THREE.SphereGeometry(isFemale ? 0.032 : 0.038, 12, 10), skinMat);
+    handL.position.set(0, -0.24, 0);
+    forearmL.add(handL);
+
+    let phoneMesh = null;
+    if (opts.hasPhone) {
+      phoneMesh = new THREE.Group();
+      const bodyPhone = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.16, 0.014), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.3, transparent: true, opacity: 1 }));
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.135), screenMat);
+      scr.position.z = 0.008;
+      phoneMesh.add(bodyPhone);
+      phoneMesh.add(scr);
+      phoneMesh.position.set(0, -0.25, 0.04);
+      phoneMesh.rotation.x = -0.35;
+      forearmR.add(phoneMesh);
+    }
+
+    return {
+      group,
+      bodyRoot,
+      torsoGroup,
+      headGroup,
+      armR,
+      forearmR,
+      armL,
+      forearmL,
+      phoneMesh,
+      mats: { skinMat, topMat, bottomMat, accentMat, hairMat, screenMat, shadowMat },
+      baseColors: {
+        skin: new THREE.Color(opts.skinColor || 0xd6b59c),
+        top: new THREE.Color(opts.topColor || 0x111827),
+        bottom: new THREE.Color(opts.bottomColor || 0x1f2937),
+        accent: new THREE.Color(opts.accentColor || 0xe11d48),
+        hair: new THREE.Color(0x111827)
+      }
+    };
+  }
+
+  function buildThreeHeart(color) {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.04);
+    s.bezierCurveTo(0, 0.085, -0.055, 0.11, -0.095, 0.072);
+    s.bezierCurveTo(-0.14, 0.025, -0.11, -0.045, 0, -0.115);
+    s.bezierCurveTo(0.11, -0.045, 0.14, 0.025, 0.095, 0.072);
+    s.bezierCurveTo(0.055, 0.11, 0, 0.085, 0, 0.04);
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.024, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.008, bevelSegments: 2 });
+    geo.center();
+    const mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.32, metalness: 0.08, transparent: true, opacity: 0.95 });
+    return new THREE.Mesh(geo, mat);
+  }
+
+  function initThreeEngine() {
+    if (act3dEngine) return act3dEngine;
+    if (typeof THREE === 'undefined') return null;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (e) {
+      return null;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xfafafb);
+
+    const camera = new THREE.PerspectiveCamera(35, 360 / 215, 0.1, 30);
+    camera.position.set(0, 1.15, 4.35);
+    camera.lookAt(0, 0.95, 0);
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xe5e7eb, 1.0);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    keyLight.position.set(2.8, 4.5, 3.8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffe4e6, 0.45);
+    rimLight.position.set(-3.5, 2.5, -2.5);
+    scene.add(rimLight);
+
+    const manLeft = buildThreeHumanoid({
+      gender: 'male',
+      skinColor: 0xd8b49a,
+      topColor: 0x1f2937,
+      bottomColor: 0x111827,
+      accentColor: 0xe11d48,
+      hasPhone: true
+    });
+    scene.add(manLeft.group);
+
+    const womanRight = buildThreeHumanoid({
+      gender: 'female',
+      skinColor: 0xdcb9a1,
+      topColor: 0x111827,
+      bottomColor: 0x374151,
+      accentColor: 0xe11d48,
+      skirt: true,
+      hasPhone: true
+    });
+    scene.add(womanRight.group);
+
+    const manTop = buildThreeHumanoid({
+      gender: 'male',
+      skinColor: 0xd6b196,
+      topColor: 0x111827,
+      bottomColor: 0x111827,
+      accentColor: 0xe11d48,
+      hasPhone: false
+    });
+    manTop.group.visible = false;
+    scene.add(manTop.group);
+
+    const waves = [];
+    for (let i = 0; i < 3; i++) {
+      const wMat = new THREE.MeshBasicMaterial({ color: 0xe11d48, transparent: true, opacity: 0.45, side: THREE.DoubleSide });
+      const wMesh = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.165, 32), wMat);
+      wMesh.visible = false;
+      scene.add(wMesh);
+      waves.push({ mesh: wMesh, mat: wMat, phase: i * 0.33 });
+    }
+
+    const hearts = [];
+    for (let i = 0; i < 4; i++) {
+      const h = buildThreeHeart(i % 2 === 0 ? 0xe11d48 : 0xfb7185);
+      h.visible = false;
+      scene.add(h);
+      hearts.push({ mesh: h, phase: i * 0.27, xBase: 0.58 + (i % 3) * 0.16 });
+    }
+
+    act3dEngine = {
+      type: 'three',
+      renderer,
+      scene,
+      camera,
+      manLeft,
+      womanRight,
+      manTop,
+      waves,
+      hearts,
+      grayColor: new THREE.Color(0xcbd5e1)
+    };
+    return act3dEngine;
+  }
+
+  /* Fallback Canvas 2D vectoriel pur (zéro emoji) */
+  function drawVectorHeart2D(ctx, x, y, size, color, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, 3);
+    ctx.bezierCurveTo(0, -1, -6, -3, -9, 1);
+    ctx.bezierCurveTo(-13, 6, -8, 12, 0, 17);
+    ctx.bezierCurveTo(8, 12, 13, 6, 9, 1);
+    ctx.bezierCurveTo(6, -3, 0, -1, 0, 3);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFallbackCanvas(ctx, w, h, actNum, t) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#FAFAFB';
+    ctx.fillRect(0, 0, w, h);
+
+    const breathe = Math.sin(t * 2.4) * 2.2;
+
+    function drawFigure(x, y, scale, opts) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = opts.alpha ?? 1;
+
+      ctx.fillStyle = '#E5E7EB';
+      ctx.beginPath();
+      ctx.ellipse(0, 62, 26, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = opts.bottom;
+      ctx.fillRect(-11, 20, 9, 40);
+      ctx.fillRect(2, 20, 9, 40);
+
+      ctx.fillStyle = opts.top;
+      ctx.beginPath();
+      ctx.roundRect(-16, -24 + breathe * 0.35, 32, 46, 12);
+      ctx.fill();
+
+      if (opts.female) {
+        ctx.fillStyle = opts.accent;
+        ctx.beginPath();
+        ctx.moveTo(-14, 12);
+        ctx.lineTo(14, 12);
+        ctx.lineTo(18, 34);
+        ctx.lineTo(-18, 34);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(0, -38 + breathe * 0.5);
+      ctx.rotate(opts.headTilt || 0);
+      ctx.fillStyle = opts.skin;
+      ctx.beginPath();
+      ctx.arc(0, 0, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = opts.hair;
+      ctx.beginPath();
+      ctx.arc(0, -3, 13.5, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (opts.phone) {
+        ctx.fillStyle = opts.accent;
+        ctx.beginPath();
+        ctx.roundRect(14, -10 + breathe * 0.2, 8, 14, 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (actNum === 1) {
+      const tilt = 0.08 + Math.sin(t * 2.1) * 0.05;
+      drawFigure(w * 0.23, h * 0.62, 1.05, { top: '#1F2937', bottom: '#111827', skin: '#D8B49A', hair: '#111827', accent: '#E11D48', headTilt: tilt, phone: true });
+      drawFigure(w * 0.77, h * 0.62, 1.0, { female: true, top: '#111827', bottom: '#374151', skin: '#DCB9A1', hair: '#111827', accent: '#E11D48', headTilt: -0.04, phone: false });
+    } else if (actNum === 2) {
+      for (let i = 0; i < 3; i++) {
+        const p = (t * 0.7 + i * 0.33) % 1;
+        ctx.strokeStyle = `rgba(225, 29, 72, ${(1 - p) * 0.45})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(w * 0.29, h * 0.56, 16 + p * 68, -0.7, 0.7);
+        ctx.stroke();
+      }
+      drawFigure(w * 0.24, h * 0.62, 1.05, { top: '#1F2937', bottom: '#111827', skin: '#D8B49A', hair: '#111827', accent: '#E11D48', headTilt: 0.1 + Math.sin(t * 7) * 0.03, phone: true });
+      drawFigure(w * 0.76, h * 0.62, 1.0, { female: true, top: '#111827', bottom: '#374151', skin: '#DCB9A1', hair: '#111827', accent: '#E11D48', headTilt: -0.06, phone: true });
+    } else if (actNum === 3) {
+      const p = Math.min(1, t / 0.85);
+      const ease = 1 - Math.pow(1 - p, 3);
+      drawFigure(w * (0.24 - 0.09 * ease), h * 0.62, 1 - 0.12 * ease, {
+        top: '#CBD5E1', bottom: '#CBD5E1', skin: '#E2E8F0', hair: '#94A3B8', accent: '#94A3B8',
+        alpha: 1 - 0.48 * ease, headTilt: 0.08 * ease
+      });
+      drawFigure(w * (0.76 - 0.18 * ease), h * 0.62, 1.0, {
+        female: true, top: '#111827', bottom: '#374151', skin: '#DCB9A1', hair: '#111827', accent: '#E11D48', headTilt: -0.06
+      });
+      drawFigure(w * (0.95 - 0.15 * ease), h * 0.62, 1.06, {
+        top: '#111827', bottom: '#111827', skin: '#D6B196', hair: '#111827', accent: '#E11D48', alpha: ease
+      });
+      for (let i = 0; i < 3; i++) {
+        const hp = (t * 0.55 + i * 0.33) % 1;
+        drawVectorHeart2D(ctx, w * (0.62 + i * 0.07), h * 0.50 - hp * 45, 0.55, '#E11D48', Math.sin(hp * Math.PI) * ease);
+      }
+    }
+  }
+
+  function scheduleAct1Bubbles() {
+    const box = document.getElementById('act1-bubbles');
+    if (!box) return;
+    const msgs = ["Allô ?", "Tu dors ?", "T’es là ?", "??"];
+    const launchCycle = () => {
+      if (currentActNum !== 1) return;
+      box.innerHTML = '';
+      msgs.forEach((m, idx) => {
+        addActTimeout(() => {
+          if (currentActNum !== 1) return;
+          const d = document.createElement('div');
+          d.className = 'bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full anim-bubble-bounce w-fit';
+          d.textContent = m;
+          box.appendChild(d);
+        }, 280 + idx * 520);
+      });
+    };
+    launchCycle();
+    addActInterval(launchCycle, 4200);
+  }
+
+  function scheduleAct2HaBubbles() {
+    const layer = document.getElementById('act2-ha-layer');
+    if (!layer) return;
+    layer.innerHTML = '';
+    const spawnHa = (offsetIdx) => {
+      if (currentActNum !== 2) return;
+      const el = document.createElement('span');
+      const leftPositions = ['61%', '68%', '74%', '64%'];
+      const sizes = ['text-base', 'text-sm', 'text-lg', 'text-xs'];
+      const colors = ['text-rose-600', 'text-rose-400', 'text-rose-500', 'text-rose-600'];
+      el.className = `absolute font-black italic anim-float-ha ${sizes[offsetIdx % 4]} ${colors[offsetIdx % 4]}`;
+      el.style.left = leftPositions[offsetIdx % 4];
+      el.style.bottom = '44%';
+      el.textContent = 'ha';
+      layer.appendChild(el);
+      addActTimeout(() => { if (el.parentNode) el.remove(); }, 2150);
+    };
+    spawnHa(0);
+    addActTimeout(() => spawnHa(1), 500);
+    addActTimeout(() => spawnHa(2), 1050);
+    let idx = 3;
+    addActInterval(() => { spawnHa(idx++); }, 720);
+  }
+
+  function startAct3D(actNum) {
+    stopAct3D();
+    currentActNum = actNum;
+    actStartTime = performance.now();
+
+    const stepNum = actNum === 1 ? 5 : (actNum === 2 ? 6 : 7);
+    const host = document.getElementById('act-canvas-host-' + stepNum);
+    if (!host) return;
+
+    const w = host.clientWidth || 360;
+    const h = host.clientHeight || 215;
+
+    const engine = initThreeEngine();
+
+    if (engine && engine.type === 'three') {
+      host.innerHTML = '';
+      engine.renderer.setSize(w, h, false);
+      engine.renderer.domElement.style.width = '100%';
+      engine.renderer.domElement.style.height = '100%';
+      engine.renderer.domElement.style.display = 'block';
+      engine.camera.aspect = w / h;
+      engine.camera.updateProjectionMatrix();
+      host.appendChild(engine.renderer.domElement);
+
+      engine.manTop.group.visible = (actNum === 3);
+      engine.waves.forEach(wv => { wv.mesh.visible = (actNum === 2); });
+      engine.hearts.forEach(ht => { ht.mesh.visible = (actNum === 3); });
+    } else {
+      host.innerHTML = '';
+      const cvs = document.createElement('canvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cvs.width = w * dpr;
+      cvs.height = h * dpr;
+      cvs.style.width = '100%';
+      cvs.style.height = '100%';
+      cvs.style.display = 'block';
+      host.appendChild(cvs);
+      const ctx = cvs.getContext('2d');
+      ctx.scale(dpr, dpr);
+      act3dEngine = { type: 'canvas2d', cvs, ctx, w, h };
+    }
+
+    if (actNum === 1) scheduleAct1Bubbles();
+    if (actNum === 2) scheduleAct2HaBubbles();
+
+    function animate(now) {
+      if (currentActNum !== actNum) return;
+      const t = (now - actStartTime) / 1000;
+
+      if (act3dEngine && act3dEngine.type === 'three') {
+        const { renderer, scene, camera, manLeft, womanRight, manTop, waves, hearts, grayColor } = act3dEngine;
+        const breatheL = Math.sin(t * 2.3) * 0.014;
+        const breatheW = Math.sin(t * 1.9 + 1.1) * 0.011;
+
+        if (actNum === 1) {
+          manLeft.group.position.set(-0.92, 0, 0);
+          manLeft.group.rotation.y = 0.42;
+          manLeft.group.scale.setScalar(1);
+          Object.keys(manLeft.mats).forEach(k => { manLeft.mats[k].opacity = 1; });
+          manLeft.mats.topMat.color.copy(manLeft.baseColors.top);
+          manLeft.mats.bottomMat.color.copy(manLeft.baseColors.bottom);
+          manLeft.mats.skinMat.color.copy(manLeft.baseColors.skin);
+          manLeft.mats.accentMat.color.copy(manLeft.baseColors.accent);
+
+          manLeft.torsoGroup.position.y = 0.92 + breatheL;
+          manLeft.torsoGroup.rotation.x = 0.06 + Math.sin(t * 2.1) * 0.025;
+          manLeft.headGroup.rotation.x = 0.28 + Math.sin(t * 2.3) * 0.05;
+          manLeft.headGroup.rotation.z = Math.sin(t * 1.6) * 0.04;
+          manLeft.armR.rotation.x = -0.68 + Math.sin(t * 3.0) * 0.03;
+          manLeft.armR.rotation.z = -0.18;
+          manLeft.forearmR.rotation.x = -1.05;
+          manLeft.armL.rotation.x = -0.25;
+          manLeft.armL.rotation.z = 0.14;
+          manLeft.forearmL.rotation.x = -0.5;
+          manLeft.mats.screenMat.emissiveIntensity = 0.55 + Math.sin(t * 5) * 0.2;
+
+          womanRight.group.position.set(0.95, 0, 0.05);
+          womanRight.group.rotation.y = -0.58;
+          womanRight.torsoGroup.position.y = 0.92 + breatheW;
+          womanRight.torsoGroup.rotation.x = -0.02;
+          womanRight.headGroup.rotation.x = 0.04;
+          womanRight.headGroup.rotation.y = -0.15 + Math.sin(t * 1.2) * 0.04;
+          womanRight.armR.rotation.x = -0.22;
+          womanRight.armR.rotation.z = -0.12;
+          womanRight.forearmR.rotation.x = -0.65;
+          womanRight.armL.rotation.x = -0.28;
+          womanRight.armL.rotation.z = 0.18;
+          womanRight.forearmL.rotation.x = -0.95;
+
+          camera.position.set(0, 1.15, 4.35);
+          camera.lookAt(0, 0.95, 0);
+        } else if (actNum === 2) {
+          manLeft.group.position.set(-0.88, 0, 0.05);
+          manLeft.group.rotation.y = 0.52;
+          manLeft.group.scale.setScalar(1);
+          Object.keys(manLeft.mats).forEach(k => { manLeft.mats[k].opacity = 1; });
+          manLeft.mats.topMat.color.copy(manLeft.baseColors.top);
+          manLeft.mats.bottomMat.color.copy(manLeft.baseColors.bottom);
+          manLeft.mats.skinMat.color.copy(manLeft.baseColors.skin);
+          manLeft.mats.accentMat.color.copy(manLeft.baseColors.accent);
+
+          manLeft.torsoGroup.position.y = 0.92 + breatheL;
+          manLeft.torsoGroup.rotation.x = 0.12 + Math.sin(t * 6) * 0.015;
+          manLeft.headGroup.rotation.x = 0.30;
+          manLeft.headGroup.rotation.z = Math.sin(t * 5) * 0.03;
+          manLeft.armR.rotation.x = -0.82 + Math.sin(t * 9) * 0.025;
+          manLeft.armR.rotation.z = -0.22;
+          manLeft.forearmR.rotation.x = -1.15;
+          manLeft.armL.rotation.x = -0.55;
+          manLeft.forearmL.rotation.x = -0.95;
+          manLeft.mats.screenMat.emissiveIntensity = 0.8 + Math.sin(t * 8) * 0.25;
+
+          womanRight.group.position.set(0.92, 0, 0.05);
+          womanRight.group.rotation.y = -0.45;
+          womanRight.torsoGroup.position.y = 0.92 + breatheW;
+          womanRight.torsoGroup.rotation.x = -0.04;
+          womanRight.headGroup.rotation.x = 0.14 + Math.sin(t * 3.5) * 0.03;
+          womanRight.headGroup.rotation.y = 0.08;
+          womanRight.armR.rotation.x = -0.55;
+          womanRight.forearmR.rotation.x = -0.95;
+          womanRight.armL.rotation.x = -0.15;
+          womanRight.forearmL.rotation.x = -0.3;
+
+          waves.forEach(wv => {
+            const p = (t * 0.68 + wv.phase) % 1;
+            wv.mesh.position.set(-0.55 + p * 1.15, 1.05, 0.22);
+            wv.mesh.rotation.y = 0.45;
+            const sc = 0.7 + p * 2.1;
+            wv.mesh.scale.setScalar(sc);
+            wv.mat.opacity = (1 - p) * 0.42;
+          });
+
+          camera.position.set(0, 1.15, 4.3);
+          camera.lookAt(0, 0.95, 0);
+        } else if (actNum === 3) {
+          const p = Math.min(1, t / 0.85);
+          const ease = 1 - Math.pow(1 - p, 3);
+
+          manLeft.group.position.set(-0.9 - 0.55 * ease, 0, -0.55 * ease);
+          manLeft.group.rotation.y = 0.35 - 0.25 * ease;
+          manLeft.group.scale.setScalar(1 - 0.08 * ease);
+          manLeft.torsoGroup.position.y = 0.92 + breatheL * 0.6;
+          manLeft.torsoGroup.rotation.x = 0.08 * ease;
+          manLeft.headGroup.rotation.x = 0.16 * ease;
+          manLeft.armR.rotation.x = -0.18;
+          manLeft.forearmR.rotation.x = -0.25;
+          manLeft.armL.rotation.x = -0.15;
+          manLeft.forearmL.rotation.x = -0.2;
+
+          manLeft.mats.topMat.color.copy(manLeft.baseColors.top).lerp(grayColor, ease);
+          manLeft.mats.bottomMat.color.copy(manLeft.baseColors.bottom).lerp(grayColor, ease);
+          manLeft.mats.skinMat.color.copy(manLeft.baseColors.skin).lerp(grayColor, ease);
+          manLeft.mats.accentMat.color.copy(manLeft.baseColors.accent).lerp(grayColor, ease);
+          const fadeOpacity = 1 - 0.52 * ease;
+          Object.keys(manLeft.mats).forEach(k => { manLeft.mats[k].opacity = fadeOpacity; });
+
+          womanRight.group.position.set(0.92 - 0.68 * ease, 0, 0.08);
+          womanRight.group.rotation.y = -0.45 + 1.15 * ease;
+          womanRight.torsoGroup.position.y = 0.92 + breatheW;
+          womanRight.torsoGroup.rotation.x = 0.04;
+          womanRight.headGroup.rotation.x = -0.04;
+          womanRight.headGroup.rotation.y = 0.12 + Math.sin(t * 1.6) * 0.05;
+          womanRight.armR.rotation.x = -0.2;
+          womanRight.forearmR.rotation.x = -0.5;
+          womanRight.armL.rotation.x = -0.18;
+          womanRight.forearmL.rotation.x = -0.35;
+
+          manTop.group.position.set(1.95 - 0.80 * ease, 0, 0.12);
+          manTop.group.rotation.y = -0.62;
+          manTop.torsoGroup.position.y = 0.92 + Math.sin(t * 1.8) * 0.01;
+          manTop.torsoGroup.rotation.x = -0.03;
+          manTop.headGroup.rotation.x = -0.04;
+          manTop.headGroup.rotation.y = -0.1 + Math.sin(t * 1.4) * 0.04;
+          manTop.armR.rotation.x = -0.12;
+          manTop.armR.rotation.z = -0.08;
+          manTop.forearmR.rotation.x = -0.28;
+          manTop.armL.rotation.x = -0.14;
+          manTop.armL.rotation.z = 0.1;
+          manTop.forearmL.rotation.x = -0.32;
+
+          hearts.forEach(ht => {
+            const hp = (t * 0.45 + ht.phase) % 1;
+            ht.mesh.position.set(ht.xBase + Math.sin(t * 2 + ht.phase * 6) * 0.05, 1.05 + hp * 0.72, 0.25);
+            ht.mesh.rotation.y = t * 1.8 + ht.phase * 5;
+            const hs = (0.55 + Math.sin(hp * Math.PI) * 0.45) * ease;
+            ht.mesh.scale.setScalar(hs);
+            ht.mesh.material.opacity = Math.sin(hp * Math.PI) * 0.92 * ease;
+          });
+
+          camera.position.set(0.05, 1.15, 4.38);
+          camera.lookAt(0.05, 0.95, 0);
+        }
+
+        renderer.render(scene, camera);
+      } else if (act3dEngine && act3dEngine.type === 'canvas2d') {
+        drawFallbackCanvas(act3dEngine.ctx, act3dEngine.w, act3dEngine.h, actNum, t);
+      }
+
+      actRafId = requestAnimationFrame(animate);
+    }
+
+    actRafId = requestAnimationFrame(animate);
+  }
+
+  function replayCurrentAct() {
+    if (tunnelStep === 5) startAct3D(1);
+    else if (tunnelStep === 6) startAct3D(2);
+    else if (tunnelStep === 7) startAct3D(3);
   }
 
   /* ---------------- TUNNEL (10 ÉTAPES ZÉRO SCROLL) ---------------- */
@@ -1311,6 +2011,7 @@
   };
 
   function startTunnel() {
+    stopAct3D();
     tunnelStep = 1;
     tunnelState.situation = null;
     tunnelState.forcePct = 95;
@@ -1320,7 +2021,15 @@
     document.querySelectorAll('#step2-options .option-card, #step4-options .option-card, #step8-options .option-card').forEach(c => c.classList.remove('selected'));
     document.getElementById('test8-feedback').classList.add('hidden');
 
-    // Réinitialisation complète de l'étape 9 (bug de rejeu corrigé)
+    // Réinitialiser l'étape 3 sur 95 %
+    const s3Cards = document.querySelectorAll('#step3-options .option-card');
+    s3Cards.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+    document.getElementById('force-toi').textContent = '95 %';
+    document.getElementById('force-elle').textContent = '5 %';
+    document.getElementById('force-bar').style.width = '95%';
+    document.getElementById('force-verdict-text').textContent = 'Déséquilibre critique : tu donnes trop d’attention gratuite.';
+
+    // Réinitialisation complète de l'étape 9
     clearTimeout(holdTimer);
     victimRevealed = false;
     isHolding = false;
@@ -1337,12 +2046,13 @@
     document.getElementById('hold-hint').textContent = 'Maintiens appuyé 1 seconde';
     document.getElementById('victim-result').classList.add('hidden');
 
-    renderTunnel();
     goTo('screen-tunnel');
+    renderTunnel();
   }
 
   function renderTunnel() {
     resetViewportScroll('screen-tunnel');
+    stopAct3D();
 
     document.querySelectorAll('.t-step').forEach(el => {
       el.classList.add('hidden');
@@ -1354,13 +2064,14 @@
       cur.classList.add('flex', 'step-enter');
     }
 
-    if (tunnelStep === 5) playAct1Bubbles();
-    else clearInterval(act1Timer);
-
     const num = tunnelStep < 10 ? '0' + tunnelStep : tunnelStep;
     document.getElementById('tunnel-counter').textContent = `${num} / ${TOTAL_STEPS}`;
     document.getElementById('tunnel-progress').style.width = `${(tunnelStep / TOTAL_STEPS) * 100}%`;
     document.getElementById('tunnel-btn').textContent = stepLabels[tunnelStep] || 'Continuer';
+
+    if (tunnelStep === 5) startAct3D(1);
+    else if (tunnelStep === 6) startAct3D(2);
+    else if (tunnelStep === 7) startAct3D(3);
   }
 
   function nudgeStep(msg) {
@@ -1381,7 +2092,7 @@
       tunnelStep++;
       renderTunnel();
     } else {
-      clearInterval(act1Timer);
+      stopAct3D();
       openAuthTab('signup');
     }
   }
@@ -1391,7 +2102,7 @@
       tunnelStep--;
       renderTunnel();
     } else {
-      clearInterval(act1Timer);
+      stopAct3D();
       goTo('screen-landing');
     }
   }
@@ -1411,11 +2122,26 @@
     document.getElementById('force-bar').style.width = pct + '%';
 
     const verdicts = {
-      95: '⚠ Déséquilibre critique : tu donnes trop d’attention gratuite.',
-      50: '😐 Zone plate : sans tension ni taquinerie, tu files en friendzone.',
-      25: '🎯 Bonne base : il ne manque plus que les bons mots pour fixer le date.'
+      95: 'Déséquilibre critique : tu donnes trop d’attention gratuite.',
+      50: 'Zone plate : sans tension ni taquinerie, tu files en friendzone.',
+      25: 'Bonne base : il ne manque plus que les bons mots pour fixer le date.'
     };
-    document.getElementById('force-verdict').textContent = verdicts[pct];
+    document.getElementById('force-verdict-text').textContent = verdicts[pct];
+  }
+
+  function createSvgIcon(paths, color, size) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', color);
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('class', 'shrink-0');
+    svg.innerHTML = paths;
+    return svg;
   }
 
   function selectTest8(btn, choice) {
@@ -1425,13 +2151,19 @@
 
     const fb = document.getElementById('test8-feedback');
     fb.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+    fb.innerHTML = '';
+
+    const span = document.createElement('span');
     if (choice === 'bad') {
       fb.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200');
-      fb.textContent = '❌ Piège classique : relancer après un « Vu » tue ta valeur.';
+      fb.appendChild(createSvgIcon('<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>', '#E11D48', 15));
+      span.textContent = 'Piège classique : relancer après un « Vu » tue ta valeur.';
     } else {
       fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-      fb.textContent = '✅ Réflexe Top 1 % : le silence est ta meilleure réponse.';
+      fb.appendChild(createSvgIcon('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>', '#065F46', 15));
+      span.textContent = 'Réflexe Top 1 % : le silence est ta meilleure réponse.';
     }
+    fb.appendChild(span);
   }
 
   function revealVictim() {
@@ -1468,22 +2200,42 @@
     const bar = document.getElementById('hold-progress');
     bar.style.transition = 'width 0.15s ease';
     bar.style.width = '0%';
-    document.getElementById('hold-hint').textContent = 'Reste appuyé encore un peu 👇';
+    document.getElementById('hold-hint').textContent = 'Reste appuyé encore un peu';
   }
 
   const levelData = {
-    froid:    { emoji: '❄️', label: 'Froid',    offset: 226, reply: 'Ok.' },
-    insolent: { emoji: '🔥', label: 'Insolent', offset: 113, reply: 'vu comment tu réponds vite t’es déjà en train de trottiner' },
-    toxique:  { emoji: '⚡', label: 'Direct',   offset: 0,   reply: 'Je cours après personne. Si tu veux me voir, jeudi 20h.' }
+    froid: {
+      label: 'Froid',
+      offset: 226,
+      reply: 'Ok.',
+      color: '#FFFFFF',
+      svg: '<line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/>'
+    },
+    insolent: {
+      label: 'Insolent',
+      offset: 113,
+      reply: 'vu comment tu réponds vite t’es déjà en train de trottiner',
+      color: '#E11D48',
+      svg: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'
+    },
+    toxique: {
+      label: 'Direct',
+      offset: 0,
+      reply: 'Je cours après personne. Si tu veux me voir, jeudi 20h.',
+      color: '#E11D48',
+      svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+    }
   };
 
   function setLevel(lvl, btn) {
     tunnelState.level = lvl;
     document.querySelectorAll('.lvl-btn').forEach(b => {
-      b.className = 'lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition';
+      b.className = 'lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition flex items-center justify-center gap-1.5';
     });
-    btn.className = 'lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition';
-    document.getElementById('dial-emoji').textContent = levelData[lvl].emoji;
+    btn.className = 'lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition flex items-center justify-center gap-1.5';
+    const dialIcon = document.getElementById('dial-icon');
+    dialIcon.innerHTML = '';
+    dialIcon.appendChild(createSvgIcon(levelData[lvl].svg, levelData[lvl].color, 24));
     document.getElementById('dial-label').textContent = levelData[lvl].label;
     document.getElementById('dial-arc').style.strokeDashoffset = levelData[lvl].offset;
     document.getElementById('level-reply').textContent = levelData[lvl].reply;
@@ -1664,7 +2416,6 @@
     activateContactDossier(activeContact);
   }
 
-  /* Branche 1 : Upload jusqu'à 3 captures de profil */
   function handleProfileScreens(e) {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
@@ -1713,8 +2464,8 @@
 
       const rm = document.createElement('button');
       rm.type = 'button';
-      rm.className = 'absolute top-1 right-1 w-6 h-6 rounded-full bg-gray-900/85 text-white text-xs font-black flex items-center justify-center';
-      rm.textContent = '×';
+      rm.className = 'absolute top-1 right-1 w-6 h-6 rounded-full bg-gray-900/90 flex items-center justify-center';
+      rm.appendChild(createSvgIcon('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', '#FFFFFF', 12));
       rm.onclick = function() {
         profileScreens.splice(idx, 1);
         renderProfileScreens();
@@ -1798,7 +2549,6 @@
     }, 1000);
   }
 
-  /* Branche 2 : Capture ou écriture */
   function triggerConvScreen() {
     document.getElementById('conv-screen-input').click();
   }
@@ -1839,7 +2589,6 @@
     const msg = document.getElementById('msg-input').value.trim();
     const hasScreen = Boolean(convScreenDataUrl);
 
-    // Accepte une capture seule, ou du texte seul, ou les deux
     if (!msg && !hasScreen) {
       showToast('Ajoute une capture ou écris un message');
       return;
@@ -1862,7 +2611,7 @@
       const namePrefix = activeContact ? `${activeContact}, ` : '';
       const byTone = {
         Taquin: [
-          { label: 'Option 1 · Taquin', text: "Je garde le meilleur pour quand on se voit en vrai 😉" },
+          { label: 'Option 1 · Taquin', text: "Je garde le meilleur pour quand on se voit en vrai." },
           { label: 'Option 2 · Taquin', text: "Vu comment tu réponds vite, t’avais déjà préparé ta phrase avoue." },
           { label: 'Option 3 · Taquin', text: "On vérifie si tu assumes autant autour d’un verre jeudi ?" }
         ],
@@ -1887,7 +2636,6 @@
     }, 1050);
   }
 
-  /* Création 100% DOM sécurisée des boutons Copier (sans concaténation HTML) */
   function renderRepliesDOM(container, items) {
     container.innerHTML = '';
     items.forEach((item, i) => {
