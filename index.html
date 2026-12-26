@@ -9,9 +9,9 @@
     :root { --red: #E11D48; --red-dark: #BE123C; }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; user-select: none; }
     input, textarea { user-select: text; }
-    body { background: #F3F4F6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; }
-    .app-shell { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #FFFFFF; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.08); overflow-x: hidden; }
-    .screen { display: none; min-height: 100vh; flex-direction: column; }
+    body { background: #FFFFFF; color: #111827; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; }
+    .app-shell { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #FFFFFF; position: relative; border-left: 1px solid #F3F4F6; border-right: 1px solid #F3F4F6; overflow-x: hidden; }
+    .screen { display: none; min-height: 100vh; flex-direction: column; background: #FFFFFF; }
     .screen.active { display: flex; }
 
     /* Animations fluides */
@@ -21,46 +21,45 @@
     @keyframes vibrate { 0%,100% { transform: translate(0,0) rotate(0deg); } 25% { transform: translate(-1.5px, 0) rotate(-2deg); } 75% { transform: translate(1.5px, 0) rotate(2deg); } }
     @keyframes walkRight { 0% { transform: translateX(-18px); opacity: 0.7; } 100% { transform: translateX(0); opacity: 1; } }
     @keyframes slideInRight { 0% { opacity: 0; transform: translateX(28px); } 100% { opacity: 1; transform: translateX(0); } }
-    @keyframes fadeBack { 0% { opacity: 0.85; transform: translateX(10px); } 100% { opacity: 0.32; transform: translateX(0); } }
-    @keyframes sparkPulse { 0%,100% { transform: scale(0.85); opacity: 0.65; } 50% { transform: scale(1.15); opacity: 1; } }
+    @keyframes fadeBack { 0% { opacity: 0.85; transform: translateX(10px); } 100% { opacity: 0.38; transform: translateX(0); } }
+    @keyframes sparkPulse { 0%,100% { transform: scale(0.85); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
     @keyframes progressLoad { 0% { width: 0%; } 100% { width: 100%; } }
     @keyframes progressLoad2s { 0% { width: 0%; } 100% { width: 100%; } }
     @keyframes vuPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     @keyframes snapFlash { 0% { opacity: 0; } 25% { opacity: 0.9; } 100% { opacity: 0; } }
     @keyframes typingDot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.4; } 30% { transform: translateY(-3px); opacity: 1; } }
-    @keyframes ripple { 0% { transform: scale(0.8); opacity: 0.55; } 100% { transform: scale(1.55); opacity: 0; } }
     @keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
 
-    .anim-pop { animation: popUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-pop { animation: popUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-float { animation: floatUp 2.2s ease-out infinite; }
-    .anim-wave { transform-origin: 96px 116px; animation: waveOut 1.8s ease-out infinite; }
+    .anim-wave { transform-origin: 104px 116px; animation: waveOut 1.8s ease-out infinite; }
     .anim-vibrate { animation: vibrate 0.25s linear infinite; }
     .anim-walk { animation: walkRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-slide-in { animation: slideInRight 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .anim-fade-back { animation: fadeBack 0.9s ease-out forwards; }
     .anim-spark { transform-origin: 215px 62px; animation: sparkPulse 1.3s ease-in-out infinite; }
-    .anim-progress { animation: progressLoad 1.4s ease-in-out forwards; }
+    .anim-progress { animation: progressLoad 1.1s ease-in-out forwards; }
     .anim-progress-2s { animation: progressLoad2s 1.9s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
     .anim-vu { animation: vuPulse 1.6s ease-in-out infinite; }
     .anim-flash { animation: snapFlash 0.55s ease-out forwards; }
-    .anim-ripple { animation: ripple 2.2s ease-out infinite; }
     .anim-shake { animation: shake 0.35s ease-in-out; }
-    .step-enter { animation: popUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .step-enter { animation: popUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
     .typing-dot { width: 5px; height: 5px; border-radius: 50%; background: #9CA3AF; display: inline-block; animation: typingDot 1.2s infinite; }
     .typing-dot:nth-child(2) { animation-delay: 0.2s; }
     .typing-dot:nth-child(3) { animation-delay: 0.4s; }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
 
     /* Option card sélectionnée */
-    .option-card { transition: all 0.2s ease; }
+    .option-card { transition: all 0.18s ease; }
     .option-card.selected { border-color: #E11D48 !important; background: #FFF1F2 !important; }
     .option-card.selected .radio-dot { border-color: #E11D48 !important; background: #E11D48 !important; box-shadow: inset 0 0 0 3px #FFFFFF; }
 
-    /* Verrouillage zéro scroll sur le tunnel */
-    .tunnel-locked { overflow: hidden !important; height: 100dvh !important; overscroll-behavior: none; }
-    #screen-tunnel { height: 100vh; height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; }
+    /* Verrouillage zéro scroll sur tunnel & onboarding */
+    .viewport-locked { overflow: hidden !important; height: 100dvh !important; overscroll-behavior: none; }
+    #screen-tunnel, #screen-onboarding { height: 100vh; height: 100dvh; max-height: 100dvh; min-height: 0; overflow: hidden; }
     #victim-box { touch-action: none; -webkit-touch-callout: none; }
-    #victim-box.pressing { transform: scale(0.97); box-shadow: 0 6px 18px rgba(225, 29, 72, 0.35); }
+    #victim-box.pressing { transform: scale(0.97); }
     .gauge-ring { transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
   </style>
 </head>
@@ -68,12 +67,12 @@
 <div class="app-shell">
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity duration-300">
     Copié !
   </div>
 
   <!-- 1. PAGE DE DÉCOUVERTE -->
-  <section id="screen-landing" class="screen active">
+  <section id="screen-landing" class="screen active bg-white">
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-100 px-5 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
@@ -82,7 +81,7 @@
         </svg>
         <span class="font-black text-base tracking-tight text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
       </div>
-      <button onclick="openAuthTab('login')" class="text-xs font-bold text-gray-800 hover:text-rose-600 px-3.5 py-1.5 rounded-full border border-gray-200 transition">Connexion</button>
+      <button onclick="openAuthTab('login')" class="text-xs font-bold text-gray-900 hover:text-rose-600 px-3.5 py-1.5 rounded-full border border-gray-200 transition">Connexion</button>
     </header>
 
     <!-- Bloc 1 : Hero -->
@@ -91,12 +90,12 @@
       <p class="text-[13px] text-gray-500 mb-6 px-3 leading-relaxed">Envoie ta capture ou ton échange. Trouve exactement quoi répondre et quand proposer un date.</p>
 
       <!-- Téléphone animé (boucle 22s) -->
-      <div class="relative mx-auto w-[262px] bg-gray-900 rounded-[38px] p-2.5 shadow-2xl mb-6">
+      <div class="relative mx-auto w-[262px] bg-gray-900 rounded-[38px] p-2.5 border border-gray-900 mb-6">
         <div class="w-16 h-4 bg-gray-900 rounded-b-xl mx-auto absolute top-2.5 left-1/2 -translate-x-1/2 z-30"></div>
-        <div class="bg-gray-50 rounded-[28px] h-[356px] flex flex-col overflow-hidden relative">
+        <div class="bg-white rounded-[28px] h-[356px] flex flex-col overflow-hidden relative border border-gray-200">
           <div id="hero-flash" class="hidden absolute inset-0 bg-white z-40 pointer-events-none"></div>
           <div class="bg-white border-b border-gray-100 px-3 pt-6 pb-2 flex items-center gap-2 z-10">
-            <div class="w-7 h-7 rounded-full bg-gray-200 flex items-center justify-center">
+            <div class="w-7 h-7 rounded-full bg-gray-100 flex items-center justify-center">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
             </div>
             <div class="text-left">
@@ -104,8 +103,8 @@
               <div class="text-[10px] text-emerald-500 font-semibold leading-none">En ligne</div>
             </div>
           </div>
-          <div id="hero-chat" class="flex-1 p-3 space-y-2 overflow-hidden flex flex-col justify-start text-left"></div>
-          <div id="hero-snap" class="hidden absolute bottom-3 left-3 w-32 bg-white rounded-xl shadow-2xl border-2 border-rose-500 p-2 z-20 anim-pop">
+          <div id="hero-chat" class="flex-1 p-3 space-y-2 overflow-hidden flex flex-col justify-start text-left bg-gray-50/40"></div>
+          <div id="hero-snap" class="hidden absolute bottom-3 left-3 w-32 bg-white rounded-xl border-2 border-rose-600 p-2 z-20 anim-pop">
             <div class="text-[9px] font-black text-rose-600 mb-1.5 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse"></span> Capture envoyée
             </div>
@@ -127,7 +126,7 @@
               <div id="hero-progress-bar" class="h-full bg-rose-600 rounded-full"></div>
             </div>
           </div>
-          <div id="hero-reply" class="hidden absolute inset-x-3 bottom-3 bg-rose-600 text-white p-3.5 rounded-2xl shadow-2xl text-left anim-pop z-20">
+          <div id="hero-reply" class="hidden absolute inset-x-3 bottom-3 bg-rose-600 text-white p-3.5 rounded-2xl text-left anim-pop z-20">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[9px] font-black uppercase tracking-wider text-rose-100">Réponse suggérée</span>
               <span class="text-[9px] font-bold bg-white/20 px-2 py-0.5 rounded-full">Direct</span>
@@ -141,17 +140,17 @@
         </div>
       </div>
 
-      <button onclick="startTunnel()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-rose-200 active:scale-[0.98] transition">
+      <button onclick="startTunnel()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-4 rounded-2xl active:scale-[0.98] transition">
         C’est parti
       </button>
     </div>
 
-    <!-- Bloc 2 : De ta capture à ta réponse (Modèle WhatsApp — La charmeuse) -->
-    <div class="px-5 py-9 bg-gray-50 border-t border-gray-100">
+    <!-- Bloc 2 : De ta capture à ta réponse -->
+    <div class="px-5 py-9 bg-white border-t border-gray-100">
       <h2 class="text-[28px] font-black text-gray-900 mb-5 leading-tight">De ta capture<br/><span class="text-rose-600">à ta réponse.</span></h2>
 
-      <!-- Carte blanche WhatsApp -->
-      <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm">
+      <!-- Carte WhatsApp -->
+      <div class="bg-white p-4 rounded-2xl border border-gray-200">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-md bg-emerald-500 flex items-center justify-center">
@@ -169,7 +168,7 @@
         </div>
       </div>
 
-      <!-- Ligne rouge ondulée de connexion -->
+      <!-- Ligne rouge ondulée -->
       <div class="flex justify-center -my-1">
         <svg width="36" height="44" viewBox="0 0 36 44" fill="none">
           <circle cx="14" cy="4" r="3" fill="#E11D48"/>
@@ -179,7 +178,7 @@
       </div>
 
       <!-- Carte d'analyse Mental Fort -->
-      <div class="bg-white p-4 rounded-2xl border-2 border-gray-900 shadow-md mb-6">
+      <div class="bg-white p-4 rounded-2xl border-2 border-gray-900 mb-6">
         <div class="flex items-center justify-between mb-3">
           <span class="text-xs font-bold text-gray-400">←</span>
           <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
@@ -191,7 +190,7 @@
           <span class="text-base font-black text-gray-900">La charmeuse</span>
         </div>
 
-        <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2.5 mb-4">
+        <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-xl p-2.5 mb-4">
           <span class="w-5 h-5 rounded-md bg-emerald-500 flex items-center justify-center shrink-0">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           </span>
@@ -220,7 +219,7 @@
           <button onclick="toggleFaq(0)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
             Ça marche sur quelle appli ? <span id="faq-icon-0" class="text-rose-600 text-lg font-normal">+</span>
           </button>
-          <p id="faq-body-0" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">WhatsApp, Snapchat, Instagram… Importe une capture d’écran ou colle directement votre échange.</p>
+          <p id="faq-body-0" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">WhatsApp, Snapchat, Instagram, Tinder… Importe une capture d’écran ou colle directement votre échange.</p>
         </div>
         <div>
           <button onclick="toggleFaq(1)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
@@ -230,65 +229,52 @@
         </div>
         <div>
           <button onclick="toggleFaq(2)" class="w-full py-4 flex items-center justify-between text-left font-bold text-sm text-gray-900">
-            Comment fonctionne l’abonnement ? <span id="faq-icon-2" class="text-rose-600 text-lg font-normal">+</span>
+            Comment fonctionnent les crédits ? <span id="faq-icon-2" class="text-rose-600 text-lg font-normal">+</span>
           </button>
-          <p id="faq-body-2" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">Tu démarres avec 20 crédits offerts dès l’inscription. Ensuite, recharge simple sans engagement (Wave, Orange Money et MTN bientôt disponibles).</p>
+          <p id="faq-body-2" class="hidden pb-4 text-xs text-gray-500 leading-relaxed">Tu démarres avec 20 crédits offerts dès l’inscription. Chaque génération consomme des crédits, sans aucun engagement.</p>
         </div>
       </div>
     </div>
 
     <!-- Bloc 4 : Footer -->
-    <div class="px-5 py-9 bg-gray-50 text-center border-t border-gray-100">
+    <div class="px-5 py-9 bg-white text-center border-t border-gray-100">
       <h2 class="text-2xl font-black text-gray-900 mb-5">Ta prochaine réponse<br/><span class="text-rose-600">commence ici.</span></h2>
-      <button onclick="startTunnel()" class="w-full bg-rose-600 text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-rose-200 mb-7">C’est parti</button>
+      <button onclick="startTunnel()" class="w-full bg-rose-600 text-white font-extrabold text-sm py-4 rounded-2xl mb-7">C’est parti</button>
       <div class="font-black text-sm text-gray-900 mb-1.5">MENTAL <span class="text-rose-600">FORT</span></div>
-      <div class="text-[11px] text-gray-400">Conditions · Remboursement · Contact · © 2026 MENTAL FORT</div>
+      <div class="text-[11px] text-gray-400">Conditions · Contact : Ibmoff7@gmail.com · © 2026 MENTAL FORT</div>
     </div>
   </section>
 
-  <!-- 2. TUNNEL COMPLET (11 ÉTAPES — ZÉRO SCROLL MOBILE 100dvh) -->
+  <!-- 2. TUNNEL COMPLET (10 ÉTAPES — ZÉRO SCROLL MOBILE 100dvh) -->
   <section id="screen-tunnel" class="screen bg-white h-[100dvh] overflow-hidden">
-    <!-- Header compact -->
     <div class="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-gray-100 bg-white z-20">
       <button onclick="prevTunnelStep()" class="text-xs font-bold text-gray-600 hover:text-gray-900">← Retour</button>
       <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
-      <span id="tunnel-counter" class="text-xs font-bold text-gray-400">01 / 11</span>
+      <span id="tunnel-counter" class="text-xs font-bold text-gray-400">01 / 10</span>
     </div>
     <div class="shrink-0 w-full h-1 bg-gray-100">
-      <div id="tunnel-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 9%"></div>
+      <div id="tunnel-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 10%"></div>
     </div>
 
-    <!-- Zone centrale fixe sans scroll -->
     <div id="tunnel-body" class="flex-1 min-h-0 flex flex-col justify-between px-4 py-3 bg-white overflow-hidden">
 
-      <!-- ÉTAPE 1 : Hook -->
+      <!-- ÉTAPE 1 : Badge minimaliste blanc à bordure noire "Alerte / 30m / sur un message" -->
       <div id="t-step-1" class="t-step flex-1 min-h-0 flex flex-col justify-center text-center overflow-hidden">
-        <div class="relative w-28 h-28 mx-auto mb-4 flex items-center justify-center shrink-0">
-          <div class="absolute inset-0 rounded-full border-2 border-rose-200 anim-ripple"></div>
-          <div class="absolute inset-2.5 rounded-full border-2 border-rose-300 anim-ripple" style="animation-delay:0.8s"></div>
-          <div class="relative w-20 h-20 bg-rose-600 rounded-[22px] shadow-xl shadow-rose-200 flex items-center justify-center -rotate-6">
-            <svg width="42" height="42" viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-              <rect x="11" y="9" width="2" height="5" rx="1" fill="#E11D48"/>
-              <circle cx="12" cy="17" r="1.2" fill="#E11D48"/>
-            </svg>
-            <span class="absolute -top-2.5 -right-2.5 w-7 h-7 rounded-full bg-gray-900 border-2 border-white text-white font-black text-xs flex items-center justify-center shadow">1</span>
-          </div>
-        </div>
-        <div class="inline-flex items-center gap-1.5 mx-auto bg-rose-50 text-rose-600 text-[11px] font-black px-3 py-1 rounded-full mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-600 animate-pulse"></span> Diagnostic express · 60 sec
+        <div class="mx-auto mb-5 bg-white border-2 border-gray-900 rounded-2xl px-6 py-4 inline-flex flex-col items-center justify-center">
+          <span class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-600 mb-0.5">Alerte</span>
+          <span class="text-4xl font-black text-gray-900 leading-none mb-1">30m</span>
+          <span class="text-xs font-extrabold text-gray-900">sur un message</span>
         </div>
         <h2 class="text-[23px] font-black text-gray-900 leading-[1.15] mb-2.5">
-          Pendant que tu galères <span class="text-rose-600">30 minutes</span> à écrire un message…
+          Pendant que tu galères <span class="text-rose-600">30 minutes</span> à écrire un pauvre message…
         </h2>
         <p class="text-[13px] text-gray-500 px-2 leading-relaxed">
-          Un mec du <strong class="text-gray-900">top 1 %</strong> la fait sourire et bloque le rendez-vous en deux phrases.
+          Un mec du <strong class="text-gray-900">top 1 %</strong> la ramène chez lui ce soir sans même forcer.
         </p>
       </div>
 
-      <!-- ÉTAPE 2 : Situation actuelle -->
+      <!-- ÉTAPE 2 : Il se passe quoi là ? -->
       <div id="t-step-2" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="text-[10px] font-black text-rose-600 uppercase tracking-wider text-center mb-1">Question 1 / 3</div>
         <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-4">Il se passe <span class="text-rose-600">quoi là ?</span></h2>
         <div class="space-y-2" id="step2-options">
           <button onclick="selectQuizOption(this, 'situation', 'vu')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
@@ -308,30 +294,29 @@
           <button onclick="selectQuizOption(this, 'situation', 'pas_de_date')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">📅</span>
-              <span class="text-[13px] font-bold text-gray-900 leading-snug">On parle depuis des jours mais on se voit pas</span>
+              <span class="text-[13px] font-bold text-gray-900 leading-snug">On parle depuis des jours mais on se voit toujours pas</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectQuizOption(this, 'situation', 'bloque')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">💬</span>
-              <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle vient de m’écrire, je sais pas quoi répondre</span>
+              <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle vient de m’envoyer un message, je sais pas quoi répondre</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
         </div>
       </div>
 
-      <!-- ÉTAPE 3 : Rapport de force -->
+      <!-- ÉTAPE 3 : C'est qui qui force dans la conv ? -->
       <div id="t-step-3" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="text-[10px] font-black text-rose-600 uppercase tracking-wider text-center mb-1">Question 2 / 3</div>
-        <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-3.5">C’est qui qui force <span class="text-rose-600">dans la conv ?</span></h2>
-        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3 mb-3.5">
+        <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-3.5">C’est qui qui force<br/><span class="text-rose-600">dans la conv ?</span></h2>
+        <div class="bg-white border border-gray-200 rounded-2xl p-3 mb-3.5">
           <div class="flex justify-between text-xs font-black mb-1.5">
             <span class="text-gray-900">Toi <span id="force-toi" class="text-rose-600">95 %</span></span>
             <span class="text-gray-900">Elle <span id="force-elle" class="text-gray-400">5 %</span></span>
           </div>
-          <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden mb-1.5">
+          <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden mb-1.5">
             <div id="force-bar" class="h-full bg-rose-600 rounded-full transition-all duration-300" style="width:95%"></div>
           </div>
           <div id="force-verdict" class="text-[11px] font-bold text-rose-600 leading-snug">⚠ Déséquilibre critique : tu donnes trop d’attention gratuite.</div>
@@ -347,23 +332,22 @@
           <button onclick="selectForce(this, 50)" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">⇄</span>
-              <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est 50/50 mais c’est plat, zéro tension</span>
+              <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est 50/50 mais c’est mort, y a zéro flirt</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
           <button onclick="selectForce(this, 25)" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">♡</span>
-              <span class="text-[13px] font-bold text-gray-900 leading-snug">Elle m’écrit mais j’arrive pas à conclure un date</span>
+              <span class="text-[13px] font-bold text-gray-900 leading-snug">C’est elle qui m’écrit mais j’arrive pas à la voir</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
         </div>
       </div>
 
-      <!-- ÉTAPE 4 : Réflexe quand silence -->
+      <!-- ÉTAPE 4 : Quand elle répond pas, tu fais quoi ? -->
       <div id="t-step-4" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="text-[10px] font-black text-rose-600 uppercase tracking-wider text-center mb-1">Question 3 / 3</div>
         <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-4">Quand elle répond pas,<br/><span class="text-rose-600">tu fais quoi ?</span></h2>
         <div class="space-y-2" id="step4-options">
           <button onclick="selectQuizOption(this, 'reflexe', 'instant')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
@@ -390,159 +374,170 @@
           <button onclick="selectQuizOption(this, 'reflexe', 'stalk')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
               <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-black text-sm shrink-0">👁</span>
-              <span class="text-[13px] font-bold text-gray-900 leading-snug">Je dis rien mais je checke son profil non-stop</span>
+              <span class="text-[13px] font-bold text-gray-900 leading-snug">Je dis rien mais je regarde son Insta toutes les 10 min</span>
             </div>
             <span class="radio-dot w-4 h-4 rounded-full border-2 border-gray-300 shrink-0"></span>
           </button>
         </div>
       </div>
 
-      <!-- ÉTAPE 5 : ACTE 01 -->
+      <!-- ÉTAPE 5 : ACTE 01 (Avatar clay L -> bulles vers E avec badge Vu) -->
       <div id="t-step-5" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[205px] bg-white rounded-3xl overflow-hidden mb-3 shrink-0">
-          <div id="act1-bubbles" class="absolute left-[112px] top-4 flex flex-col gap-1.5 z-10"></div>
-          <div class="absolute right-3 top-7 bg-rose-50 border-2 border-rose-600 text-rose-600 text-[10px] font-black px-2.5 py-0.5 rounded-xl shadow-sm anim-vu">✓✓ Vu · 14h02</div>
-          <svg viewBox="0 0 360 230" class="w-full h-full absolute inset-0">
-            <line x1="40" y1="208" x2="320" y2="208" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="6 6"/>
-            <ellipse cx="78" cy="208" rx="30" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="272" cy="208" rx="28" ry="5" fill="#F3F4F6"/>
-            <g transform="translate(38, 38)">
-              <path d="M22 24 C18 12 28 8 34 10 C38 6 48 10 46 20 C52 22 50 30 44 32 L24 32 Z" fill="#111827"/>
-              <circle cx="34" cy="28" r="12" fill="#111827"/>
-              <path d="M18 46 C18 42 48 42 50 48 L56 102 L44 102 L42 158 L30 158 L28 112 L24 158 L12 158 L14 100 Z" fill="#111827"/>
-              <path d="M40 56 L62 72 L58 80 L36 66 Z" fill="#111827"/>
-              <circle cx="64" cy="70" r="16" fill="#E11D48" opacity="0.18" class="anim-vu"/>
-              <rect x="58" y="59" width="11" height="19" rx="2.5" fill="#E11D48" class="anim-vibrate"/>
+        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <div id="act1-bubbles" class="absolute left-[112px] top-6 flex flex-col gap-1.5 z-10"></div>
+          <div class="absolute right-4 top-6 bg-white border-2 border-rose-600 text-rose-600 text-[10px] font-black px-2.5 py-0.5 rounded-xl anim-vu z-10">✓✓ Vu</div>
+          <svg viewBox="0 0 360 220" class="w-full h-full">
+            <defs>
+              <radialGradient id="clayDark" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#374151"/>
+                <stop offset="100%" stop-color="#111827"/>
+              </radialGradient>
+              <radialGradient id="clayRose" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FB7185"/>
+                <stop offset="100%" stop-color="#E11D48"/>
+              </radialGradient>
+              <radialGradient id="clayLight" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#E5E7EB"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="74" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
+            <ellipse cx="286" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
+            <!-- Avatar L (gauche, clay sombre) -->
+            <g transform="translate(36, 48)">
+              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
+              <circle cx="38" cy="36" r="26" fill="url(#clayLight)" stroke="#111827" stroke-width="2.5"/>
+              <text x="38" y="45" text-anchor="middle" fill="#111827" font-size="24" font-weight="900">L</text>
+              <rect x="54" y="80" width="16" height="26" rx="5" fill="#E11D48" class="anim-vibrate"/>
             </g>
-            <g transform="translate(242, 42)">
-              <path d="M36 16 C48 18 52 34 44 46" stroke="#111827" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <circle cx="28" cy="22" r="12" fill="#111827"/>
-              <path d="M14 40 C14 36 42 36 42 40 L40 94 L46 154 L34 154 L28 108 L22 154 L10 154 L16 94 Z" fill="#111827"/>
-              <rect x="16" y="72" width="24" height="5" rx="2.5" fill="#E11D48"/>
-              <rect x="4" y="64" width="10" height="16" rx="2" fill="#E11D48"/>
+            <!-- Avatar E (droite, clay rose) -->
+            <g transform="translate(248, 48)">
+              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
+              <circle cx="38" cy="36" r="26" fill="url(#clayRose)"/>
+              <text x="38" y="45" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">E</text>
             </g>
           </svg>
         </div>
         <div class="text-center">
-          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 01 · LE PIÈGE</div>
-          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1.5">Tu rames pendant qu’elle te laisse <span class="text-rose-600">en vu</span>.</h2>
-          <p class="text-xs text-gray-500 px-2">Plus tu relances pour combler le silence, plus ta valeur chute.</p>
+          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 01</div>
+          <h2 class="text-[21px] font-black text-gray-900 leading-tight mb-1">Tu rames pendant qu’elle te laisse <span class="text-rose-600">en vu</span>.</h2>
+          <p class="text-xs text-gray-500 px-2">Plus tu relances pour combler le silence, plus tu baisses dans son estime.</p>
         </div>
       </div>
 
-      <!-- ÉTAPE 6 : ACTE 02 -->
+      <!-- ÉTAPE 6 : ACTE 02 (Ondes + bulles "ha" roses/rouges, style clay épuré) -->
       <div id="t-step-6" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[205px] bg-white rounded-3xl overflow-hidden mb-3 shrink-0">
-          <div class="absolute left-3 top-5 bg-gray-900 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow">⚡ Répondu en 00:08</div>
-          <div class="absolute right-20 top-4 text-rose-600 font-black text-xl italic anim-float">ha</div>
-          <div class="absolute right-28 top-10 text-rose-500 font-black text-base italic anim-float" style="animation-delay:.55s">ha</div>
-          <div class="absolute right-14 top-16 text-rose-400 font-black text-xs italic anim-float" style="animation-delay:1.1s">ha</div>
-          <svg viewBox="0 0 360 230" class="w-full h-full absolute inset-0">
-            <line x1="40" y1="208" x2="320" y2="208" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="6 6"/>
-            <ellipse cx="78" cy="208" rx="30" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="272" cy="208" rx="28" ry="5" fill="#F3F4F6"/>
-            <path d="M118 76 C144 96 144 136 118 156" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round" fill="none" class="anim-wave"/>
-            <path d="M138 62 C174 90 174 142 138 170" stroke="#E11D48" stroke-width="3" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.25s"/>
-            <path d="M158 48 C204 84 204 148 158 184" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.5s"/>
-            <g transform="translate(38, 38)" class="anim-vibrate">
-              <path d="M22 24 C18 12 28 8 34 10 C38 6 48 10 46 20 C52 22 50 30 44 32 L24 32 Z" fill="#111827"/>
-              <circle cx="34" cy="28" r="12" fill="#111827"/>
-              <path d="M18 46 C18 42 48 42 50 48 L56 102 L44 102 L42 158 L30 158 L28 112 L24 158 L12 158 L14 100 Z" fill="#111827"/>
-              <path d="M40 56 L66 72 L62 80 L36 66 Z" fill="#111827"/>
-              <circle cx="68" cy="70" r="16" fill="#E11D48" opacity="0.22"/>
-              <rect x="62" y="59" width="11" height="19" rx="2.5" fill="#E11D48"/>
+        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <div class="absolute right-20 top-4 text-rose-600 font-black text-xl italic anim-float z-10">ha</div>
+          <div class="absolute right-28 top-11 text-rose-400 font-black text-base italic anim-float z-10" style="animation-delay:.55s">ha</div>
+          <div class="absolute right-12 top-16 text-rose-500 font-black text-sm italic anim-float z-10" style="animation-delay:1.1s">ha</div>
+          <svg viewBox="0 0 360 220" class="w-full h-full">
+            <ellipse cx="74" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
+            <ellipse cx="286" cy="196" rx="34" ry="6" fill="#F3F4F6"/>
+            <!-- Ondes -->
+            <path d="M126 76 C152 96 152 136 126 156" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round" fill="none" class="anim-wave"/>
+            <path d="M148 62 C182 90 182 142 148 170" stroke="#FB7185" stroke-width="3" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.25s"/>
+            <path d="M170 48 C212 84 212 148 170 184" stroke="#FDA4AF" stroke-width="2.5" stroke-linecap="round" fill="none" class="anim-wave" style="animation-delay:0.5s"/>
+            <!-- Avatar L impatient -->
+            <g transform="translate(36, 48)" class="anim-vibrate">
+              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
+              <circle cx="38" cy="36" r="26" fill="url(#clayLight)" stroke="#111827" stroke-width="2.5"/>
+              <text x="38" y="45" text-anchor="middle" fill="#111827" font-size="24" font-weight="900">L</text>
+              <rect x="54" y="80" width="16" height="26" rx="5" fill="#E11D48"/>
             </g>
-            <g transform="translate(242, 42)">
-              <path d="M36 14 C48 16 52 32 44 44" stroke="#111827" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <circle cx="28" cy="20" r="12" fill="#111827"/>
-              <path d="M14 40 C14 36 42 36 42 40 L40 94 L46 154 L34 154 L28 108 L22 154 L10 154 L16 94 Z" fill="#111827"/>
-              <rect x="16" y="72" width="24" height="5" rx="2.5" fill="#E11D48"/>
-              <path d="M10 56 L42 60" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+            <!-- Avatar E détendue -->
+            <g transform="translate(248, 48)">
+              <rect x="8" y="68" width="60" height="72" rx="28" fill="url(#clayDark)"/>
+              <circle cx="38" cy="36" r="26" fill="url(#clayRose)"/>
+              <text x="38" y="45" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">E</text>
             </g>
           </svg>
         </div>
         <div class="text-center">
-          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 02 · L’ERREUR</div>
-          <h2 class="text-[19px] font-black text-gray-900 leading-tight mb-1.5">Tu réponds en 10 secondes comme si tu n’avais rien d’autre à faire.</h2>
-          <p class="text-sm font-black text-rose-600">Zéro mystère, zéro tension.</p>
+          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 02</div>
+          <h2 class="text-[20px] font-black text-gray-900 leading-tight mb-1">Tu réponds en 10 secondes comme un chien qui attend sa gamelle.</h2>
+          <p class="text-sm font-black text-rose-600">Zéro mystère, zéro attirance.</p>
         </div>
       </div>
 
-      <!-- ÉTAPE 7 : ACTE 03 -->
+      <!-- ÉTAPE 7 : ACTE 03 (L grisé à gauche, E et avatar étoile TOP 1 % à droite avec cœurs) -->
       <div id="t-step-7" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="relative h-[205px] bg-white rounded-3xl overflow-hidden mb-3 shrink-0">
-          <svg viewBox="0 0 360 230" class="w-full h-full absolute inset-0">
-            <line x1="30" y1="208" x2="330" y2="208" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="6 6"/>
-            <ellipse cx="64" cy="208" rx="26" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="188" cy="208" rx="24" ry="5" fill="#F3F4F6"/>
-            <ellipse cx="288" cy="208" rx="30" ry="5" fill="#F3F4F6"/>
-            <g transform="translate(32, 48)" class="anim-fade-back">
-              <circle cx="32" cy="22" r="12" fill="#9CA3AF"/>
-              <path d="M16 42 C16 38 46 38 46 42 L48 96 L42 152 L32 152 L28 106 L24 152 L14 152 L16 96 Z" fill="#9CA3AF"/>
+        <div class="relative h-[210px] bg-white border border-gray-100 rounded-3xl overflow-hidden mb-3 shrink-0">
+          <!-- Cœurs flottants entre E et Top 1% -->
+          <div class="absolute right-20 top-7 text-rose-600 text-base anim-float z-10">❤</div>
+          <div class="absolute right-12 top-12 text-rose-400 text-sm anim-float z-10" style="animation-delay:0.7s">❤</div>
+          <div class="absolute right-28 top-14 text-rose-500 text-xs anim-float z-10" style="animation-delay:1.2s">❤</div>
+          <svg viewBox="0 0 360 220" class="w-full h-full">
+            <ellipse cx="64" cy="196" rx="28" ry="5" fill="#F3F4F6"/>
+            <ellipse cx="204" cy="196" rx="28" ry="5" fill="#F3F4F6"/>
+            <ellipse cx="296" cy="196" rx="32" ry="6" fill="#F3F4F6"/>
+
+            <!-- L grisé à gauche -->
+            <g transform="translate(28, 56)" class="anim-fade-back">
+              <rect x="8" y="64" width="54" height="66" rx="25" fill="#D1D5DB"/>
+              <circle cx="35" cy="34" r="24" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <text x="35" y="42" text-anchor="middle" fill="#9CA3AF" font-size="22" font-weight="900">L</text>
             </g>
-            <g class="anim-spark">
-              <path d="M215 44 L218 57 L231 60 L218 63 L215 76 L212 63 L199 60 L212 57 Z" fill="#E11D48"/>
+
+            <!-- E tournée vers Top 1% -->
+            <g transform="translate(170, 50)" class="anim-walk">
+              <rect x="8" y="66" width="54" height="68" rx="25" fill="url(#clayDark)"/>
+              <circle cx="35" cy="35" r="24" fill="url(#clayRose)"/>
+              <text x="35" y="43" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900">E</text>
             </g>
-            <g transform="translate(158, 44)" class="anim-walk">
-              <path d="M18 16 C6 20 4 34 12 46" stroke="#111827" stroke-width="6" stroke-linecap="round" fill="none"/>
-              <circle cx="28" cy="22" r="12" fill="#111827"/>
-              <path d="M14 40 C14 36 42 36 42 40 L40 94 L46 154 L34 154 L28 108 L22 154 L10 154 L16 94 Z" fill="#111827"/>
-              <rect x="16" y="72" width="24" height="5" rx="2.5" fill="#E11D48"/>
-            </g>
-            <g transform="translate(254, 24)" class="anim-slide-in">
-              <rect x="-2" y="0" width="70" height="22" rx="11" fill="#111827" stroke="#E11D48" stroke-width="2"/>
-              <text x="33" y="15" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">👑 TOP 1 %</text>
-              <path d="M22 36 L44 36 L40 46 L24 46 Z" fill="#111827"/>
-              <circle cx="33" cy="48" r="12" fill="#111827"/>
-              <path d="M14 66 C14 60 52 60 52 66 L54 118 L12 118 Z" fill="#E11D48"/>
-              <path d="M16 118 L50 118 L48 176 L36 176 L33 130 L30 176 L18 176 Z" fill="#111827"/>
+
+            <!-- Avatar étoile TOP 1 % à droite -->
+            <g transform="translate(256, 22)" class="anim-slide-in">
+              <rect x="4" y="0" width="72" height="22" rx="11" fill="#111827" stroke="#E11D48" stroke-width="2"/>
+              <text x="40" y="14.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900">★ TOP 1 %</text>
+              <rect x="10" y="94" width="60" height="72" rx="28" fill="url(#clayRose)"/>
+              <circle cx="40" cy="60" r="26" fill="url(#clayDark)" stroke="#E11D48" stroke-width="2.5"/>
+              <text x="40" y="69" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="900">★</text>
             </g>
           </svg>
         </div>
         <div class="text-center">
-          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 03 · LE DÉCLIC</div>
+          <div class="inline-block text-[10px] font-black text-rose-600 tracking-widest uppercase mb-1">ACTE 03</div>
           <h2 class="text-[18px] font-black text-gray-900 leading-snug">
-            Un mec du <span class="text-rose-600">top 1 %</span> coupe l’attention gratuite, pique son ego et garde le cadre. <span class="text-rose-600">Testons tes réflexes.</span>
+            Un mec du <span class="text-rose-600">top 1 %</span> coupe l’attention gratuite, pique son ego et la laisse courir. <span class="text-rose-600">On va te montrer comment faire maintenant.</span>
           </h2>
         </div>
       </div>
 
-      <!-- ÉTAPE 8 : Mise en situation avec verdict instantané -->
+      <!-- ÉTAPE 8 : Tu fais quoi maintenant ? -->
       <div id="t-step-8" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="text-[10px] font-black text-rose-600 uppercase tracking-wider text-center mb-1.5">Test réflexe</div>
-        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3 mb-3.5">
+        <div class="bg-white border border-gray-200 rounded-2xl p-3.5 mb-4">
           <div class="flex justify-end mb-1">
-            <div class="bg-rose-600 text-white text-[13px] font-bold px-3.5 py-2 rounded-2xl rounded-br-sm">
+            <div class="bg-rose-600 text-white text-[13px] font-bold px-4 py-2 rounded-2xl rounded-br-sm">
               T’es dispo cette semaine ?
             </div>
           </div>
-          <div class="text-right text-[10px] font-semibold text-gray-400">✓✓ Vu il y a 4h</div>
+          <div class="text-right text-[11px] font-semibold text-gray-400">Vu il y a 4h</div>
         </div>
-        <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-3.5">Tu fais quoi <span class="text-rose-600">maintenant ?</span></h2>
-        <div class="space-y-2 mb-3" id="step8-options">
-          <button onclick="selectTest8(this, 'bad')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">A</span>
-            <span class="text-[13px] font-bold text-gray-900">Je lui renvoie un petit « tu dors ? »</span>
+        <h2 class="text-[23px] font-black text-gray-900 text-center leading-tight mb-4">Tu fais quoi<br/><span class="text-rose-600">maintenant ?</span></h2>
+        <div class="space-y-2.5 mb-3" id="step8-options">
+          <button onclick="selectTest8(this, 'bad')" class="option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white flex items-center gap-3.5 text-left">
+            <span class="w-9 h-9 rounded-full bg-gray-100 text-gray-900 font-black text-sm flex items-center justify-center shrink-0">A</span>
+            <span class="text-[13px] font-bold text-gray-900 leading-snug">Je lui renvoie un petit « tu dors ? »</span>
           </button>
-          <button onclick="selectTest8(this, 'good')" class="option-card w-full p-3 rounded-2xl border border-gray-200 bg-white flex items-center gap-3 text-left">
-            <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-900 font-black text-xs flex items-center justify-center shrink-0">B</span>
-            <span class="text-[13px] font-bold text-gray-900">Rien du tout, je passe à une autre</span>
+          <button onclick="selectTest8(this, 'good')" class="option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white flex items-center gap-3.5 text-left">
+            <span class="w-9 h-9 rounded-full bg-gray-100 text-gray-900 font-black text-sm flex items-center justify-center shrink-0">B</span>
+            <span class="text-[13px] font-bold text-gray-900 leading-snug">Rien du tout, je passe à une autre</span>
           </button>
         </div>
         <div id="test8-feedback" class="hidden rounded-2xl p-3 text-xs font-bold leading-snug anim-pop"></div>
       </div>
 
-      <!-- ÉTAPE 9 : Maintien tactile corrigé -->
+      <!-- ÉTAPE 9 : Maintiens appuyé sur ce message de victime -->
       <div id="t-step-9" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div class="text-[10px] font-black text-rose-600 uppercase tracking-wider text-center mb-1.5">Exercice pratique</div>
-        <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-4">
-          Maintiens appuyé<br/>sur ce <span class="text-rose-600">message de victime.</span>
+        <h2 class="text-[23px] font-black text-gray-900 text-center leading-tight mb-5">
+          Maintiens appuyé<br/>sur ce <span class="text-rose-600">message<br/>de victime.</span>
         </h2>
 
         <div id="victim-box"
              oncontextmenu="return false;"
              onpointerdown="startHold(event)" onpointerup="endHold()" onpointercancel="endHold()" onpointerleave="endHold()"
-             class="relative bg-rose-600 text-white p-4 rounded-3xl shadow-lg cursor-pointer transition-all duration-200 flex items-center justify-between gap-3 mb-2.5 select-none overflow-hidden">
+             class="relative bg-rose-600 text-white p-4 rounded-3xl cursor-pointer transition-all duration-200 flex items-center justify-between gap-3 mb-2.5 select-none overflow-hidden">
           <span id="victim-text" class="text-[14px] font-bold leading-snug">coucou ça va ? tu fais quoi de beau ce week-end ?</span>
           <span id="victim-finger" class="shrink-0 w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M12 11a4 4 0 0 0-4 4v2"/><path d="M16 15a4 4 0 0 0-4-4"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 14v4"/></svg>
@@ -553,17 +548,17 @@
 
         <div id="victim-result" class="hidden bg-rose-50 border-2 border-rose-600 rounded-2xl p-3.5 anim-pop">
           <div class="inline-flex items-center gap-1.5 bg-rose-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full mb-1.5">
-            ⚠ VERDICT : N’ENVOIE RIEN.
+            ⚠ N’ENVOIE RIEN.
           </div>
           <p class="text-[13px] font-black text-gray-900 leading-snug">
-            Ce message te met en position de demandeur. Coupe l’attention et garde ta dignité.
+            Casse-toi et va parler à une autre meuf. Fais pas le soumis.
           </p>
         </div>
       </div>
 
-      <!-- ÉTAPE 10 : Démo IA interactive avec jauge SVG -->
+      <!-- ÉTAPE 10 : Choisis ton niveau -->
       <div id="t-step-10" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <h2 class="text-[22px] font-black text-gray-900 text-center leading-tight mb-3">Choisis ton <span class="text-rose-600">niveau.</span></h2>
+        <h2 class="text-[23px] font-black text-gray-900 text-center leading-tight mb-3">Choisis ton <span class="text-rose-600">niveau.</span></h2>
 
         <div class="flex items-center gap-2 mb-3">
           <div class="w-8 h-8 rounded-full bg-gray-900 text-white font-black text-[11px] flex items-center justify-center shrink-0">LC</div>
@@ -572,7 +567,7 @@
           </div>
         </div>
 
-        <!-- Cadran avec jauge circulaire SVG compacte -->
+        <!-- Cadran noir & rouge -->
         <div class="relative w-24 h-24 mx-auto flex items-center justify-center mb-3 shrink-0">
           <svg viewBox="0 0 128 128" class="w-full h-full absolute inset-0">
             <circle cx="64" cy="64" r="54" fill="#111827" stroke="#374151" stroke-width="6"/>
@@ -586,76 +581,32 @@
           </div>
         </div>
 
+        <!-- Sélecteur Froid / Insolent / Direct -->
         <div class="grid grid-cols-3 gap-1.5 bg-gray-100 p-1 rounded-2xl mb-2.5">
           <button onclick="setLevel('froid', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition">❄ Froid</button>
-          <button onclick="setLevel('insolent', this)" class="lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 shadow-sm transition">🔥 Insolent</button>
+          <button onclick="setLevel('insolent', this)" class="lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition">🔥 Insolent</button>
           <button onclick="setLevel('toxique', this)" class="lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition">⚡ Direct</button>
         </div>
 
-        <div class="bg-rose-600 text-white p-3 rounded-2xl mb-2 shadow-md">
-          <div class="text-[9px] font-black uppercase tracking-wider text-rose-100 mb-0.5">Réponse suggérée par l’IA</div>
-          <div id="level-reply" class="text-[13px] font-bold leading-snug">« Vu comment tu réponds vite, t’es déjà en train de trottiner. »</div>
+        <!-- Bulle rouge + texte court dessous -->
+        <div id="level-reply" class="bg-rose-600 text-white text-[13px] font-bold p-3.5 rounded-2xl mb-2">
+          vu comment tu réponds vite t’es déjà en train de trottiner
         </div>
 
-        <p id="level-why" class="text-[11px] font-semibold text-gray-500 text-center px-1 leading-snug">
-          💡 Tu retournes sa pique avec humour sans jamais te justifier.
+        <p class="text-[11px] text-gray-500 text-center leading-snug px-2">
+          Si elle te met un vu ou reste sèche : l’IA te dit de ne rien envoyer et de passer à la suivante.
         </p>
       </div>
 
-      <!-- ÉTAPE 11 : Bilan personnalisé + Loader 1.2s -->
-      <div id="t-step-11" class="t-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
-        <div id="t-final-loader" class="text-center py-6">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 flex items-center justify-center mb-3">
-            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" class="animate-pulse">
-              <path d="M32 54C32 54 10 40 10 23C10 15.8 15.8 10 23 10C27.5 10 30.8 12.6 32 15.5C33.2 12.6 36.5 10 41 10C48.2 10 54 15.8 54 23C54 40 32 54 32 54Z" fill="#E11D48"/>
-            </svg>
-          </div>
-          <div class="text-sm font-black text-gray-900 mb-1">Analyse de ton profil…</div>
-          <div class="text-xs text-gray-400 mb-3">Calibrage de tes réponses Mental Fort</div>
-          <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
-            <div id="t-final-bar" class="h-full bg-rose-600 rounded-full" style="width:0%"></div>
-          </div>
-        </div>
-
-        <div id="t-final-card" class="hidden space-y-3 anim-pop">
-          <div class="text-center">
-            <span class="inline-block bg-gray-900 text-white text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full mb-1.5">Ton diagnostic est prêt</span>
-            <h2 class="text-[22px] font-black text-gray-900 leading-tight">Tu perds des points sur <span id="diag-weakness" class="text-rose-600">la relance</span>.</h2>
-          </div>
-
-          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-gray-500">Rapport de force actuel</span>
-              <span id="diag-ratio" class="font-black text-rose-600">Toi 95 % / Elle 5 %</span>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-gray-500">Style recommandé</span>
-              <span id="diag-style" class="font-black text-gray-900">🔥 Insolent maîtrisé</span>
-            </div>
-            <div class="border-t border-gray-200 pt-2 text-xs text-gray-700 font-medium leading-snug">
-              À partir de maintenant, colle ta conv ou ta capture et l’IA te donne la réponse exacte pour reprendre la main.
-            </div>
-          </div>
-
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 flex items-center gap-3">
-            <span class="text-xl">🎁</span>
-            <div>
-              <div class="text-xs font-black text-gray-900">20 crédits offerts dès maintenant</div>
-              <div class="text-[11px] text-gray-600">Teste gratuitement sur ta prochaine discussion.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <button id="tunnel-btn" onclick="nextTunnelStep()" class="shrink-0 w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-rose-200 mt-2.5 active:scale-[0.98] transition">
+      <button id="tunnel-btn" onclick="nextTunnelStep()" class="shrink-0 w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-2xl mt-2.5 active:scale-[0.98] transition">
         Passer du bon côté
       </button>
     </div>
   </section>
 
   <!-- 3. CARTE D'INSCRIPTION / CONNEXION -->
-  <section id="screen-auth" class="screen bg-[#F5F5F7] p-5 items-center justify-center">
-    <div class="w-full bg-white rounded-[28px] shadow-[0_12px_40px_rgba(0,0,0,0.06)] p-6 space-y-5">
+  <section id="screen-auth" class="screen bg-white p-5 items-center justify-center">
+    <div class="w-full bg-white rounded-[28px] border border-gray-200 p-6 space-y-5">
       <div class="flex items-center justify-center gap-2 pt-1">
         <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
           <path d="M32 54C32 54 10 40 10 23C10 15.8 15.8 10 23 10C27.5 10 30.8 12.6 32 15.5C33.2 12.6 36.5 10 41 10C48.2 10 54 15.8 54 23C54 40 32 54 32 54Z" stroke="#E11D48" stroke-width="5.5" stroke-linejoin="round"/>
@@ -665,10 +616,10 @@
       </div>
       <div class="text-center text-sm font-bold text-rose-600">🎁 20 crédits offerts à l’inscription</div>
       <div class="grid grid-cols-2 bg-gray-100 p-1 rounded-2xl">
-        <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 shadow-sm transition">Inscription</button>
+        <button id="auth-tab-signup" onclick="setAuthMode('signup')" class="py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 border border-gray-200 transition">Inscription</button>
         <button id="auth-tab-login" onclick="setAuthMode('login')" class="py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition">Connexion</button>
       </div>
-      <button onclick="handleGoogleClick()" class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 font-bold text-sm py-3.5 rounded-2xl flex items-center justify-center gap-3 shadow-sm transition">
+      <button onclick="handleGoogleClick()" class="w-full bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 font-bold text-sm py-3.5 rounded-2xl flex items-center justify-center gap-3 transition">
         <svg width="18" height="18" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.74 12.27c0-.85-.07-1.68-.22-2.48H12v4.69h6.59a5.64 5.64 0 0 1-2.44 3.7v3.07h3.95c2.31-2.13 3.64-5.26 3.64-8.98z"/>
           <path fill="#34A853" d="M12 24c3.3 0 6.07-1.09 8.09-2.95l-3.95-3.07c-1.09.73-2.49 1.16-4.14 1.16-3.18 0-5.88-2.15-6.84-5.04H1.08v3.17A12 12 0 0 0 12 24z"/>
@@ -685,19 +636,19 @@
       <div class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1.5">Email</label>
-          <input id="auth-email" type="email" placeholder="toi@exemple.fr" class="w-full bg-[#F4F3F8] border border-transparent focus:border-rose-500 focus:bg-white rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition" />
+          <input id="auth-email" type="email" placeholder="toi@exemple.fr" class="w-full bg-gray-50 border border-gray-200 focus:border-rose-500 focus:bg-white rounded-xl px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none transition" />
         </div>
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1.5">Mot de passe</label>
           <div class="relative">
-            <input id="auth-pass" type="password" placeholder="6 caractères minimum" class="w-full bg-[#F4F3F8] border border-transparent focus:border-rose-500 focus:bg-white rounded-xl px-4 py-3 pr-11 text-sm text-gray-900 placeholder-gray-400 outline-none transition" />
+            <input id="auth-pass" type="password" placeholder="6 caractères minimum" class="w-full bg-gray-50 border border-gray-200 focus:border-rose-500 focus:bg-white rounded-xl px-4 py-3 pr-11 text-sm text-gray-900 placeholder-gray-400 outline-none transition" />
             <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-1">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
           </div>
         </div>
       </div>
-      <button id="auth-submit-btn" onclick="submitAuthForm()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-rose-200 transition">Créer mon compte</button>
+      <button id="auth-submit-btn" onclick="submitAuthForm()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-2xl transition">Créer mon compte</button>
       <p class="text-[11px] text-center text-gray-400 leading-relaxed px-2">
         En créant ton compte, tu confirmes avoir 18 ans ou plus et tu acceptes les <span class="underline text-gray-600">CGU</span> et la <span class="underline text-gray-600">politique de confidentialité</span>.
       </p>
@@ -705,193 +656,369 @@
     <button onclick="goTo('screen-landing')" class="mt-4 text-xs font-semibold text-gray-400 hover:text-gray-600">← Retour à l’accueil</button>
   </section>
 
-  <!-- 4. ONBOARDING SÉPARÉ (1 QUESTION / ÉCRAN — STYLE TIKTOK) -->
-  <section id="screen-onboarding" class="screen bg-white">
-    <div class="px-4 py-3.5 flex items-center justify-between border-b border-gray-100 bg-white sticky top-0 z-20">
+  <!-- 4. ONBOARDING SÉPARÉ (STYLE TIKTOK — 4 ÉCRANS ZÉRO SCROLL) -->
+  <section id="screen-onboarding" class="screen bg-white h-[100dvh] overflow-hidden">
+    <div class="shrink-0 px-4 py-2.5 flex items-center justify-between border-b border-gray-100 bg-white z-20">
       <button onclick="prevOnboardingStep()" class="text-xs font-bold text-gray-600">← Retour</button>
       <span class="font-black text-sm text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
-      <span id="ob-counter" class="text-xs font-bold text-rose-600">1 / 4</span>
+      <span id="ob-counter" class="text-xs font-bold text-rose-600">1/4</span>
     </div>
-    <div class="w-full h-1 bg-gray-100">
+    <div class="shrink-0 w-full h-1 bg-gray-100">
       <div id="ob-progress" class="h-full bg-rose-600 transition-all duration-300" style="width: 25%"></div>
     </div>
 
-    <div class="flex-1 flex flex-col justify-between p-6">
-      <!-- Étape 1 : Prénom -->
-      <div id="ob-step-1" class="ob-step flex-1 flex flex-col justify-center">
-        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-2">Étape 1</div>
-        <h2 class="text-[26px] font-black text-gray-900 leading-tight mb-2">Comment on<br/>t’appelle ?</h2>
-        <p class="text-xs text-gray-500 mb-6">Ton coach adapte le ton de tes réponses.</p>
-        <input id="input-name" type="text" placeholder="Ton prénom" class="w-full bg-gray-50 border-2 border-gray-200 rounded-2xl px-4 py-4 text-base font-bold text-gray-900 focus:outline-none focus:border-rose-600 focus:bg-white transition" />
+    <div id="ob-body" class="flex-1 min-h-0 flex flex-col justify-between p-5 bg-white overflow-hidden">
+      <!-- 1/4 : Prénom -->
+      <div id="ob-step-1" class="ob-step flex-1 min-h-0 flex flex-col justify-center overflow-hidden">
+        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-1.5">Étape 1 / 4</div>
+        <h2 class="text-[25px] font-black text-gray-900 leading-tight mb-2">Comment on<br/>t’appelle ?</h2>
+        <p class="text-xs text-gray-500 mb-5">Ton coach adapte le ton de tes réponses.</p>
+        <input id="input-name" type="text" placeholder="Ton prénom" class="w-full bg-white border-2 border-gray-200 rounded-2xl px-4 py-3.5 text-base font-bold text-gray-900 focus:outline-none focus:border-rose-600 transition" />
       </div>
 
-      <!-- Étape 2 : Genre -->
-      <div id="ob-step-2" class="ob-step hidden flex-1 flex-col justify-center">
-        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-2">Étape 2</div>
-        <h2 class="text-[26px] font-black text-gray-900 leading-tight mb-6">Tu es…</h2>
+      <!-- 2/4 : Genre -->
+      <div id="ob-step-2" class="ob-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
+        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-1.5">Étape 2 / 4</div>
+        <h2 class="text-[25px] font-black text-gray-900 leading-tight mb-5">Tu es…</h2>
         <div class="space-y-3">
           <button onclick="pickBtn(this, 'gender')" class="gender-btn option-card selected w-full p-4 rounded-2xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-black flex items-center justify-between text-left">
             <span>Un homme</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-rose-600 bg-rose-600"></span>
           </button>
-          <button onclick="pickBtn(this, 'gender')" class="gender-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'gender')" class="gender-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Une femme</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
         </div>
       </div>
 
-      <!-- Étape 3 : Cible -->
-      <div id="ob-step-3" class="ob-step hidden flex-1 flex-col justify-center">
-        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-2">Étape 3</div>
-        <h2 class="text-[26px] font-black text-gray-900 leading-tight mb-6">Tu cherches<br/>à plaire à…</h2>
-        <div class="space-y-3">
-          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card selected w-full p-4 rounded-2xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-black flex items-center justify-between text-left">
+      <!-- 3/4 : Cible -->
+      <div id="ob-step-3" class="ob-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
+        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-1.5">Étape 3 / 4</div>
+        <h2 class="text-[25px] font-black text-gray-900 leading-tight mb-5">Tu cherches<br/>à plaire à…</h2>
+        <div class="space-y-2.5">
+          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card selected w-full p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-black flex items-center justify-between text-left">
             <span>Femmes</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-rose-600 bg-rose-600"></span>
           </button>
-          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Hommes</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
-          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'pref')" class="pref-btn option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Les deux</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
         </div>
       </div>
 
-      <!-- Étape 4 : Blocage -->
-      <div id="ob-step-4" class="ob-step hidden flex-1 flex-col justify-center">
-        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-2">Étape 4</div>
-        <h2 class="text-[26px] font-black text-gray-900 leading-tight mb-6">Ton plus grand<br/>blocage</h2>
-        <div class="space-y-3">
-          <button onclick="pickBtn(this, 'block')" class="block-btn option-card selected w-full p-4 rounded-2xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-black flex items-center justify-between text-left">
+      <!-- 4/4 : Blocage -->
+      <div id="ob-step-4" class="ob-step hidden flex-1 min-h-0 flex-col justify-center overflow-hidden">
+        <div class="text-[11px] font-black text-rose-600 uppercase tracking-wider mb-1.5">Étape 4 / 4</div>
+        <h2 class="text-[24px] font-black text-gray-900 leading-tight mb-4">Ton plus grand<br/>blocage</h2>
+        <div class="space-y-2.5">
+          <button onclick="pickBtn(this, 'block')" class="block-btn option-card selected w-full p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-sm font-black flex items-center justify-between text-left">
             <span>Éviter le « Vu »</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-rose-600 bg-rose-600"></span>
           </button>
-          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Lancer la discussion</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
-          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Aborder en vrai</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
-          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-4 rounded-2xl border border-gray-200 bg-white text-gray-700 text-sm font-bold flex items-center justify-between text-left">
+          <button onclick="pickBtn(this, 'block')" class="block-btn option-card w-full p-3.5 rounded-2xl border border-gray-200 bg-white text-gray-900 text-sm font-bold flex items-center justify-between text-left">
             <span>Proposer un date</span>
             <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300"></span>
           </button>
         </div>
       </div>
 
-      <button id="ob-next-btn" onclick="nextOnboardingStep()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-4 rounded-2xl shadow-lg shadow-rose-200 mt-6 transition">Continuer</button>
+      <button id="ob-next-btn" onclick="nextOnboardingStep()" class="shrink-0 w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-2xl mt-3 transition">Continuer</button>
     </div>
   </section>
 
   <!-- 5. APPLICATION PRINCIPALE (4 ONGLETS) -->
-  <section id="screen-app" class="screen bg-gray-50">
+  <section id="screen-app" class="screen bg-white">
     <div class="sticky top-0 z-20 bg-white border-b border-gray-100 px-5 py-3 flex items-center justify-between">
-      <span class="font-black text-base text-gray-900">MENTAL <span class="text-rose-600">FORT</span></span>
-      <div class="bg-rose-50 text-rose-600 text-xs font-black px-3 py-1 rounded-full">
+      <div class="flex items-center gap-2">
+        <span id="app-top-title" class="font-black text-lg text-gray-900">Répondre</span>
+      </div>
+      <div class="bg-rose-50 border border-rose-200 text-rose-600 text-xs font-black px-3 py-1 rounded-full">
         <span id="credit-badge">20</span> crédits
       </div>
     </div>
-    <div class="flex-1 overflow-y-auto pb-24 p-4">
+
+    <div class="flex-1 overflow-y-auto pb-24 p-4 bg-white">
+
+      <!-- ONGLET 1 : RÉPONDRE (FLUX COMPLET EN BLANC & ROUGE) -->
       <div id="tab-repondre" class="tab-pane space-y-4">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-[11px] font-black text-gray-400 uppercase tracking-wider">Tes dossiers</h3>
-            <button onclick="addDossier()" class="text-xs font-bold text-rose-600">+ Ajouter un contact</button>
-          </div>
-          <div id="dossier-list" class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-            <button onclick="selectDossier(this, 'Nouvelle discussion')" class="dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold">Nouvelle discussion</button>
-          </div>
+
+        <!-- Barre de dossiers horizontale -->
+        <div id="dossier-list" class="flex items-center gap-2.5 overflow-x-auto hide-scrollbar pb-1">
+          <button type="button" onclick="createNewDossierPrompt()" class="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full border-2 border-dashed border-gray-300 hover:border-rose-500 text-gray-900 text-xs font-bold transition">
+            <span class="w-4 h-4 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center font-black text-xs">+</span>
+            <span>Nouveau</span>
+          </button>
+          <div id="dossier-chips-wrap" class="flex items-center gap-2"></div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <span id="active-dossier" class="text-sm font-black text-gray-900">Nouvelle discussion</span>
-            <button onclick="showToast('Import capture prêt !')" class="text-[11px] font-bold bg-gray-100 px-2.5 py-1 rounded-lg text-gray-700">Importer capture</button>
-          </div>
-          <textarea id="msg-input" rows="3" placeholder="Colle ici le message reçu ou importe une capture..." class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm focus:outline-none focus:border-rose-500"></textarea>
+
+        <!-- ÉCRAN A : HUB DE SITUATION -->
+        <div id="repondre-hub" class="space-y-3 pt-1">
           <div>
-            <div class="text-[10px] font-bold text-gray-400 uppercase mb-1.5">Choisis ton ton</div>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-bold">Taquin</button>
-              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Confiant</button>
-              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Direct</button>
-              <button onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 text-gray-600 text-xs font-bold">Calme</button>
+            <h2 class="text-xl font-black text-gray-900 leading-tight">Où en êtes-vous ?</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Choisis ta situation, j’enchaîne.</p>
+          </div>
+
+          <button type="button" onclick="openPremierMessage()" class="w-full bg-white hover:border-rose-600 border border-gray-200 rounded-2xl p-4 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">✨</span>
+              <div>
+                <div class="text-sm font-black text-gray-900">Envoyer le premier message</div>
+                <div class="text-xs text-gray-500 mt-0.5">On vient de matcher, rien n’est encore écrit.</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-sm">→</span>
+          </button>
+
+          <button type="button" onclick="openConvLancee()" class="w-full bg-white hover:border-rose-600 border border-gray-200 rounded-2xl p-4 flex items-center justify-between gap-3 text-left transition">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center text-lg shrink-0">💬</span>
+              <div>
+                <div class="text-sm font-black text-gray-900">La conversation est lancée</div>
+                <div class="text-xs text-gray-500 mt-0.5">Elle attend ta réponse.</div>
+              </div>
+            </div>
+            <span class="text-gray-400 font-bold text-sm">→</span>
+          </button>
+        </div>
+
+        <!-- BRANCHE 1 : PREMIER MESSAGE -->
+        <div id="repondre-premier" class="hidden space-y-3 pb-44">
+          <!-- Bandeau -->
+          <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-rose-600"></span>
+              <span class="text-xs font-black text-gray-900">Premier message</span>
+            </div>
+            <button type="button" onclick="backToHub()" class="text-xs font-bold text-rose-600 hover:underline">Changer</button>
+          </div>
+
+          <!-- Zone d'import Screen de son profil (3 max) -->
+          <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-gray-900">Screen de son profil (3 max)</span>
+              <span id="profile-screens-count" class="text-[11px] font-bold text-gray-400">0 / 3</span>
+            </div>
+
+            <input id="profile-screens-input" type="file" accept="image/*" multiple class="hidden" onchange="handleProfileScreens(event)" />
+
+            <button type="button" onclick="document.getElementById('profile-screens-input').click()" class="w-full py-5 px-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-500 bg-white flex flex-col items-center justify-center gap-1.5 transition">
+              <span class="w-9 h-9 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-base font-black">+</span>
+              <span class="text-xs font-bold text-gray-900">Importer les captures de son profil</span>
+              <span class="text-[11px] text-gray-400">Bio, photos, prompts (jusqu’à 3 images)</span>
+            </button>
+
+            <div id="profile-screens-preview" class="grid grid-cols-3 gap-2 hidden"></div>
+          </div>
+
+          <!-- Loader & Résultats Branche 1 -->
+          <div id="premier-replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-200">
+            <div class="text-xs font-bold text-gray-900 mb-2">Lecture de son profil…</div>
+            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-rose-600 anim-progress"></div>
             </div>
           </div>
-          <button onclick="generateReplies()" class="w-full bg-rose-600 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md shadow-rose-100">Générer la réponse (-1 crédit)</button>
-        </div>
-        <div id="replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-100">
-          <div class="text-xs font-bold text-gray-700 mb-2">Analyse du message...</div>
-          <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-            <div class="h-full bg-rose-600 anim-progress"></div>
+          <div id="premier-replies-box" class="space-y-2.5"></div>
+
+          <!-- Barre flottante en bas -->
+          <div class="fixed bottom-[60px] left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-200 px-4 py-3 z-20 space-y-2.5">
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" onclick="selectPremierTone(this, 'Taquin')" class="premier-tone-btn py-1.5 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-black">Taquin</button>
+              <button type="button" onclick="selectPremierTone(this, 'Confiant')" class="premier-tone-btn py-1.5 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold">Confiant</button>
+              <button type="button" onclick="selectPremierTone(this, 'Direct')" class="premier-tone-btn py-1.5 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold">Direct</button>
+              <button type="button" onclick="selectPremierTone(this, 'Calme')" class="premier-tone-btn py-1.5 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold">Calme</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="premier-pro-btn" onclick="togglePremierPro()" class="shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-700 transition">
+                <span id="premier-pro-dot" class="w-3.5 h-3.5 rounded-full border-2 border-gray-300"></span>
+                <span>Pro</span>
+              </button>
+              <button type="button" id="premier-gen-btn" onclick="generatePremierMessages()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-2.5 rounded-xl transition">
+                Générer · 1 crédit
+              </button>
+            </div>
           </div>
         </div>
-        <div id="replies-box" class="space-y-2.5"></div>
+
+        <!-- BRANCHE 2 : CONVERSATION LANCÉE -->
+        <div id="repondre-conv" class="hidden space-y-3.5">
+
+          <!-- Sous-étape 2/3 : Elle s'appelle comment ? -->
+          <div id="conv-step-name" class="space-y-3.5">
+            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-rose-600 rounded-full" style="width: 66%"></div>
+            </div>
+            <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-black text-rose-600">2/3</span>
+                <span class="text-xs font-black text-gray-900">Conversation lancée</span>
+              </div>
+              <button type="button" onclick="backToHub()" class="text-xs font-bold text-rose-600 hover:underline">Changer</button>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-2xl p-4 space-y-3">
+              <label for="conv-contact-input" class="block text-base font-black text-gray-900">Elle s’appelle comment ?</label>
+              <input id="conv-contact-input" type="text" placeholder="Ex : Sarah, Inès, Clara…" class="w-full bg-white border-2 border-gray-200 focus:border-rose-600 rounded-xl px-3.5 py-3 text-sm font-bold text-gray-900 outline-none transition" />
+              <button type="button" onclick="confirmConvContact()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-xl transition">Continuer</button>
+            </div>
+          </div>
+
+          <!-- Sous-étape 3/3 : Screen ou Écrire les messages -->
+          <div id="conv-step-input" class="hidden space-y-3.5">
+            <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+              <div class="h-full bg-rose-600 rounded-full" style="width: 100%"></div>
+            </div>
+
+            <!-- Bandeau contact -->
+            <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5">
+              <div class="flex items-center gap-2.5">
+                <span id="conv-active-initial" class="w-7 h-7 rounded-full bg-gray-900 text-white font-black text-xs flex items-center justify-center">S</span>
+                <div>
+                  <div class="text-[10px] font-bold text-gray-400 uppercase leading-none">3/3 · Contact</div>
+                  <div id="conv-active-name" class="text-xs font-black text-gray-900 mt-0.5">Discussion</div>
+                </div>
+              </div>
+              <button type="button" onclick="backToHub()" class="text-xs font-bold text-rose-600 hover:underline">Changer</button>
+            </div>
+
+            <!-- Deux grandes cartes en pointillés -->
+            <input id="conv-screen-input" type="file" accept="image/*" class="hidden" onchange="handleConvScreen(event)" />
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="card-mode-screen" onclick="triggerConvScreen()" class="p-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-600 bg-white flex flex-col items-center justify-center text-center gap-1.5 transition">
+                <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base">📷</span>
+                <span class="text-xs font-black text-gray-900 leading-tight">Screen de la conversation</span>
+                <span class="text-[10px] text-gray-400">Importer une capture</span>
+              </button>
+
+              <button type="button" id="card-mode-text" onclick="openConvTextMode()" class="p-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-rose-600 bg-white flex flex-col items-center justify-center text-center gap-1.5 transition">
+                <span class="w-9 h-9 rounded-xl bg-gray-100 text-gray-900 flex items-center justify-center text-base">✍️</span>
+                <span class="text-xs font-black text-gray-900 leading-tight">Écrire les messages</span>
+                <span class="text-[10px] text-gray-400">Coller ou taper</span>
+              </button>
+            </div>
+
+            <!-- Aperçu capture conv -->
+            <div id="conv-screen-preview-wrap" class="hidden bg-white border border-gray-200 rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-gray-900">Capture importée</span>
+                <button type="button" onclick="removeConvScreen()" class="text-xs font-bold text-rose-600">Retirer</button>
+              </div>
+              <img id="conv-screen-img" src="" alt="Capture de conversation" class="w-full max-h-48 object-contain rounded-xl border border-gray-100 bg-gray-50" />
+            </div>
+
+            <!-- Zone textarea messages -->
+            <div id="conv-text-wrap" class="hidden bg-white border border-gray-200 rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-gray-900">Message reçu ou échange</span>
+                <button type="button" onclick="document.getElementById('msg-input').value='';" class="text-[11px] font-bold text-gray-400">Effacer</button>
+              </div>
+              <textarea id="msg-input" rows="3" placeholder="Colle ou écris ici son dernier message…" class="w-full bg-gray-50 border border-gray-200 rounded-xl p-3 text-sm text-gray-900 focus:outline-none focus:border-rose-600"></textarea>
+            </div>
+
+            <!-- Sélecteur de ton + Générer -->
+            <div id="conv-controls" class="hidden bg-white border border-gray-200 rounded-2xl p-3.5 space-y-3">
+              <div>
+                <div class="text-[10px] font-bold text-gray-400 uppercase mb-1.5">Choisis ton ton</div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-bold">Taquin</button>
+                  <button type="button" onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 text-xs font-bold">Confiant</button>
+                  <button type="button" onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 text-xs font-bold">Direct</button>
+                  <button type="button" onclick="pickBtn(this, 'tone')" class="tone-btn py-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 text-xs font-bold">Calme</button>
+                </div>
+              </div>
+              <button type="button" onclick="generateReplies()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-3.5 rounded-xl transition">Générer (-1 crédit)</button>
+            </div>
+
+            <!-- Loader & Résultats Branche 2 -->
+            <div id="replies-loading" class="hidden bg-white rounded-2xl p-4 border border-gray-200">
+              <div class="text-xs font-bold text-gray-900 mb-2">Analyse de la conversation…</div>
+              <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-600 anim-progress"></div>
+              </div>
+            </div>
+            <div id="replies-box" class="space-y-2.5"></div>
+          </div>
+
+        </div>
       </div>
 
+      <!-- ONGLET 2 : ABORDER -->
       <div id="tab-aborder" class="tab-pane hidden space-y-3">
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-4 border border-gray-200">
           <h2 class="text-lg font-black text-gray-900 mb-0.5">Guide de poche</h2>
           <p class="text-xs text-gray-500">Des phrases simples et naturelles pour aborder dans la vraie vie.</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-4 border border-gray-200">
           <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">Dans la rue</span>
           <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Excuse-moi 10 secondes, je passais et ton style m’a interpellé. Je voulais juste te saluer. »</p>
           <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
-          <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">En soirée / Maquis</span>
+        <div class="bg-white rounded-2xl p-4 border border-gray-200">
+          <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">En soirée</span>
           <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Entre nous, tu es venue pour la musique ou pour vérifier qui est le plus intéressant ici ? »</p>
           <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
+        <div class="bg-white rounded-2xl p-4 border border-gray-200">
           <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full uppercase">À la fac / Au travail</span>
           <p class="text-sm font-semibold text-gray-900 mt-2 mb-3">« Tu as toujours cette énergie concentrée ou c’est juste aujourd’hui ? »</p>
           <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier la phrase</button>
         </div>
       </div>
 
+      <!-- ONGLET 3 : COACH -->
       <div id="tab-coach" class="tab-pane hidden flex flex-col h-[calc(100vh-150px)]">
         <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-2">
-          <button onclick="askCoach('On me laisse en vu depuis 2 jours')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Laisser en vu</button>
-          <button onclick="askCoach('Comment proposer un date ?')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Proposer un date</button>
-          <button onclick="askCoach('Que répondre quand on hésite ?')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-700">Relancer proprement</button>
+          <button onclick="askCoach('On me laisse en vu depuis 2 jours')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-800">Laisser en vu</button>
+          <button onclick="askCoach('Comment proposer un date ?')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-800">Proposer un date</button>
+          <button onclick="askCoach('Que répondre quand on hésite ?')" class="shrink-0 text-xs font-bold bg-white border border-gray-200 px-3 py-1.5 rounded-full text-gray-800">Relancer proprement</button>
         </div>
         <div id="coach-chat" class="flex-1 overflow-y-auto space-y-2.5 pr-1 mb-3">
-          <div class="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-800 max-w-[85%]">
+          <div class="bg-gray-50 border border-gray-200 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-900 max-w-[85%]">
             Pose-moi ta question, je te donne une réponse claire et directe.
           </div>
         </div>
         <div class="flex gap-2">
-          <input id="coach-input" type="text" placeholder="Écris ta question..." class="flex-1 bg-white border border-gray-200 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-rose-500" />
+          <input id="coach-input" type="text" placeholder="Écris ta question..." class="flex-1 bg-white border border-gray-200 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-rose-600" />
           <button onclick="sendCoach()" class="bg-rose-600 text-white font-bold text-sm px-4 rounded-xl">Envoyer</button>
         </div>
       </div>
 
+      <!-- ONGLET 4 : TOI -->
       <div id="tab-toi" class="tab-pane hidden space-y-4">
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm flex items-center gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-gray-200 flex items-center gap-4">
           <div class="w-12 h-12 rounded-full bg-rose-600 text-white font-black text-lg flex items-center justify-center" id="profile-avatar">M</div>
           <div>
             <div class="text-base font-black text-gray-900" id="profile-name">Mon compte</div>
             <div class="text-xs text-gray-500">Membre Mental Fort</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-200">
           <div class="text-[11px] font-bold text-gray-400 uppercase mb-1">Solde actuel</div>
-          <div class="text-3xl font-black text-rose-600 mb-3"><span id="profile-credits">20</span> crédits</div>
-          <div class="text-xs font-bold text-gray-700 mb-2">Moyens de paiement bientôt disponibles</div>
-          <div class="flex gap-2 flex-wrap">
-            <span class="bg-blue-50 text-blue-700 text-xs font-black px-3 py-1 rounded-lg">Wave</span>
-            <span class="bg-orange-50 text-orange-600 text-xs font-black px-3 py-1 rounded-lg">Orange Money</span>
-            <span class="bg-yellow-50 text-yellow-700 text-xs font-black px-3 py-1 rounded-lg">MTN</span>
-          </div>
+          <div class="text-3xl font-black text-rose-600"><span id="profile-credits">20</span> crédits</div>
         </div>
-        <button onclick="startTunnel()" class="w-full bg-white border border-gray-200 text-gray-800 font-bold text-sm py-3.5 rounded-2xl">Revoir le tunnel complet</button>
+
+        <div class="bg-white rounded-2xl p-5 border border-gray-200 space-y-1.5">
+          <div class="text-[11px] font-bold text-gray-400 uppercase">Support</div>
+          <p class="text-xs text-gray-600">Une question ou un souci avec ton compte ?</p>
+          <a href="mailto:Ibmoff7@gmail.com" class="inline-block text-sm font-black text-rose-600 underline">Ibmoff7@gmail.com</a>
+        </div>
+
+        <button onclick="startTunnel()" class="w-full bg-white border border-gray-200 hover:border-gray-900 text-gray-900 font-bold text-sm py-3.5 rounded-2xl transition">Revoir le tunnel complet</button>
       </div>
     </div>
 
@@ -918,9 +1045,27 @@
 </div>
 
 <script>
+  /* ---------------- PERSISTANCE LOCALSTORAGE ---------------- */
+  const STORAGE_KEYS = {
+    credits: 'mf_credits',
+    name: 'mf_user_name',
+    dossiers: 'mf_dossiers'
+  };
+
+  function safeGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function safeSet(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
   let credits = 20;
+  let userName = 'Mon compte';
+  let dossiers = [];
+  let activeContact = '';
+
   let tunnelStep = 1;
-  const TOTAL_STEPS = 11;
+  const TOTAL_STEPS = 10;
   let obStep = 1;
   const TOTAL_OB_STEPS = 4;
   let act1Timer = null;
@@ -937,34 +1082,89 @@
     level: 'insolent'
   };
 
-  function resetTunnelScroll() {
+  // État Onglet Répondre
+  let profileScreens = [];
+  let premierTone = 'Taquin';
+  let premierPro = false;
+  let convScreenDataUrl = '';
+  let activeConvTone = 'Taquin';
+
+  function loadPersistedState() {
+    const sc = safeGet(STORAGE_KEYS.credits);
+    if (sc !== null && !isNaN(parseInt(sc, 10))) {
+      credits = parseInt(sc, 10);
+    }
+    const sn = safeGet(STORAGE_KEYS.name);
+    if (sn && sn.trim()) {
+      userName = sn.trim();
+    }
+    const sd = safeGet(STORAGE_KEYS.dossiers);
+    if (sd) {
+      try {
+        const parsed = JSON.parse(sd);
+        if (Array.isArray(parsed)) dossiers = parsed;
+      } catch (e) { dossiers = []; }
+    }
+    updateCreditsUI();
+    updateProfileUI();
+    renderDossierChips();
+  }
+
+  function saveCredits() {
+    safeSet(STORAGE_KEYS.credits, String(credits));
+    updateCreditsUI();
+  }
+
+  function updateCreditsUI() {
+    const b1 = document.getElementById('credit-badge');
+    const b2 = document.getElementById('profile-credits');
+    if (b1) b1.textContent = credits;
+    if (b2) b2.textContent = credits;
+  }
+
+  function updateProfileUI() {
+    const pn = document.getElementById('profile-name');
+    const pa = document.getElementById('profile-avatar');
+    const inp = document.getElementById('input-name');
+    if (pn) pn.textContent = userName;
+    if (pa) pa.textContent = (userName[0] || 'M').toUpperCase();
+    if (inp && userName !== 'Mon compte') inp.value = userName;
+  }
+
+  function saveDossiers() {
+    safeSet(STORAGE_KEYS.dossiers, JSON.stringify(dossiers));
+  }
+
+  /* ---------------- NAVIGATION & SCROLL LOCK ---------------- */
+  function resetViewportScroll(targetId) {
     window.scrollTo(0, 0);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
-    const scr = document.getElementById('screen-tunnel');
-    const body = document.getElementById('tunnel-body');
-    if (scr) scr.scrollTop = 0;
-    if (body) body.scrollTop = 0;
+    const ids = targetId ? [targetId, 'tunnel-body', 'ob-body'] : ['screen-tunnel', 'tunnel-body', 'screen-onboarding', 'ob-body'];
+    ids.forEach(elId => {
+      const el = document.getElementById(elId);
+      if (el) el.scrollTop = 0;
+    });
   }
 
   function goTo(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
 
-    const lockTunnel = (id === 'screen-tunnel');
-    document.documentElement.classList.toggle('tunnel-locked', lockTunnel);
-    document.body.classList.toggle('tunnel-locked', lockTunnel);
+    const shouldLock = (id === 'screen-tunnel' || id === 'screen-onboarding');
+    document.documentElement.classList.toggle('viewport-locked', shouldLock);
+    document.body.classList.toggle('viewport-locked', shouldLock);
 
     if (id === 'screen-onboarding') {
       obStep = 1;
       renderOnboarding();
     }
-    resetTunnelScroll();
+    resetViewportScroll(id);
   }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.innerText = msg;
+    t.textContent = msg;
     t.style.opacity = '1';
     setTimeout(() => t.style.opacity = '0', 1800);
   }
@@ -974,6 +1174,7 @@
     showToast('Copié !');
   }
 
+  /* ---------------- AUTH ---------------- */
   function openAuthTab(mode) { setAuthMode(mode); goTo('screen-auth'); }
 
   function setAuthMode(mode) {
@@ -982,13 +1183,13 @@
     const loginTab = document.getElementById('auth-tab-login');
     const btn = document.getElementById('auth-submit-btn');
     if (mode === 'signup') {
-      signupTab.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 shadow-sm transition';
+      signupTab.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 border border-gray-200 transition';
       loginTab.className = 'py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition';
-      btn.innerText = 'Créer mon compte';
+      btn.textContent = 'Créer mon compte';
     } else {
-      loginTab.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 shadow-sm transition';
+      loginTab.className = 'py-2.5 rounded-xl text-sm font-bold bg-white text-gray-900 border border-gray-200 transition';
       signupTab.className = 'py-2.5 rounded-xl text-sm font-semibold text-gray-500 transition';
-      btn.innerText = 'Se connecter';
+      btn.textContent = 'Se connecter';
     }
   }
 
@@ -1010,7 +1211,7 @@
     setTimeout(() => goTo(authMode === 'login' ? 'screen-app' : 'screen-onboarding'), 600);
   }
 
-  /* Hero Animation 22s */
+  /* ---------------- HERO ANIMATION 22s ---------------- */
   const heroMsgs = [
     { me: false, text: "T’as une grande bouche par message 😅", delay: 600 },
     { me: true,  text: "En face tu risques de moins te plaindre", delay: 2200 },
@@ -1049,7 +1250,7 @@
         if (oldT) oldT.remove();
         const b = document.createElement('div');
         b.className = `text-[11px] font-medium px-3 py-1.5 rounded-2xl max-w-[85%] anim-pop ${m.me ? 'bg-rose-600 text-white self-end rounded-br-sm' : 'bg-white border border-gray-200 text-gray-800 self-start rounded-bl-sm'}`;
-        b.innerText = m.text;
+        b.textContent = m.text;
         chat.appendChild(b);
       }, m.delay);
     });
@@ -1071,16 +1272,16 @@
     const box = document.getElementById('act1-bubbles');
     if (!box) return;
     clearInterval(act1Timer);
-    const msgs = ["Tu dors ?", "Allô ?", "??", "T’es là ?"];
+    const msgs = ["Allô ?", "Tu dors ?", "T’es là ?", "??"];
     const launch = () => {
       box.innerHTML = '';
       msgs.forEach((m, i) => {
         setTimeout(() => {
           const d = document.createElement('div');
-          d.className = 'bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-md anim-pop w-fit';
-          d.innerText = m;
+          d.className = 'bg-rose-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full anim-pop w-fit';
+          d.textContent = m;
           box.appendChild(d);
-        }, i * 500);
+        }, i * 480);
       });
     };
     launch();
@@ -1092,22 +1293,21 @@
     const icon = document.getElementById('faq-icon-' + i);
     const open = !body.classList.contains('hidden');
     body.classList.toggle('hidden');
-    icon.innerText = open ? '+' : '−';
+    icon.textContent = open ? '+' : '−';
   }
 
-  /* Tunnel 11 étapes personnalisé (zéro scroll) */
+  /* ---------------- TUNNEL (10 ÉTAPES ZÉRO SCROLL) ---------------- */
   const stepLabels = {
     1: "Passer du bon côté",
     2: "Continuer",
     3: "Continuer",
-    4: "Voir mon diagnostic",
+    4: "Voir le diagnostic",
     5: "Voir pourquoi ça bloque",
     6: "Voir ce que fait le top 1 %",
-    7: "Tester mes réflexes",
+    7: "Passer au test",
     8: "Continuer",
-    9: "Passer à la démo",
-    10: "Voir mon bilan personnalisé",
-    11: "Débloquer mes 20 crédits offerts"
+    9: "Passer à la suite",
+    10: "Analyser ma conv"
   };
 
   function startTunnel() {
@@ -1120,18 +1320,21 @@
     document.querySelectorAll('#step2-options .option-card, #step4-options .option-card, #step8-options .option-card').forEach(c => c.classList.remove('selected'));
     document.getElementById('test8-feedback').classList.add('hidden');
 
-    // Réinitialiser l'étape 9 (maintien tactile)
+    // Réinitialisation complète de l'étape 9 (bug de rejeu corrigé)
+    clearTimeout(holdTimer);
     victimRevealed = false;
     isHolding = false;
     const box = document.getElementById('victim-box');
     const txt = document.getElementById('victim-text');
     const finger = document.getElementById('victim-finger');
-    box.className = 'relative bg-rose-600 text-white p-4 rounded-3xl shadow-lg cursor-pointer transition-all duration-200 flex items-center justify-between gap-3 mb-2.5 select-none overflow-hidden';
+    const bar = document.getElementById('hold-progress');
+    box.className = 'relative bg-rose-600 text-white p-4 rounded-3xl cursor-pointer transition-all duration-200 flex items-center justify-between gap-3 mb-2.5 select-none overflow-hidden';
     txt.classList.remove('line-through', 'decoration-rose-600', 'decoration-2');
     finger.classList.remove('hidden');
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
     document.getElementById('hold-hint').classList.remove('hidden');
-    document.getElementById('hold-hint').innerText = 'Maintiens appuyé 1 seconde';
-    document.getElementById('hold-progress').style.width = '0%';
+    document.getElementById('hold-hint').textContent = 'Maintiens appuyé 1 seconde';
     document.getElementById('victim-result').classList.add('hidden');
 
     renderTunnel();
@@ -1139,7 +1342,7 @@
   }
 
   function renderTunnel() {
-    resetTunnelScroll();
+    resetViewportScroll('screen-tunnel');
 
     document.querySelectorAll('.t-step').forEach(el => {
       el.classList.add('hidden');
@@ -1154,17 +1357,10 @@
     if (tunnelStep === 5) playAct1Bubbles();
     else clearInterval(act1Timer);
 
-    const btn = document.getElementById('tunnel-btn');
-    btn.classList.remove('hidden');
-    btn.innerText = stepLabels[tunnelStep] || 'Continuer';
-
-    if (tunnelStep === 11) {
-      runFinalDiagnostic();
-    }
-
     const num = tunnelStep < 10 ? '0' + tunnelStep : tunnelStep;
-    document.getElementById('tunnel-counter').innerText = `${num} / ${TOTAL_STEPS}`;
+    document.getElementById('tunnel-counter').textContent = `${num} / ${TOTAL_STEPS}`;
     document.getElementById('tunnel-progress').style.width = `${(tunnelStep / TOTAL_STEPS) * 100}%`;
+    document.getElementById('tunnel-btn').textContent = stepLabels[tunnelStep] || 'Continuer';
   }
 
   function nudgeStep(msg) {
@@ -1210,8 +1406,8 @@
     btn.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
     btn.classList.add('selected');
     tunnelState.forcePct = pct;
-    document.getElementById('force-toi').innerText = pct + ' %';
-    document.getElementById('force-elle').innerText = (100 - pct) + ' %';
+    document.getElementById('force-toi').textContent = pct + ' %';
+    document.getElementById('force-elle').textContent = (100 - pct) + ' %';
     document.getElementById('force-bar').style.width = pct + '%';
 
     const verdicts = {
@@ -1219,7 +1415,7 @@
       50: '😐 Zone plate : sans tension ni taquinerie, tu files en friendzone.',
       25: '🎯 Bonne base : il ne manque plus que les bons mots pour fixer le date.'
     };
-    document.getElementById('force-verdict').innerText = verdicts[pct];
+    document.getElementById('force-verdict').textContent = verdicts[pct];
   }
 
   function selectTest8(btn, choice) {
@@ -1231,14 +1427,13 @@
     fb.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
     if (choice === 'bad') {
       fb.classList.add('bg-rose-50', 'text-rose-700', 'border', 'border-rose-200');
-      fb.innerText = '❌ Erreur classique : relancer après un « Vu » montre que tu attends sa validation.';
+      fb.textContent = '❌ Piège classique : relancer après un « Vu » tue ta valeur.';
     } else {
       fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-      fb.innerText = '✅ Réflexe Top 1 % : le silence est ta meilleure arme quand on te manque de respect.';
+      fb.textContent = '✅ Réflexe Top 1 % : le silence est ta meilleure réponse.';
     }
   }
 
-  /* Maintien tactile étape 9 */
   function revealVictim() {
     victimRevealed = true;
     isHolding = false;
@@ -1273,32 +1468,13 @@
     const bar = document.getElementById('hold-progress');
     bar.style.transition = 'width 0.15s ease';
     bar.style.width = '0%';
-    document.getElementById('hold-hint').innerText = 'Reste appuyé encore un peu 👇';
+    document.getElementById('hold-hint').textContent = 'Reste appuyé encore un peu 👇';
   }
 
-  /* Sélecteur de niveau étape 10 */
   const levelData = {
-    froid: {
-      emoji: '❄️',
-      label: 'Froid',
-      offset: 226,
-      reply: '« Ok. »',
-      why: '💡 Tu coupes court net : tu lui montres que son test ne t’atteint pas.'
-    },
-    insolent: {
-      emoji: '🔥',
-      label: 'Insolent',
-      offset: 113,
-      reply: '« Vu comment tu réponds vite, t’es déjà en train de trottiner. »',
-      why: '💡 Tu retournes sa pique avec humour sans jamais te justifier.'
-    },
-    toxique: {
-      emoji: '⚡',
-      label: 'Direct',
-      offset: 0,
-      reply: '« Je cours après personne. Jeudi 20h si tu veux vérifier en vrai. »',
-      why: '💡 Tu poses le cadre et tu transformes le duel en rendez-vous concret.'
-    }
+    froid:    { emoji: '❄️', label: 'Froid',    offset: 226, reply: 'Ok.' },
+    insolent: { emoji: '🔥', label: 'Insolent', offset: 113, reply: 'vu comment tu réponds vite t’es déjà en train de trottiner' },
+    toxique:  { emoji: '⚡', label: 'Direct',   offset: 0,   reply: 'Je cours après personne. Si tu veux me voir, jeudi 20h.' }
   };
 
   function setLevel(lvl, btn) {
@@ -1306,54 +1482,11 @@
     document.querySelectorAll('.lvl-btn').forEach(b => {
       b.className = 'lvl-btn py-2 rounded-xl text-xs font-bold text-gray-600 transition';
     });
-    btn.className = 'lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 shadow-sm transition';
-    document.getElementById('dial-emoji').innerText = levelData[lvl].emoji;
-    document.getElementById('dial-label').innerText = levelData[lvl].label;
+    btn.className = 'lvl-btn py-2 rounded-xl text-xs font-black bg-white text-rose-600 border border-gray-200 transition';
+    document.getElementById('dial-emoji').textContent = levelData[lvl].emoji;
+    document.getElementById('dial-label').textContent = levelData[lvl].label;
     document.getElementById('dial-arc').style.strokeDashoffset = levelData[lvl].offset;
-    document.getElementById('level-reply').innerText = levelData[lvl].reply;
-    document.getElementById('level-why').innerText = levelData[lvl].why;
-  }
-
-  /* Bilan personnalisé étape 11 */
-  function runFinalDiagnostic() {
-    const loader = document.getElementById('t-final-loader');
-    const card = document.getElementById('t-final-card');
-    const bar = document.getElementById('t-final-bar');
-    const btn = document.getElementById('tunnel-btn');
-
-    loader.classList.remove('hidden');
-    card.classList.add('hidden');
-    btn.classList.add('hidden');
-    bar.style.transition = 'none';
-    bar.style.width = '0%';
-
-    const weaknessMap = {
-      vu: 'la gestion des « Vu »',
-      froid: 'les réponses courtes et froides',
-      pas_de_date: 'le passage au vrai rendez-vous',
-      bloque: 'la répartie au bon moment'
-    };
-    const styleMap = {
-      froid: '❄️ Froid & détaché',
-      insolent: '🔥 Insolent maîtrisé',
-      toxique: '⚡ Direct & concret'
-    };
-
-    document.getElementById('diag-weakness').innerText = weaknessMap[tunnelState.situation] || 'le timing de tes réponses';
-    document.getElementById('diag-ratio').innerText = `Toi ${tunnelState.forcePct} % / Elle ${100 - tunnelState.forcePct} %`;
-    document.getElementById('diag-style').innerText = styleMap[tunnelState.level];
-
-    setTimeout(() => {
-      bar.style.transition = 'width 1.1s cubic-bezier(0.4, 0, 0.2, 1)';
-      bar.style.width = '100%';
-    }, 50);
-
-    setTimeout(() => {
-      loader.classList.add('hidden');
-      card.classList.remove('hidden');
-      btn.classList.remove('hidden');
-      resetTunnelScroll();
-    }, 1250);
+    document.getElementById('level-reply').textContent = levelData[lvl].reply;
   }
 
   function pickBtn(el, group) {
@@ -1367,22 +1500,27 @@
     el.classList.add('border-2', 'border-rose-600', 'bg-rose-50', 'text-rose-600', 'selected', 'font-black');
     const dot = el.querySelector('.radio-dot');
     if (dot) dot.className = 'radio-dot w-5 h-5 rounded-full border-2 border-rose-600 bg-rose-600';
+
+    if (group === 'tone') {
+      activeConvTone = el.textContent.trim();
+    }
   }
 
-  /* Onboarding séparé (style TikTok) */
+  /* ---------------- ONBOARDING (4 ÉCRANS TIKTOK ZÉRO SCROLL) ---------------- */
   function renderOnboarding() {
+    resetViewportScroll('screen-onboarding');
     document.querySelectorAll('.ob-step').forEach(el => {
       el.classList.add('hidden');
-      el.classList.remove('flex');
+      el.classList.remove('flex', 'step-enter');
     });
     const cur = document.getElementById('ob-step-' + obStep);
     if (cur) {
       cur.classList.remove('hidden');
-      cur.classList.add('flex');
+      cur.classList.add('flex', 'step-enter');
     }
-    document.getElementById('ob-counter').innerText = `${obStep} / ${TOTAL_OB_STEPS}`;
+    document.getElementById('ob-counter').textContent = `${obStep}/${TOTAL_OB_STEPS}`;
     document.getElementById('ob-progress').style.width = `${(obStep / TOTAL_OB_STEPS) * 100}%`;
-    document.getElementById('ob-next-btn').innerText = obStep === TOTAL_OB_STEPS ? 'Accéder à Mental Fort' : 'Continuer';
+    document.getElementById('ob-next-btn').textContent = obStep === TOTAL_OB_STEPS ? 'Accéder à Mental Fort' : 'Continuer';
   }
 
   function nextOnboardingStep() {
@@ -1404,12 +1542,14 @@
   }
 
   function finishOnboarding() {
-    const name = document.getElementById('input-name').value.trim() || 'Mon compte';
-    document.getElementById('profile-name').innerText = name;
-    document.getElementById('profile-avatar').innerText = name[0].toUpperCase();
+    const rawName = document.getElementById('input-name').value.trim();
+    userName = rawName || 'Mon compte';
+    safeSet(STORAGE_KEYS.name, userName);
+    updateProfileUI();
     goTo('screen-app');
   }
 
+  /* ---------------- NAVIGATION APP ---------------- */
   function switchTab(name, btn) {
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
     document.getElementById('tab-' + name).classList.remove('hidden');
@@ -1419,55 +1559,371 @@
     });
     btn.classList.remove('text-gray-400', 'font-semibold');
     btn.classList.add('text-rose-600', 'font-bold');
+
+    const titles = { repondre: 'Répondre', aborder: 'Aborder', coach: 'Coach', toi: 'Toi' };
+    document.getElementById('app-top-title').textContent = titles[name] || 'Mental Fort';
+    window.scrollTo(0, 0);
   }
 
-  function selectDossier(btn, name) {
-    document.querySelectorAll('.dossier-chip').forEach(c => {
-      c.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold';
+  /* ---------------- DOSSIERS CONTACTS ---------------- */
+  function renderDossierChips() {
+    const wrap = document.getElementById('dossier-chips-wrap');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    dossiers.forEach(name => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      const isActive = (activeContact === name);
+      chip.className = isActive
+        ? 'shrink-0 px-3.5 py-2 rounded-full bg-rose-600 text-white text-xs font-bold transition'
+        : 'shrink-0 px-3.5 py-2 rounded-full bg-white border border-gray-200 text-gray-800 text-xs font-bold hover:border-gray-400 transition';
+      chip.textContent = name;
+      chip.onclick = function() {
+        activateContactDossier(name);
+      };
+      wrap.appendChild(chip);
     });
-    btn.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold';
-    document.getElementById('active-dossier').innerText = name;
   }
 
-  function addDossier() {
-    const name = prompt('Nom du contact :');
-    if (!name || !name.trim()) return;
+  function addOrActivateContact(name) {
     const clean = name.trim();
-    const btn = document.createElement('button');
-    btn.className = 'dossier-chip shrink-0 px-4 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 text-xs font-bold';
-    btn.innerText = clean;
-    btn.onclick = () => selectDossier(btn, clean);
-    document.getElementById('dossier-list').appendChild(btn);
-    selectDossier(btn, clean);
+    if (!clean) return;
+    const existing = dossiers.find(d => d.toLowerCase() === clean.toLowerCase());
+    if (!existing) {
+      dossiers.unshift(clean);
+      saveDossiers();
+      activeContact = clean;
+    } else {
+      activeContact = existing;
+    }
+    renderDossierChips();
+  }
+
+  function createNewDossierPrompt() {
+    const name = prompt('Prénom du contact :');
+    if (!name || !name.trim()) return;
+    addOrActivateContact(name);
+    activateContactDossier(activeContact);
+  }
+
+  function resetConvInputs() {
+    convScreenDataUrl = '';
+    document.getElementById('conv-screen-img').src = '';
+    document.getElementById('conv-screen-preview-wrap').classList.add('hidden');
+    document.getElementById('card-mode-screen').classList.remove('border-rose-600', 'bg-rose-50');
+    document.getElementById('msg-input').value = '';
+    document.getElementById('conv-text-wrap').classList.add('hidden');
+    document.getElementById('card-mode-text').classList.remove('border-rose-600', 'bg-rose-50');
+    document.getElementById('conv-controls').classList.add('hidden');
+    document.getElementById('replies-loading').classList.add('hidden');
+    document.getElementById('replies-box').innerHTML = '';
+  }
+
+  function activateContactDossier(name) {
+    activeContact = name;
+    renderDossierChips();
+    resetConvInputs();
+
+    document.getElementById('repondre-hub').classList.add('hidden');
+    document.getElementById('repondre-premier').classList.add('hidden');
+    document.getElementById('repondre-conv').classList.remove('hidden');
+    document.getElementById('conv-step-name').classList.add('hidden');
+    document.getElementById('conv-step-input').classList.remove('hidden');
+
+    document.getElementById('conv-active-name').textContent = name;
+    document.getElementById('conv-active-initial').textContent = (name[0] || 'D').toUpperCase();
+  }
+
+  /* ---------------- FLUX ONGLET RÉPONDRE ---------------- */
+  function backToHub() {
+    document.getElementById('repondre-premier').classList.add('hidden');
+    document.getElementById('repondre-conv').classList.add('hidden');
+    document.getElementById('repondre-hub').classList.remove('hidden');
+  }
+
+  function openPremierMessage() {
+    document.getElementById('repondre-hub').classList.add('hidden');
+    document.getElementById('repondre-conv').classList.add('hidden');
+    document.getElementById('repondre-premier').classList.remove('hidden');
+  }
+
+  function openConvLancee() {
+    document.getElementById('repondre-hub').classList.add('hidden');
+    document.getElementById('repondre-premier').classList.add('hidden');
+    document.getElementById('repondre-conv').classList.remove('hidden');
+    document.getElementById('conv-step-input').classList.add('hidden');
+    document.getElementById('conv-step-name').classList.remove('hidden');
+    document.getElementById('conv-contact-input').value = '';
+    setTimeout(() => document.getElementById('conv-contact-input').focus(), 50);
+  }
+
+  function confirmConvContact() {
+    const val = document.getElementById('conv-contact-input').value.trim();
+    if (!val) { showToast('Entre son prénom pour continuer'); return; }
+    addOrActivateContact(val);
+    activateContactDossier(activeContact);
+  }
+
+  /* Branche 1 : Upload jusqu'à 3 captures de profil */
+  function handleProfileScreens(e) {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    const remaining = 3 - profileScreens.length;
+    if (remaining <= 0) {
+      showToast('3 captures maximum');
+      e.target.value = '';
+      return;
+    }
+
+    const toAdd = files.slice(0, remaining);
+    if (files.length > remaining) showToast('Maximum 3 captures atteint');
+
+    toAdd.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        profileScreens.push(ev.target.result);
+        renderProfileScreens();
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = '';
+  }
+
+  function renderProfileScreens() {
+    const grid = document.getElementById('profile-screens-preview');
+    const count = document.getElementById('profile-screens-count');
+    count.textContent = `${profileScreens.length} / 3`;
+
+    grid.innerHTML = '';
+    if (profileScreens.length === 0) {
+      grid.classList.add('hidden');
+      return;
+    }
+
+    grid.classList.remove('hidden');
+    profileScreens.forEach((src, idx) => {
+      const item = document.createElement('div');
+      item.className = 'relative rounded-xl overflow-hidden border border-gray-200 aspect-[3/4] bg-gray-50';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Screen profil ' + (idx + 1);
+      img.className = 'w-full h-full object-cover';
+
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'absolute top-1 right-1 w-6 h-6 rounded-full bg-gray-900/85 text-white text-xs font-black flex items-center justify-center';
+      rm.textContent = '×';
+      rm.onclick = function() {
+        profileScreens.splice(idx, 1);
+        renderProfileScreens();
+      };
+
+      item.appendChild(img);
+      item.appendChild(rm);
+      grid.appendChild(item);
+    });
+  }
+
+  function selectPremierTone(btn, tone) {
+    premierTone = tone;
+    document.querySelectorAll('.premier-tone-btn').forEach(b => {
+      b.className = 'premier-tone-btn py-1.5 rounded-xl border border-gray-200 bg-white text-gray-600 text-xs font-bold';
+    });
+    btn.className = 'premier-tone-btn py-1.5 rounded-xl border-2 border-rose-600 bg-rose-50 text-rose-600 text-xs font-black';
+  }
+
+  function togglePremierPro() {
+    premierPro = !premierPro;
+    const btn = document.getElementById('premier-pro-btn');
+    const dot = document.getElementById('premier-pro-dot');
+    const genBtn = document.getElementById('premier-gen-btn');
+    const cost = premierPro ? 2 : 1;
+
+    if (premierPro) {
+      btn.className = 'shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl border-2 border-gray-900 bg-gray-900 text-xs font-black text-white transition';
+      dot.className = 'w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white';
+    } else {
+      btn.className = 'shrink-0 flex items-center gap-2 px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-700 transition';
+      dot.className = 'w-3.5 h-3.5 rounded-full border-2 border-gray-300';
+    }
+    genBtn.textContent = `Générer · ${cost} crédit${cost > 1 ? 's' : ''}`;
+  }
+
+  function generatePremierMessages() {
+    if (profileScreens.length === 0) {
+      showToast('Importe au moins 1 screen de son profil');
+      return;
+    }
+    const cost = premierPro ? 2 : 1;
+    if (credits < cost) {
+      showToast('Crédits insuffisants !');
+      return;
+    }
+    credits -= cost;
+    saveCredits();
+
+    const load = document.getElementById('premier-replies-loading');
+    const box = document.getElementById('premier-replies-box');
+    box.innerHTML = '';
+    load.classList.remove('hidden');
+
+    setTimeout(() => {
+      load.classList.add('hidden');
+      const openersByTone = {
+        Taquin: [
+          { label: 'Accroche 1 · Taquin', text: "Ta deuxième photo mérite clairement une explication. C’est quoi l’histoire derrière ?" },
+          { label: 'Accroche 2 · Taquin', text: "J’hésite entre te complimenter sur ton style ou te demander si t’es aussi drôle que ta bio le prétend." },
+          { label: 'Accroche 3 · Taquin', text: "Avoue, tu souris comme ça uniquement quand tu sais que tu vas gagner l’embrouille." }
+        ],
+        Confiant: [
+          { label: 'Accroche 1 · Confiant', text: "Ton énergie sur les photos change vraiment de ce qu’on voit ici. Tu fais quoi de beau cette semaine ?" },
+          { label: 'Accroche 2 · Confiant', text: "Rare de tomber sur un profil avec autant de personnalité. On dirait qu’on a déjà un point commun." },
+          { label: 'Accroche 3 · Confiant', text: "Simple et direct : ton profil m’a donné envie de faire connaissance." }
+        ],
+        Direct: [
+          { label: 'Accroche 1 · Direct', text: "Je vais pas tourner autour du pot : ton profil m’a accroché. T’es plus team café ou verre en fin de journée ?" },
+          { label: 'Accroche 2 · Direct', text: "Pas fan des longs blablas par appli. Tu préfères qu’on se découvre autour d’un verre cette semaine ?" },
+          { label: 'Accroche 3 · Direct', text: "Dis-moi tout de suite : tu parles autant en vrai que ce que ton regard laisse penser ?" }
+        ],
+        Calme: [
+          { label: 'Accroche 1 · Calme', text: "J’aime beaucoup l’ambiance de ta photo. Tu passes une bonne semaine jusqu’ici ?" },
+          { label: 'Accroche 2 · Calme', text: "Ton profil dégage quelque chose de très posé. Qu’est-ce qui te fait vibrer en ce moment ?" },
+          { label: 'Accroche 3 · Calme', text: "Salut ! J’ai trouvé ton profil super naturel, ça m’a donné envie de venir te parler." }
+        ]
+      };
+      const list = openersByTone[premierTone] || openersByTone.Taquin;
+      renderRepliesDOM(box, list);
+    }, 1000);
+  }
+
+  /* Branche 2 : Capture ou écriture */
+  function triggerConvScreen() {
+    document.getElementById('conv-screen-input').click();
+  }
+
+  function handleConvScreen(e) {
+    const file = (e.target.files || [])[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      convScreenDataUrl = ev.target.result;
+      document.getElementById('conv-screen-img').src = convScreenDataUrl;
+      document.getElementById('conv-screen-preview-wrap').classList.remove('hidden');
+      document.getElementById('card-mode-screen').classList.add('border-rose-600', 'bg-rose-50');
+      document.getElementById('conv-controls').classList.remove('hidden');
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function removeConvScreen() {
+    convScreenDataUrl = '';
+    document.getElementById('conv-screen-img').src = '';
+    document.getElementById('conv-screen-preview-wrap').classList.add('hidden');
+    document.getElementById('card-mode-screen').classList.remove('border-rose-600', 'bg-rose-50');
+    if (document.getElementById('conv-text-wrap').classList.contains('hidden')) {
+      document.getElementById('conv-controls').classList.add('hidden');
+    }
+  }
+
+  function openConvTextMode() {
+    document.getElementById('conv-text-wrap').classList.remove('hidden');
+    document.getElementById('card-mode-text').classList.add('border-rose-600', 'bg-rose-50');
+    document.getElementById('conv-controls').classList.remove('hidden');
+    setTimeout(() => document.getElementById('msg-input').focus(), 50);
   }
 
   function generateReplies() {
     const msg = document.getElementById('msg-input').value.trim();
-    if (!msg) { showToast('Colle un message d’abord'); return; }
-    if (credits <= 0) { showToast('Plus de crédits !'); return; }
+    const hasScreen = Boolean(convScreenDataUrl);
+
+    // Accepte une capture seule, ou du texte seul, ou les deux
+    if (!msg && !hasScreen) {
+      showToast('Ajoute une capture ou écris un message');
+      return;
+    }
+    if (credits <= 0) {
+      showToast('Plus de crédits !');
+      return;
+    }
+
     credits--;
-    document.getElementById('credit-badge').innerText = credits;
-    document.getElementById('profile-credits').innerText = credits;
+    saveCredits();
+
     const box = document.getElementById('replies-box');
     const load = document.getElementById('replies-loading');
-    box.innerHTML = ''; load.classList.remove('hidden');
+    box.innerHTML = '';
+    load.classList.remove('hidden');
+
     setTimeout(() => {
       load.classList.add('hidden');
-      const items = [
-        "Je garde le meilleur pour quand on se voit en vrai 😉",
-        "Seulement quand la personne en face sait suivre le rythme.",
-        "On vérifie ça autour d’un verre jeudi ?"
-      ];
-      box.innerHTML = items.map((t, i) => `
-        <div class="bg-white p-3.5 rounded-2xl border border-gray-100 shadow-sm anim-pop" style="animation-delay:${i*0.1}s">
-          <div class="text-[10px] font-black text-rose-600 uppercase mb-1">Option ${i+1}</div>
-          <p class="text-sm font-semibold text-gray-900 mb-2">${t}</p>
-          <button onclick="copyText(this.previousElementSibling.innerText)" class="text-xs font-bold text-rose-600">Copier</button>
-        </div>
-      `).join('');
-    }, 1100);
+      const namePrefix = activeContact ? `${activeContact}, ` : '';
+      const byTone = {
+        Taquin: [
+          { label: 'Option 1 · Taquin', text: "Je garde le meilleur pour quand on se voit en vrai 😉" },
+          { label: 'Option 2 · Taquin', text: "Vu comment tu réponds vite, t’avais déjà préparé ta phrase avoue." },
+          { label: 'Option 3 · Taquin', text: "On vérifie si tu assumes autant autour d’un verre jeudi ?" }
+        ],
+        Confiant: [
+          { label: 'Option 1 · Confiant', text: `${namePrefix}j’aime bien ta répartie. Tu fais quoi jeudi en fin de journée ?` },
+          { label: 'Option 2 · Confiant', text: "Seulement quand la personne en face sait suivre le rythme." },
+          { label: 'Option 3 · Confiant', text: "Ça donne envie de continuer cette discussion en vrai." }
+        ],
+        Direct: [
+          { label: 'Option 1 · Direct', text: "On arrête le suspense par message : jeudi 20h, t’es libre ?" },
+          { label: 'Option 2 · Direct', text: "Je préfère te voir en face que de passer la semaine à pianoter." },
+          { label: 'Option 3 · Direct', text: "Dis-moi quand t’es dispo cette semaine qu’on se cale un verre." }
+        ],
+        Calme: [
+          { label: 'Option 1 · Calme', text: "Bien vu. Passe une belle soirée, on se capte demain tranquillement." },
+          { label: 'Option 2 · Calme', text: "J’aime bien ta façon de voir les choses. Ça te dit qu’on en parle autour d’un café ?" },
+          { label: 'Option 3 · Calme', text: "Pas de pression, prends ton temps et dis-moi quand tu veux qu’on se voie." }
+        ]
+      };
+      const items = byTone[activeConvTone] || byTone.Taquin;
+      renderRepliesDOM(box, items);
+    }, 1050);
   }
 
+  /* Création 100% DOM sécurisée des boutons Copier (sans concaténation HTML) */
+  function renderRepliesDOM(container, items) {
+    container.innerHTML = '';
+    items.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = 'bg-white p-3.5 rounded-2xl border border-gray-200 anim-pop';
+      card.style.animationDelay = (i * 0.08) + 's';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between mb-1.5';
+
+      const tag = document.createElement('span');
+      tag.className = 'text-[10px] font-black text-rose-600 uppercase tracking-wider';
+      tag.textContent = item.label || ('Option ' + (i + 1));
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition';
+      copyBtn.textContent = 'Copier';
+      copyBtn.onclick = function() {
+        copyText(item.text);
+      };
+
+      header.appendChild(tag);
+      header.appendChild(copyBtn);
+
+      const p = document.createElement('p');
+      p.className = 'text-sm font-semibold text-gray-900 leading-snug';
+      p.textContent = item.text;
+
+      card.appendChild(header);
+      card.appendChild(p);
+      container.appendChild(card);
+    });
+  }
+
+  /* ---------------- COACH ---------------- */
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
   }
@@ -1478,7 +1934,7 @@
     chat.scrollTop = chat.scrollHeight;
     setTimeout(() => {
       const a = "Ne relance pas tout de suite. Laisse passer 2 ou 3 jours, puis reviens avec une phrase légère qui ne demande rien. Garde toujours ton calme.";
-      chat.innerHTML += `<div class="bg-white border border-gray-100 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-800 max-w-[85%]">${a}</div>`;
+      chat.innerHTML += `<div class="bg-gray-50 border border-gray-200 p-3 rounded-2xl rounded-tl-sm text-sm text-gray-900 max-w-[85%]">${a}</div>`;
       chat.scrollTop = chat.scrollHeight;
     }, 500);
   }
@@ -1489,6 +1945,9 @@
     askCoach(inp.value.trim());
     inp.value = '';
   }
+
+  /* Initialisation au chargement */
+  loadPersistedState();
 </script>
 </body>
 </html>
